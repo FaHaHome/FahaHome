@@ -1,71 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAHA Governance: Conflict Resolution & NVC Mediation Toolkit</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAHA - Secular Homeschool Together</title>
+  <meta name="description" content="FAHA is a member-run, community-supported 501(c)(3) non-profit providing secular homeschool families with club funding, group trips, and scholarship opportunities.">
+  
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fraunces (Warm Organic Editorial Serif) & Plus Jakarta Sans (Clean Humanist Sans) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            serif: ['Fraunces', 'Georgia', 'serif'],
-          },
           colors: {
-            pine: {
-              50: '#f3f7f5',
-              100: '#e2ece7',
-              200: '#c5d9cf',
-              300: '#9cbdb0',
-              400: '#6f9c8a',
-              500: '#4d7e6c',
-              600: '#3a6354',
-              700: '#2D4A3E',
-              800: '#243c32',
-              900: '#1c2f27',
+            brand: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+              900: '#134E4A',
             },
-            linen: {
-              50: '#FAF8F5',
-              100: '#F3EFEA',
-              200: '#E2DDD5',
-              300: '#CFC7BB',
+            sky: {
+              500: '#0284C7',
+              600: '#0369A1',
             },
-            clay: {
-              50: '#fdf6f4',
-              100: '#fae8e3',
-              200: '#f4cfc5',
-              500: '#C66D53',
-              600: '#b05940',
-              700: '#914631',
-            },
-            ochre: {
-              50: '#fcf9f1',
-              100: '#f7efd9',
-              200: '#eeddb0',
-              500: '#D4A359',
-              600: '#b8863c',
-              700: '#94692b',
-            },
-            charcoal: '#262A28',
-          },
-          boxShadow: {
-            'soft': '0 4px 20px -2px rgba(45, 74, 62, 0.06), 0 2px 6px -1px rgba(38, 42, 40, 0.04)',
-            'card': '0 10px 30px -5px rgba(45, 74, 62, 0.08), 0 4px 12px -2px rgba(38, 42, 40, 0.03)',
+            slate: {
+              800: '#1E293B',
+              900: '#0F172A',
+            }
           }
         }
       }
     }
   </script>
+
   <style>
-    /* Hide horizontal scrollbar on mobile tab rail while keeping smooth touch scroll */
+    /* Prevent horizontal scrolling on tiny displays */
+    html, body {
+      overflow-x: hidden;
+    }
+    /* Hide scrollbar for clean carousel UI while keeping touch scroll active */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -73,1133 +51,735 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
-    /* Print Optimization for One-Page Executive SOP */
-    @media print {
-      body {
-        background: white !important;
-        color: #1e293b !important;
-        font-size: 9.5pt !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-only-container {
-        display: block !important;
-        box-shadow: none !important;
-        border: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-      }
-      @page {
-        margin: 0.45in;
-        size: letter;
-      }
-    }
-
-    /* Custom subtle scrollbar for desktop */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F3EFEA;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CFC7BB;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #6f9c8a;
+    /* Human-invisible honeypot container (bots still see it as renderable) */
+    .faha-hp-wrap {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
     }
   </style>
-</head>
-<body class="bg-linen-50 text-charcoal font-sans antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-pine-200 selection:text-pine-900">
 
-  <!-- Toast Notification Banner (Replaces alert()) -->
-  <div id="toast-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
-    <div class="bg-pine-800 text-linen-50 px-5 py-3.5 rounded-2xl shadow-card flex items-center justify-center sm:justify-start gap-3 border border-pine-600">
-      <svg class="w-5 h-5 text-ochre-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path>
-      </svg>
-      <span id="toast-message" class="text-sm font-medium">Action completed</span>
-    </div>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1BJGNMXP7F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1BJGNMXP7F');
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="bg-brand-700 text-white text-xs md:text-sm py-2.5 px-4 text-center font-medium flex flex-wrap items-center justify-center gap-2">
+    <span class="bg-brand-500 text-white text-[10px] font-bold uppercase px-2 py-0.5 rounded-full shrink-0">501(c)(3) Non-Profit</span>
+    <span class="truncate">Inclusive Secular Homeschool Community</span>
   </div>
 
-  <!-- Top Navigation Header (Fahahome.com Warm Botanical & Editorial Aesthetic) -->
-  <header class="bg-linen-50/95 backdrop-blur-md border-b border-linen-200 sticky top-0 z-30 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 sm:py-4 gap-3.5">
-        
-        <!-- Brand / Circle Identity -->
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
-            <!-- Botanical Home & Sociocratic Circles Emblem -->
-            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-pine-700 text-linen-50 flex items-center justify-center shadow-soft shrink-0 border border-pine-600">
-              <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 10.5L12 3l9 7.5"></path>
-                <circle cx="9.5" cy="14" r="3.5" stroke-width="1.75"></circle>
-                <circle cx="14.5" cy="14" r="3.5" stroke-width="1.75"></circle>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <h1 class="text-base sm:text-xl font-bold text-pine-900 font-serif tracking-tight truncate">
-                  FAHA Governance & Care Circle
-                </h1>
-                <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-ochre-100 text-ochre-700 border border-ochre-200">
-                  Sociocratic & NVC
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-600 truncate">
-                Board Conflict Triage, NVC Facilitation & Jurisdictional SOP
-              </p>
-            </div>
-          </div>
-
-          <!-- Compact Mobile Badge -->
-          <span class="sm:hidden inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-ochre-100 text-ochre-700 border border-ochre-200 shrink-0">
-            NVC · Circle
-          </span>
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5">
+        <img src="FaHaLogoSource PNG.jpg" alt="FAHA Logo" class="h-10 md:h-12 w-auto object-contain" onerror="this.onerror=null; this.classList.add('hidden'); document.getElementById('logo-text-fallback').classList.remove('hidden');">
+        <div id="logo-text-fallback" class="hidden">
+          <span class="text-xl md:text-2xl font-black tracking-tight text-brand-700">FAHA</span>
+          <span class="block text-[9px] md:text-[10px] font-bold text-slate-500 uppercase tracking-widest">Secular Homeschool</span>
         </div>
+      </a>
 
-        <!-- Primary Navigation Tabs: Mobile-first 2x2 Grid on narrow phones, clean pill bar on tablet/desktop -->
-        <nav class="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 bg-linen-100 p-1.5 rounded-2xl border border-linen-200" aria-label="Dashboard Navigation">
-          <button onclick="switchTab('triage')" id="tab-btn-triage" class="tab-btn min-h-[44px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-pine-800 shadow-soft border border-linen-200/80 flex items-center justify-center gap-1.5">
-            <span class="w-5 h-5 rounded-full bg-pine-100 text-pine-800 text-[11px] font-bold flex items-center justify-center shrink-0">1</span>
-            <span>Workflow Triage</span>
-          </button>
-          <button onclick="switchTab('nvc')" id="tab-btn-nvc" class="tab-btn min-h-[44px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-pine-900 transition-all flex items-center justify-center gap-1.5">
-            <span class="w-5 h-5 rounded-full bg-linen-200/80 text-slate-700 text-[11px] font-bold flex items-center justify-center shrink-0">2</span>
-            <span>NVC & Sociocracy</span>
-          </button>
-          <button onclick="switchTab('archetypes')" id="tab-btn-archetypes" class="tab-btn min-h-[44px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-pine-900 transition-all flex items-center justify-center gap-1.5">
-            <span class="w-5 h-5 rounded-full bg-linen-200/80 text-slate-700 text-[11px] font-bold flex items-center justify-center shrink-0">3</span>
-            <span>Case Archetypes</span>
-          </button>
-          <button onclick="switchTab('sop')" id="tab-btn-sop" class="tab-btn min-h-[44px] px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:text-pine-900 transition-all flex items-center justify-center gap-1.5">
-            <span class="w-5 h-5 rounded-full bg-linen-200/80 text-slate-700 text-[11px] font-bold flex items-center justify-center shrink-0">4</span>
-            <span>One-Page SOP</span>
-          </button>
-        </nav>
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600 text-sm">
+        <a href="#about" class="hover:text-brand-600 transition py-2">About Us</a>
+        <a href="#structure" class="hover:text-brand-600 transition py-2">How We Work</a>
+        <a href="clubs.html" class="text-brand-700 font-bold hover:text-brand-600 transition py-2">Club Select</a>
+        <a href="#board" class="hover:text-brand-600 transition py-2">Leadership</a>
+        <a href="#scholarships" class="hover:text-brand-600 transition py-2">Trip Scholarships</a>
+        <a href="#funding" class="hover:text-brand-600 transition py-2">Request Funds</a>
+        <a href="#discord" class="hover:text-brand-600 transition py-2">Discord Community</a>
+      </nav>
 
+      <!-- Action Buttons (Desktop) -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="https://www.zeffy.com/en-US/ticketing/fredericksburg-area-homeschool-associations-memberships" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 text-sm font-semibold text-brand-700 border border-brand-500/30 bg-brand-50 rounded-xl hover:bg-brand-100 transition min-h-[44px] flex items-center justify-center">
+          Join FAHA
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu" class="md:hidden p-2 text-slate-600 hover:text-slate-900 focus:outline-none min-h-[48px] min-w-[48px] flex items-center justify-center">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 space-y-3 text-base font-medium">
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-600">About Us</a>
+      <a href="#structure" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-600">How We Work</a>
+      <a href="clubs.html" onclick="toggleMobileMenu()" class="block py-2 font-bold text-brand-700 hover:text-brand-600">Club Select</a>
+      <a href="#board" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-600">Leadership</a>
+      <a href="#scholarships" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-600">Trip Scholarships</a>
+      <a href="#funding" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-600">Request Club Funds</a>
+      <a href="#discord" onclick="toggleMobileMenu()" class="block py-2 text-slate-700 hover:text-brand-600">Discord Community</a>
+      <div class="pt-2 flex flex-col gap-2.5">
+        <a href="https://www.zeffy.com/en-US/ticketing/fredericksburg-area-homeschool-associations-memberships" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3 text-sm font-bold text-brand-700 bg-brand-50 rounded-xl border border-brand-200 min-h-[48px] flex items-center justify-center">
+          Join FAHA Membership
+        </a>
+        <a href="https://www.zeffy.com/en-US/ticketing/fredericksburg-area-homeschool-associations-memberships" target="_blank" rel="noopener noreferrer" class="w-full text-center py-3 text-sm font-bold text-white bg-brand-600 rounded-xl min-h-[48px] flex items-center justify-center">
+          Donate via Zeffy
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
-
-    <!-- ===================================================================== -->
-    <!-- TAB 1: INTERACTIVE WORKFLOW TRIAGE & DECISION ENGINE                   -->
-    <!-- ===================================================================== -->
-    <section id="view-triage" class="space-y-5 sm:space-y-6 no-print">
+  <!-- HERO SECTION -->
+  <section id="about" class="relative bg-gradient-to-b from-brand-50/70 via-slate-50 to-white pt-10 pb-12 md:pt-20 md:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       
-      <!-- Warm Welcome & Guidance Banner -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-linen-200 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-clay-600 uppercase tracking-wider mb-1">
-            <span class="w-2 h-2 rounded-full bg-clay-500"></span>
-            <span>Care Circle Triage Engine</span>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/70 text-brand-800 text-xs font-semibold mb-5">
+        <i data-lucide="shield-check" class="w-4 h-4 text-brand-600"></i>
+        <span>100% Secular &amp; Member-Run</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight max-w-4xl mx-auto leading-tight">
+        A Member-Organized <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-sky-600">Secular Homeschool</span> Community
+      </h1>
+
+      <p class="mt-4 md:mt-6 text-base md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        FAHA provides the non-profit framework, club funding, and trip scholarships so families can organize inclusive activities together.
+      </p>
+
+      <!-- CTA Group -->
+      <div class="mt-7 md:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+        <a href="https://www.zeffy.com/en-US/ticketing/fredericksburg-area-homeschool-associations-memberships" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 bg-brand-600 text-white font-bold rounded-xl shadow-md hover:bg-brand-700 transition min-h-[50px] flex items-center justify-center gap-2 text-base">
+          <span>Join Membership</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+        
+        <a href="https://www.zeffy.com/en-US/d/payments" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 bg-slate-900 text-white font-semibold rounded-xl hover:bg-slate-800 transition min-h-[50px] flex items-center justify-center gap-2 text-base">
+          <i data-lucide="credit-card" class="w-5 h-5"></i>
+          <span>Membership Card &amp; History</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW FAHA WORKS (MEMBER STRUCTURE) -->
+  <section id="structure" class="py-12 md:py-16 bg-white border-y border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Member-Led, Community-Supported</h2>
+        <p class="mt-2.5 text-slate-600 text-sm md:text-base leading-relaxed">We aren't a traditional school. FAHA is a non-profit engine that equips families to start clubs, plan outings, and build community.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+        
+        <!-- Pillar 1 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 bg-brand-100 text-brand-600 rounded-xl flex items-center justify-center mb-4">
+            <i data-lucide="users" class="w-6 h-6"></i>
           </div>
-          <h2 class="text-lg sm:text-xl font-bold text-pine-900 font-serif">Jurisdictional Triage & Restorative Action Planner</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-            Before intervening or offering advice, assess the <strong>venue tier</strong>, <strong>observable conduct</strong>, and <strong>dialogue readiness</strong>. This protects private family autonomy, prevents board overreach, and generates NVC-aligned communication.
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Member-Driven Clubs</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Parents and students start and lead the clubs they want—from robotics and science to nature hikes and gaming groups.
           </p>
         </div>
-        <button onclick="resetTriage()" class="min-h-[44px] self-start md:self-center px-4 py-2.5 text-xs sm:text-sm font-semibold text-pine-800 bg-linen-100 hover:bg-linen-200/80 border border-linen-200 rounded-2xl transition-colors shrink-0">
-          Reset Selections
-        </button>
-      </div>
 
-      <!-- Responsive Two-Column Workspace -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-        
-        <!-- Left Column: 3-Step Triage Controls (5 cols on desktop) -->
-        <div class="lg:col-span-5 space-y-5">
-          
-          <!-- Step 1: Venue Tier -->
-          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-linen-200 shadow-soft">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-pine-700">Step 1 · Domain & Jurisdiction</span>
-              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-linen-100 text-slate-600">Required</span>
-            </div>
-            <p class="text-xs text-slate-500 mb-3.5">Where did the reported conflict or boundary friction occur?</p>
-            
-            <div class="space-y-3" id="tier-options">
-              <label class="block cursor-pointer">
-                <input type="radio" name="venueTier" value="tier1" class="peer sr-only" checked onchange="updateTriageEngine()">
-                <div class="min-h-[68px] p-4 rounded-2xl border-2 border-linen-200 peer-checked:border-pine-700 peer-checked:bg-pine-50/70 hover:border-pine-300 transition-all">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-sm text-pine-900">Tier 1: Official Collective Events</span>
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-pine-100 text-pine-800 shrink-0">High Mandate</span>
-                  </div>
-                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Public venues or FAHA-funded gatherings open to all members. Full Code of Conduct applies.</p>
-                </div>
-              </label>
-
-              <label class="block cursor-pointer">
-                <input type="radio" name="venueTier" value="tier2" class="peer sr-only" onchange="updateTriageEngine()">
-                <div class="min-h-[68px] p-4 rounded-2xl border-2 border-linen-200 peer-checked:border-pine-700 peer-checked:bg-pine-50/70 hover:border-pine-300 transition-all">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-sm text-pine-900">Tier 2: Member-Hosted Calendar Events</span>
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ochre-100 text-ochre-700 shrink-0">Shared Domain</span>
-                  </div>
-                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Listed on the official calendar, hosted in a private home. Balances host autonomy with collective policy.</p>
-                </div>
-              </label>
-
-              <label class="block cursor-pointer">
-                <input type="radio" name="venueTier" value="tier3" class="peer sr-only" onchange="updateTriageEngine()">
-                <div class="min-h-[68px] p-4 rounded-2xl border-2 border-linen-200 peer-checked:border-pine-700 peer-checked:bg-pine-50/70 hover:border-pine-300 transition-all">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-bold text-sm text-pine-900">Tier 3: Private Social Gatherings</span>
-                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-linen-100 text-slate-700 shrink-0">Autonomous</span>
-                  </div>
-                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Unlisted private invitations among families. Outside board governance unless severe safety threats spill over.</p>
-                </div>
-              </label>
-            </div>
+        <!-- Pillar 2 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div class="w-12 h-12 bg-sky-100 text-sky-600 rounded-xl flex items-center justify-center mb-4">
+            <i data-lucide="coins" class="w-6 h-6"></i>
           </div>
-
-          <!-- Step 2: Nature of Conduct -->
-          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-linen-200 shadow-soft">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-pine-700">Step 2 · Nature of Conduct</span>
-              <span class="text-[11px] text-slate-500">Observable Behavior</span>
-            </div>
-            <div class="grid grid-cols-1 gap-2.5" id="conflict-type-options">
-              <label class="cursor-pointer">
-                <input type="radio" name="conflictType" value="interpersonal" class="peer sr-only" checked onchange="updateTriageEngine()">
-                <div class="min-h-[56px] p-3.5 rounded-2xl border-2 border-linen-200 peer-checked:border-pine-700 peer-checked:bg-pine-50/70 hover:bg-linen-50 transition-all flex items-start gap-3">
-                  <div class="w-2.5 h-2.5 rounded-full bg-pine-600 mt-1.5 shrink-0"></div>
-                  <div>
-                    <div class="text-sm font-bold text-pine-900">Interpersonal Friction / Parenting Clashes</div>
-                    <div class="text-xs text-slate-600 mt-0.5">Differing parenting philosophies, verbal tension, or mutual avoidance.</div>
-                  </div>
-                </div>
-              </label>
-
-              <label class="cursor-pointer">
-                <input type="radio" name="conflictType" value="boundaries" class="peer sr-only" onchange="updateTriageEngine()">
-                <div class="min-h-[56px] p-3.5 rounded-2xl border-2 border-linen-200 peer-checked:border-pine-700 peer-checked:bg-pine-50/70 hover:bg-linen-50 transition-all flex items-start gap-3">
-                  <div class="w-2.5 h-2.5 rounded-full bg-ochre-500 mt-1.5 shrink-0"></div>
-                  <div>
-                    <div class="text-sm font-bold text-pine-900">Child Boundaries & Neurodiversity Support</div>
-                    <div class="text-xs text-slate-600 mt-0.5">Physical/social boundary friction, age gaps, or accommodation & supervision needs.</div>
-                  </div>
-                </div>
-              </label>
-
-              <label class="cursor-pointer">
-                <input type="radio" name="conflictType" value="values" class="peer sr-only" onchange="updateTriageEngine()">
-                <div class="min-h-[56px] p-3.5 rounded-2xl border-2 border-linen-200 peer-checked:border-pine-700 peer-checked:bg-pine-50/70 hover:bg-linen-50 transition-all flex items-start gap-3">
-                  <div class="w-2.5 h-2.5 rounded-full bg-pine-400 mt-1.5 shrink-0"></div>
-                  <div>
-                    <div class="text-sm font-bold text-pine-900">Household Standards / Language Alignment</div>
-                    <div class="text-xs text-slate-600 mt-0.5">Language or household conduct objections (non-protected traits/identities).</div>
-                  </div>
-                </div>
-              </label>
-
-              <label class="cursor-pointer">
-                <input type="radio" name="conflictType" value="conduct" class="peer sr-only" onchange="updateTriageEngine()">
-                <div class="min-h-[56px] p-3.5 rounded-2xl border-2 border-linen-200 peer-checked:border-clay-600 peer-checked:bg-clay-50/70 hover:bg-linen-50 transition-all flex items-start gap-3">
-                  <div class="w-2.5 h-2.5 rounded-full bg-clay-500 mt-1.5 shrink-0"></div>
-                  <div>
-                    <div class="text-sm font-bold text-pine-900">Aggressive Confrontation / Safety Violation</div>
-                    <div class="text-xs text-slate-600 mt-0.5">Hostile adult confrontation, bullying, retaliation, or discrimination.</div>
-                  </div>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <!-- Step 3: Dialogue Readiness -->
-          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-linen-200 shadow-soft">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-pine-700">Step 3 · Dialogue Readiness</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <label class="cursor-pointer">
-                <input type="radio" name="willingness" value="open" class="peer sr-only" checked onchange="updateTriageEngine()">
-                <div class="min-h-[56px] p-3 rounded-2xl border-2 border-linen-200 peer-checked:border-pine-700 peer-checked:bg-pine-50/70 text-center transition-all h-full flex flex-col justify-center">
-                  <span class="text-xs font-bold text-pine-900">Open to NVC</span>
-                  <span class="text-[11px] text-slate-500 mt-0.5">Willing to talk</span>
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="willingness" value="declined" class="peer sr-only" onchange="updateTriageEngine()">
-                <div class="min-h-[56px] p-3 rounded-2xl border-2 border-linen-200 peer-checked:border-pine-700 peer-checked:bg-pine-50/70 text-center transition-all h-full flex flex-col justify-center">
-                  <span class="text-xs font-bold text-pine-900">Declined</span>
-                  <span class="text-[11px] text-slate-500 mt-0.5">Needs guardrails</span>
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="willingness" value="urgent" class="peer sr-only" onchange="updateTriageEngine()">
-                <div class="min-h-[56px] p-3 rounded-2xl border-2 border-linen-200 peer-checked:border-clay-600 peer-checked:bg-clay-50/70 text-center transition-all h-full flex flex-col justify-center">
-                  <span class="text-xs font-bold text-clay-700">Safety Pause</span>
-                  <span class="text-[11px] text-slate-500 mt-0.5">Immediate harm</span>
-                </div>
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Dynamic Board Action Plan & Incident Logger (7 cols on desktop) -->
-        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
-          
-          <!-- Dynamic Action Plan Card -->
-          <div id="action-plan-card" class="bg-white rounded-3xl border border-linen-200 shadow-card overflow-hidden">
-            <div class="bg-pine-700 text-linen-50 px-5 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <span id="pathway-badge" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold bg-pine-800 text-ochre-200 border border-pine-600 uppercase tracking-wide mb-1.5">
-                  Recommended Pathway
-                </span>
-                <h3 id="pathway-title" class="text-lg sm:text-xl font-bold font-serif text-white leading-snug">
-                  Pathway B: NVC Facilitated Mediation
-                </h3>
-              </div>
-              <div class="sm:text-right bg-pine-800/60 sm:bg-transparent px-3 py-2 sm:p-0 rounded-xl">
-                <span class="text-[11px] text-pine-200 uppercase tracking-wider block">Primary Decision-Maker</span>
-                <span id="decision-maker" class="text-xs sm:text-sm font-semibold text-white">Care Circle / Impartial Facilitator</span>
-              </div>
-            </div>
-
-            <div class="p-5 sm:p-6 space-y-5">
-              <!-- Sociocratic Governance Principle -->
-              <div class="bg-linen-100 rounded-2xl p-4 border border-linen-200">
-                <div class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-clay-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                  </svg>
-                  <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-pine-800">Governance & Liability Guardrail</h4>
-                    <p id="governance-guardrail" class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed"></p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Action Checklist -->
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Step-by-Step Care Circle Action Checklist</h4>
-                <ul id="action-steps-list" class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  <!-- Populated dynamically via JS -->
-                </ul>
-              </div>
-
-              <!-- Copyable Neutral Communication Script -->
-              <div class="border-t border-linen-200 pt-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
-                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">NVC-Aligned Communication Template</h4>
-                  <button onclick="copyTemplateText()" class="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-pine-700 text-white hover:bg-pine-800 transition-colors shadow-soft">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
-                    </svg>
-                    <span>Copy Email Template</span>
-                  </button>
-                </div>
-                <textarea id="email-template-box" rows="7" class="w-full rounded-2xl bg-linen-50 border border-linen-300 p-3.5 sm:p-4 text-xs sm:text-sm text-charcoal leading-relaxed focus:outline-none focus:ring-2 focus:ring-pine-600"></textarea>
-              </div>
-            </div>
-          </div>
-
-          <!-- Confidential Board Incident Log Generator -->
-          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-linen-200 shadow-soft">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="text-base sm:text-lg font-bold text-pine-900 font-serif">Confidential Care Circle Incident Log</h3>
-                <p class="text-xs text-slate-500 mt-0.5">Document observable facts (no character judgments) for institutional memory.</p>
-              </div>
-              <span class="self-start sm:self-center px-3 py-1 rounded-full bg-ochre-100 text-ochre-700 border border-ochre-200 text-xs font-semibold">
-                48-Hr Intake Standard
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-3.5">
-              <div>
-                <label for="log-date" class="block text-xs font-bold text-slate-700 mb-1.5">Incident Date</label>
-                <input type="date" id="log-date" class="min-h-[44px] w-full rounded-2xl border border-linen-300 px-3.5 py-2 text-sm bg-linen-50 text-charcoal focus:outline-none focus:ring-2 focus:ring-pine-600">
-              </div>
-              <div>
-                <label for="log-parties" class="block text-xs font-bold text-slate-700 mb-1.5">Anonymized Party Codes</label>
-                <input type="text" id="log-parties" placeholder="e.g., Family A (Host), Family B" class="min-h-[44px] w-full rounded-2xl border border-linen-300 px-3.5 py-2 text-sm bg-linen-50 text-charcoal focus:outline-none focus:ring-2 focus:ring-pine-600">
-              </div>
-            </div>
-
-            <div class="mb-4">
-              <label for="log-notes" class="block text-xs font-bold text-slate-700 mb-1.5">Objective Observation Summary (What was seen/heard?)</label>
-              <textarea id="log-notes" rows="3" placeholder="Record concrete behaviors and confirmed accommodations/bylaw checks without diagnostic labels or blame..." class="w-full rounded-2xl border border-linen-300 p-3.5 text-sm bg-linen-50 text-charcoal focus:outline-none focus:ring-2 focus:ring-pine-600"></textarea>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-linen-200">
-              <label class="inline-flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer min-h-[44px]">
-                <input type="checkbox" id="log-protected-check" checked class="w-4 h-4 rounded text-pine-700 focus:ring-pine-600 border-linen-300">
-                <span>Verified: Action is conduct-based, not protected-class discrimination</span>
-              </label>
-              <button onclick="copyIncidentLog()" class="min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-clay-500 hover:bg-clay-600 text-white text-xs sm:text-sm font-semibold transition-colors shadow-soft">
-                Copy Formatted Log Record
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 2: NVC & SOCIOCRATIC MEDIATION GUIDE                              -->
-    <!-- ===================================================================== -->
-    <section id="view-nvc" class="hidden space-y-5 sm:space-y-6 no-print">
-      
-      <!-- Header Card -->
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-linen-200 shadow-soft">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-clay-600 uppercase tracking-wider mb-1">
-            <span class="w-2 h-2 rounded-full bg-clay-500"></span>
-            <span>Facilitator Playbook</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-pine-900 font-serif">Non-Violent Communication (NVC) & Sociocratic Facilitation</h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-            In a collective, sociocratic homeschool community, board members do not act as punitive judges. Instead, facilitators hold space so families can separate <strong>observable facts</strong> from <strong>stories/evaluations</strong>, identify shared <strong>universal human needs</strong>, and co-create <strong>doable agreements by consent</strong>.
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Organizational Funds</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            FAHA holds the non-profit status, insurance, and budget needed to fund member club supplies and venue rentals.
           </p>
         </div>
-      </div>
 
-      <!-- The 4 Pillars of NVC Responsive Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <!-- Step 1: Observation -->
-        <div class="bg-white rounded-3xl p-5 border border-linen-200 shadow-soft flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 rounded-2xl bg-pine-100 text-pine-800 font-bold flex items-center justify-center text-sm mb-3">1</div>
-            <h3 class="font-bold text-pine-900 text-base font-serif">Observation <span class="text-xs font-sans font-normal text-slate-500 block mt-0.5">Without Evaluation</span></h3>
-            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-              Describe what a video camera would record. Strip away labels like "aggressive," "bully," "permissive," or "disrespectful."
-            </p>
+        <!-- Pillar 3 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 shadow-sm sm:col-span-2 md:col-span-1">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
+            <i data-lucide="heart" class="w-6 h-6"></i>
           </div>
-          <div class="mt-4 pt-3.5 border-t border-linen-200 text-xs space-y-2">
-            <div>
-              <span class="text-clay-600 font-bold block">✗ Evaluation:</span>
-              <span class="text-slate-500 italic">"You let your child bully younger kids."</span>
-            </div>
-            <div>
-              <span class="text-pine-700 font-bold block">✓ Observation:</span>
-              <span class="text-charcoal">"When the 4-year-old stepped back and said 'stop,' the 9-year-old continued tagging them."</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: Feelings -->
-        <div class="bg-white rounded-3xl p-5 border border-linen-200 shadow-soft flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 rounded-2xl bg-pine-100 text-pine-800 font-bold flex items-center justify-center text-sm mb-3">2</div>
-            <h3 class="font-bold text-pine-900 text-base font-serif">Feelings <span class="text-xs font-sans font-normal text-slate-500 block mt-0.5">Not "Faux-Feelings"</span></h3>
-            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-              Name internal emotional states (anxious, overwhelmed, sad, frustrated) rather than disguised accusations ("I feel attacked" or "I feel ignored").
-            </p>
-          </div>
-          <div class="mt-4 pt-3.5 border-t border-linen-200 text-xs space-y-2">
-            <div>
-              <span class="text-clay-600 font-bold block">✗ Faux-Feeling (Blame):</span>
-              <span class="text-slate-500 italic">"I feel disrespected by your parenting."</span>
-            </div>
-            <div>
-              <span class="text-pine-700 font-bold block">✓ Authentic Feeling:</span>
-              <span class="text-charcoal">"I feel anxious and overwhelmed when voices are raised in front of the children."</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 3: Needs -->
-        <div class="bg-white rounded-3xl p-5 border border-linen-200 shadow-soft flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 rounded-2xl bg-pine-100 text-pine-800 font-bold flex items-center justify-center text-sm mb-3">3</div>
-            <h3 class="font-bold text-pine-900 text-base font-serif">Universal Needs <span class="text-xs font-sans font-normal text-slate-500 block mt-0.5">The Root of All Conflict</span></h3>
-            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-              Conflict never exists at the level of needs—only at the level of strategies. Both families want safety, belonging, predictability, and respect.
-            </p>
-          </div>
-          <div class="mt-4 pt-3.5 border-t border-linen-200 text-xs">
-            <span class="text-pine-700 font-bold block mb-2">Common Community Needs:</span>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="px-2.5 py-1 bg-linen-100 border border-linen-200 rounded-full text-charcoal font-medium">Physical Safety</span>
-              <span class="px-2.5 py-1 bg-linen-100 border border-linen-200 rounded-full text-charcoal font-medium">Belonging</span>
-              <span class="px-2.5 py-1 bg-linen-100 border border-linen-200 rounded-full text-charcoal font-medium">Autonomy</span>
-              <span class="px-2.5 py-1 bg-linen-100 border border-linen-200 rounded-full text-charcoal font-medium">Predictability</span>
-              <span class="px-2.5 py-1 bg-linen-100 border border-linen-200 rounded-full text-charcoal font-medium">Inclusion</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 4: Requests -->
-        <div class="bg-white rounded-3xl p-5 border border-linen-200 shadow-soft flex flex-col justify-between">
-          <div>
-            <div class="w-10 h-10 rounded-2xl bg-pine-100 text-pine-800 font-bold flex items-center justify-center text-sm mb-3">4</div>
-            <h3 class="font-bold text-pine-900 text-base font-serif">Doable Requests <span class="text-xs font-sans font-normal text-slate-500 block mt-0.5">Actionable & Present</span></h3>
-            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
-              Ask for concrete, positive actions ("what to do" rather than "what not to do") that can be consented to or negotiated without coercion.
-            </p>
-          </div>
-          <div class="mt-4 pt-3.5 border-t border-linen-200 text-xs space-y-2">
-            <div>
-              <span class="text-clay-600 font-bold block">✗ Vague Demand:</span>
-              <span class="text-slate-500 italic">"Control your kid better next time."</span>
-            </div>
-            <div>
-              <span class="text-pine-700 font-bold block">✓ Concrete Request:</span>
-              <span class="text-charcoal">"Would you be willing to stay within arm's reach during group games with toddlers?"</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive NVC Reframing Translator & Sociocratic Rounds Guide -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-        
-        <!-- Interactive NVC Phrase Translator (6 cols) -->
-        <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-linen-200 shadow-soft flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-clay-600">Interactive Practice Tool</span>
-            <h3 class="text-lg font-bold text-pine-900 font-serif mt-1">Care Circle NVC Reframer</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Select a common reactive statement heard in escalations to see how a facilitator translates it into NVC empathy + Sociocratic inquiry.</p>
-
-            <div class="mt-4">
-              <label for="nvc-scenario-select" class="block text-xs font-bold text-slate-700 mb-1.5">Select Escalated Statement:</label>
-              <select id="nvc-scenario-select" onchange="updateNvcTranslator()" class="min-h-[48px] w-full rounded-2xl border border-linen-300 bg-linen-50 px-3.5 py-2.5 text-xs sm:text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-pine-600">
-                <option value="0">"They confronted me aggressively and their parenting style ruins every gathering."</option>
-                <option value="1">"Their older child is bullying my toddler and they refuse to step in."</option>
-                <option value="2">"The board needs to kick them out of my house event so I don't have to be the bad guy."</option>
-                <option value="3">"That kid uses foul language that goes against our household values."</option>
-                <option value="4">"I refuse to sit in mediation with them—either they leave or I'm quitting the group."</option>
-              </select>
-            </div>
-
-            <div class="mt-4 space-y-3.5 bg-pine-50/80 rounded-2xl p-4 sm:p-5 border border-pine-200">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-pine-800">1. Facilitator Empathy Reflection (To Speaker)</span>
-                <p id="nvc-empathy-output" class="text-xs sm:text-sm text-charcoal mt-1.5 italic leading-relaxed"></p>
-              </div>
-              <div class="border-t border-pine-200 pt-3">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-pine-800">2. Sociocratic Consent-Based Proposal Question</span>
-                <p id="nvc-proposal-output" class="text-xs sm:text-sm text-charcoal mt-1.5 font-medium leading-relaxed"></p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-linen-200 flex items-center justify-between text-xs text-slate-500">
-            <span>Tip: Always reflect feelings & needs <em>before</em> problem-solving.</span>
-          </div>
-        </div>
-
-        <!-- Sociocratic Mediation Protocols (6 cols) -->
-        <div class="lg:col-span-6 bg-white rounded-3xl p-5 sm:p-6 border border-linen-200 shadow-soft space-y-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-clay-600">Collective Governance Mechanics</span>
-            <h3 class="text-lg font-bold text-pine-900 font-serif mt-1">Holding Space Without Top-Down Policing</h3>
-            <p class="text-xs text-slate-600 mt-1">How to structure a 45-minute restorative circle using sociocratic principles.</p>
-          </div>
-
-          <div class="space-y-3">
-            <div class="p-4 rounded-2xl bg-linen-50 border border-linen-200">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-pine-900">1. Speaking in Rounds (Equivalence)</h4>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-pine-100 text-pine-800">No Interruptions</span>
-              </div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Every participant speaks in turn while others listen solely to reflect back what they heard. Cross-talk and immediate rebuttals are paused so quiet voices carry equal weight to loud ones.
-              </p>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-linen-50 border border-linen-200">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-pine-900">2. Consent vs. Consensus ("Safe Enough to Try")</h4>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-ochre-100 text-ochre-700">Paramount Objections</span>
-              </div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Families do not need to become best friends or agree on parenting philosophy (Consensus). They only test whether a coexistence boundary is <strong>"safe enough to try for 60 days"</strong> (Consent: no paramount objection to moving forward).
-              </p>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-linen-50 border border-linen-200">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-pine-900">3. Neurodiversity & Accommodation Lens</h4>
-                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-clay-100 text-clay-700">Inclusion Guardrail</span>
-              </div>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                When neurodivergence is present, shift the question from <em>"How do we punish this behavior?"</em> to <em>"What environmental supports, sensory breaks, or adult-to-child supervision ratios keep every child safe?"</em>
-              </p>
-            </div>
-          </div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Inclusive &amp; Secular</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Strictly secular educational spaces where all homeschooling families are welcomed, respected, and supported.
+          </p>
         </div>
 
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 3: ARCHETYPES OF COMMUNITY CONFLICT (CASE REFERENCE LIBRARY)      -->
-    <!-- ===================================================================== -->
-    <section id="view-archetypes" class="hidden space-y-5 sm:space-y-6 no-print">
-      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-linen-200 shadow-soft">
-        <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-clay-600 uppercase tracking-wider mb-1">
-          <span class="w-2 h-2 rounded-full bg-clay-500"></span>
-          <span>Institutional Memory & Precedents</span>
-        </div>
-        <h2 class="text-xl sm:text-2xl font-bold text-pine-900 font-serif">Archetypes of Community Conflict</h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-3xl leading-relaxed">
-          Anonymized patterns derived from real board experiences. Use these three archetypes to recognize jurisdictional boundaries, avoid common volunteer board pitfalls, and load matching scenarios directly into the Workflow Triage tool.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
-        
-        <!-- Archetype 1 -->
-        <article class="bg-white rounded-3xl border border-linen-200 shadow-soft flex flex-col justify-between overflow-hidden">
-          <div>
-            <div class="bg-pine-700 text-linen-50 px-5 py-4">
-              <div class="flex items-center justify-between text-xs text-pine-200 mb-1">
-                <span>Archetype 01</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-pine-800 text-ochre-200 border border-pine-600 font-semibold">Pathway C + D</span>
-              </div>
-              <h3 class="text-lg font-bold font-serif text-white">Interpersonal Escalation & Refusal to Mediate</h3>
-            </div>
-            
-            <div class="p-5 space-y-4 text-sm">
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">The Pattern</h4>
-                <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
-                  Two adult members hold incompatible parenting styles, creating recurring social tension. One adult confronts the other aggressively. Weeks later, the board is notified. Both internal and professional mediation are declined, and the aggrieved family eventually self-excludes.
-                </p>
-              </div>
-
-              <div class="bg-ochre-50 rounded-2xl p-3.5 border border-ochre-200">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-ochre-700">Governance & Sociocratic Lesson</h4>
-                <p class="text-xs text-slate-700 mt-1 leading-relaxed">
-                  A volunteer board cannot force adults to reconcile. However, placing equal avoidance burdens on both parties penalizes the target of aggression and drives positive members away. Separate <strong>interpersonal incompatibility</strong> from <strong>behavioral aggression</strong>.
-                </p>
-              </div>
-
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-pine-700">Calibrated Board Response</h4>
-                <ul class="mt-1.5 space-y-1.5 text-xs text-slate-600 list-disc pl-4 leading-relaxed">
-                  <li>Apply a neutral <strong>"First-to-RSVP"</strong> rule for small/capped gatherings so neither monopolizes access.</li>
-                  <li>Allow attendance at neutral-hosted events with a strict non-engagement boundary.</li>
-                  <li>Issue a separate written Code of Conduct notice addressing the aggressive confrontation.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-4 bg-linen-100/70 border-t border-linen-200">
-            <button onclick="loadArchetypeIntoTriage('tier1', 'interpersonal', 'declined')" class="min-h-[44px] w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-pine-50 text-pine-800 font-semibold text-xs sm:text-sm border border-pine-300 transition-colors flex items-center justify-center gap-2 shadow-soft">
-              <span>Load into Triage Engine</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </button>
-          </div>
-        </article>
-
-        <!-- Archetype 2 -->
-        <article class="bg-white rounded-3xl border border-linen-200 shadow-soft flex flex-col justify-between overflow-hidden">
-          <div>
-            <div class="bg-pine-700 text-linen-50 px-5 py-4">
-              <div class="flex items-center justify-between text-xs text-pine-200 mb-1">
-                <span>Archetype 02</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-ochre-600 text-white font-semibold">Tier 2 · Pathway A</span>
-              </div>
-              <h3 class="text-lg font-bold font-serif text-white">Boundary Friction & Neurodiversity at Hosted Events</h3>
-            </div>
-            
-            <div class="p-5 space-y-4 text-sm">
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">The Pattern</h4>
-                <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
-                  At a well-attended event hosted in a member's home, an older neurodivergent child repeatedly crosses boundaries clearly set by a much younger child, causing distress perceived as bullying. The host asks the board to disinvite the family from future events they host.
-                </p>
-              </div>
-
-              <div class="bg-ochre-50 rounded-2xl p-3.5 border border-ochre-200">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-ochre-700">Governance & Sociocratic Lesson</h4>
-                <p class="text-xs text-slate-700 mt-1 leading-relaxed">
-                  Separate <strong>private host autonomy</strong> from <strong>collective board authority</strong>. When a board member personally delivers a host's disinvitation, it looks like an official board sanction without due process—creating severe reputational and inclusion risk.
-                </p>
-              </div>
-
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-pine-700">Calibrated Board Response</h4>
-                <ul class="mt-1.5 space-y-1.5 text-xs text-slate-600 list-disc pl-4 leading-relaxed">
-                  <li>Affirm the host's right to set supervision and safety boundaries for their private home.</li>
-                  <li><strong>Do not</strong> deliver disinvitations on the host's behalf; provide NVC phrasing so the host speaks directly.</li>
-                  <li>Offer optional NVC facilitation focused on supervision ratios and sensory accommodations.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-4 bg-linen-100/70 border-t border-linen-200">
-            <button onclick="loadArchetypeIntoTriage('tier2', 'boundaries', 'declined')" class="min-h-[44px] w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-pine-50 text-pine-800 font-semibold text-xs sm:text-sm border border-pine-300 transition-colors flex items-center justify-center gap-2 shadow-soft">
-              <span>Load into Triage Engine</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </button>
-          </div>
-        </article>
-
-        <!-- Archetype 3 -->
-        <article class="bg-white rounded-3xl border border-linen-200 shadow-soft flex flex-col justify-between overflow-hidden">
-          <div>
-            <div class="bg-pine-700 text-linen-50 px-5 py-4">
-              <div class="flex items-center justify-between text-xs text-pine-200 mb-1">
-                <span>Archetype 03</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-pine-900 text-linen-100 font-semibold">Tier 3 · Observe Only</span>
-              </div>
-              <h3 class="text-lg font-bold font-serif text-white">Values Alignment in Private Social Circles</h3>
-            </div>
-            
-            <div class="p-5 space-y-4 text-sm">
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">The Pattern</h4>
-                <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
-                  A small, unlisted gathering meets exclusively in a private residence. One child regularly uses language conflicting with the host's household values. The host removes the attendee—explicitly confirming it is not based on LGBTQIA+ identity, pronouns, or disability—and notifies the board as an FYI.
-                </p>
-              </div>
-
-              <div class="bg-ochre-50 rounded-2xl p-3.5 border border-ochre-200">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-ochre-700">Governance & Sociocratic Lesson</h4>
-                <p class="text-xs text-slate-700 mt-1 leading-relaxed">
-                  Not every interpersonal friction among members is an organizational conflict. Policing private social circles causes mission creep, exhausts volunteer boards, and infringes on members' freedom of association.
-                </p>
-              </div>
-
-              <div>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-pine-700">Calibrated Board Response</h4>
-                <ul class="mt-1.5 space-y-1.5 text-xs text-slate-600 list-disc pl-4 leading-relaxed">
-                  <li>Classify as <strong>Tier 3 (Private Gathering)</strong> outside board jurisdiction.</li>
-                  <li>Confirm no protected-class discrimination occurred that violates core bylaws.</li>
-                  <li>Log the notification objectively in the confidential record and take <strong>zero further action</strong>.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-4 bg-linen-100/70 border-t border-linen-200">
-            <button onclick="loadArchetypeIntoTriage('tier3', 'values', 'open')" class="min-h-[44px] w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-pine-50 text-pine-800 font-semibold text-xs sm:text-sm border border-pine-300 transition-colors flex items-center justify-center gap-2 shadow-soft">
-              <span>Load into Triage Engine</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </button>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 4: ONE-PAGE EXECUTIVE PRINTABLE SOP                               -->
-    <!-- ===================================================================== -->
-    <section id="view-sop" class="hidden">
-      <!-- Print Action Bar (Hidden when printing) -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-linen-200 shadow-soft mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+  <!-- BOARD OF DIRECTORS CAROUSEL SECTION -->
+  <section id="board" class="py-12 md:py-16 bg-slate-50/50 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-pine-900 font-serif">One-Page Board Standard Operating Procedure (SOP)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Formatted to fit cleanly onto a single US Letter page for board binders and PDF export.</p>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100/80 text-brand-800 text-xs font-semibold mb-2">
+            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+            <span>Volunteer Leadership</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Board of Directors</h2>
+          <p class="mt-1 text-slate-600 text-sm">Volunteer homeschool parents guiding FAHA's non-profit mission.</p>
         </div>
-        <button onclick="window.print()" class="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-pine-700 hover:bg-pine-800 text-white text-xs sm:text-sm font-semibold shadow-soft transition-colors shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
-          </svg>
-          <span>Print / Save One-Page PDF</span>
-        </button>
+
+        <!-- Carousel Navigation Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="scrollBoardCarousel(-300)" aria-label="Previous Board Member" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition shadow-sm min-h-[44px] min-w-[44px] flex items-center justify-center">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button onclick="scrollBoardCarousel(300)" aria-label="Next Board Member" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition shadow-sm min-h-[44px] min-w-[44px] flex items-center justify-center">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
       </div>
 
-      <!-- Single-Page Printable Sheet -->
-      <div class="print-only-container bg-white rounded-3xl border border-linen-300 shadow-soft p-5 sm:p-8 max-w-4xl mx-auto">
-        <!-- SOP Header -->
-        <div class="border-b-2 border-pine-800 pb-3 mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <!-- Carousel Container -->
+      <div id="board-carousel" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4 pt-1">
+        
+        <!-- President -->
+        <div class="snap-start shrink-0 w-[260px] sm:w-[280px] bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-clay-600">Board of Directors Governance Policy</span>
-            <h1 class="text-xl font-bold text-pine-900 font-serif">Community Conflict Resolution & NVC Workflow</h1>
-          </div>
-          <div class="text-xs text-slate-600 sm:text-right">
-            <div>Model: Sociocratic / Collective Consent</div>
-            <div>Primary Tool: Non-Violent Communication (NVC)</div>
-          </div>
-        </div>
-
-        <p class="text-xs text-slate-700 mb-4 leading-relaxed">
-          <strong>Purpose:</strong> Establish clear jurisdictional domains, prevent volunteer board burnout, protect member autonomy, and resolve interpersonal or behavioral conflicts through Non-Violent Communication and consent-based governance.
-        </p>
-
-        <!-- Step 1 Responsive Table / Mobile Cards -->
-        <div class="mb-4">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-pine-800 mb-2">Step 1: Assess Domain & Board Jurisdiction</h2>
-          
-          <!-- Desktop/Print Table -->
-          <div class="hidden sm:block print:block overflow-x-auto">
-            <table class="w-full text-left border-collapse border border-slate-300 text-xs">
-              <thead>
-                <tr class="bg-pine-50 text-pine-900">
-                  <th class="border border-slate-300 px-2.5 py-1.5 font-bold">Event Tier</th>
-                  <th class="border border-slate-300 px-2.5 py-1.5 font-bold">Venue & Sponsorship</th>
-                  <th class="border border-slate-300 px-2.5 py-1.5 font-bold">Board Role</th>
-                  <th class="border border-slate-300 px-2.5 py-1.5 font-bold">Decision-Maker</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="border border-slate-300 px-2.5 py-1.5 font-semibold">Tier 1: Official Events</td>
-                  <td class="border border-slate-300 px-2.5 py-1.5">Public venue or org-funded; open to all.</td>
-                  <td class="border border-slate-300 px-2.5 py-1.5"><strong>Enforce:</strong> Uphold Code of Conduct & safety.</td>
-                  <td class="border border-slate-300 px-2.5 py-1.5 font-semibold">Board / Care Circle</td>
-                </tr>
-                <tr class="bg-linen-50">
-                  <td class="border border-slate-300 px-2.5 py-1.5 font-semibold">Tier 2: Member-Hosted</td>
-                  <td class="border border-slate-300 px-2.5 py-1.5">Private home, listed on org calendar.</td>
-                  <td class="border border-slate-300 px-2.5 py-1.5"><strong>Advise:</strong> Balance home autonomy & policy.</td>
-                  <td class="border border-slate-300 px-2.5 py-1.5 font-semibold">Host (Access) / Board (Policy)</td>
-                </tr>
-                <tr>
-                  <td class="border border-slate-300 px-2.5 py-1.5 font-semibold">Tier 3: Private Gatherings</td>
-                  <td class="border border-slate-300 px-2.5 py-1.5">Private home; unlisted, private invite list.</td>
-                  <td class="border border-slate-300 px-2.5 py-1.5"><strong>Observe:</strong> Log if reported; do not police.</td>
-                  <td class="border border-slate-300 px-2.5 py-1.5 font-semibold">Private Host</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Mobile-Only Stacked Cards for Step 1 (Hidden on Desktop & Print) -->
-          <div class="sm:hidden print:hidden space-y-2.5 text-xs">
-            <div class="p-3 rounded-2xl border border-linen-200 bg-linen-50">
-              <div class="font-bold text-pine-900">Tier 1: Official Events</div>
-              <div class="text-slate-600 mt-0.5">Public venue or org-funded; open to all.</div>
-              <div class="mt-1.5 flex justify-between text-[11px] pt-1.5 border-t border-linen-200">
-                <span><strong>Role:</strong> Enforce Conduct</span>
-                <span class="font-semibold text-pine-800">Board / Care Circle</span>
-              </div>
+            <div class="w-20 h-20 mx-auto rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mb-4 font-bold text-xl overflow-hidden border-2 border-brand-500/20">
+              <img src="Russ.jpg" alt="President" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
+              <span class="hidden">PR</span>
             </div>
-            <div class="p-3 rounded-2xl border border-linen-200 bg-linen-50">
-              <div class="font-bold text-pine-900">Tier 2: Member-Hosted</div>
-              <div class="text-slate-600 mt-0.5">Private home, listed on org calendar.</div>
-              <div class="mt-1.5 flex justify-between text-[11px] pt-1.5 border-t border-linen-200">
-                <span><strong>Role:</strong> Advise & Balance</span>
-                <span class="font-semibold text-pine-800">Host / Board</span>
-              </div>
-            </div>
-            <div class="p-3 rounded-2xl border border-linen-200 bg-linen-50">
-              <div class="font-bold text-pine-900">Tier 3: Private Gatherings</div>
-              <div class="text-slate-600 mt-0.5">Private home; unlisted, private invite list.</div>
-              <div class="mt-1.5 flex justify-between text-[11px] pt-1.5 border-t border-linen-200">
-                <span><strong>Role:</strong> Observe & Log Only</span>
-                <span class="font-semibold text-pine-800">Private Host</span>
-              </div>
+            <div class="text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold uppercase tracking-wider mb-1">President</span>
+              <h3 class="text-base font-bold text-slate-900">Board President</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Russell Wrightson serves the group as President. The driving force behind the development of FaHa as a non-profit, 
+                Russell was entrusted with the organization and is committed to maintaining the vital spirit of secularism, inclusion, and community that first made FaHa a home for so many. 
+                He is a homeschooling father of two. 
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- Step 2 -->
-        <div class="mb-4">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-pine-800 mb-2">Step 2: Objective Intake & Triage (Within 48 Hours)</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl border border-slate-200 bg-linen-50/60">
-              <strong class="text-pine-900 block mb-0.5">1. Acknowledge & Log</strong>
-              Record objective observations (dates, venue tier, concrete behaviors) in the confidential board log.
+        <!-- Vice President -->
+        <div class="snap-start shrink-0 w-[260px] sm:w-[280px] bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 mx-auto rounded-full bg-sky-100 text-sky-600 flex items-center justify-center mb-4 font-bold text-xl overflow-hidden border-2 border-sky-500/20">
+              <img src="Chrisi.jpg" alt="Vice President" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
+              <span class="hidden">VP</span>
             </div>
-            <div class="p-3 rounded-xl border border-slate-200 bg-linen-50/60">
-              <strong class="text-pine-900 block mb-0.5">2. Conduct Over Identity</strong>
-              Separate observable behaviors from parenting styles, neurodiversity, or protected identities.
-            </div>
-            <div class="p-3 rounded-xl border border-slate-200 bg-linen-50/60">
-              <strong class="text-pine-900 block mb-0.5">3. Immediate Safety</strong>
-              If physical harm or severe verbal abuse occurred at Tier 1/2, enact a temporary cooling-off pause.
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="mb-4">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-pine-800 mb-2">Step 3: Select Lowest-Intensity Resolution Pathway</h2>
-          <div class="space-y-2 text-xs leading-relaxed">
-            <div class="p-2.5 rounded-xl border border-slate-200">
-              <strong class="text-pine-800">Pathway A — Host Autonomy (Tier 2 & 3):</strong> Empower hosts to communicate their own household boundaries directly. Board members <em>never</em> deliver disinvitations on a host's behalf (prevents private choices from appearing as board sanctions).
-            </div>
-            <div class="p-2.5 rounded-xl border border-slate-200">
-              <strong class="text-pine-800">Pathway B — NVC Facilitated Mediation (Tier 1 & 2):</strong> Facilitate a structured circle using speaking rounds (Observations, Feelings, Needs, Requests) to establish a 60-day coexistence agreement by consent.
-            </div>
-            <div class="p-2.5 rounded-xl border border-slate-200">
-              <strong class="text-pine-800">Pathway C — Structured Containment (When Mediation Is Declined):</strong> Both parties may attend neutral-hosted events with no engagement; neither attends events hosted by the other; small/capped events use a neutral <strong>"First-to-RSVP"</strong> rule.
-            </div>
-            <div class="p-2.5 rounded-xl border border-slate-200">
-              <strong class="text-clay-700">Pathway D — Code of Conduct Action (Severe/Repeated Harm):</strong> Issue a written behavioral notice for aggressive or unsafe conduct at Tier 1/2 events. Continued violations trigger membership suspension by sociocratic board consent.
+            <div class="text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold uppercase tracking-wider mb-1">Vice President</span>
+              <h3 class="text-base font-bold text-slate-900">Vice President</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Chrisi Leake is a lifetime autodidact, passionate about education and learning. 
+                Despite having joined the group in the last few years, she approaches FaHa with the same passion and intention as when it was formed. 
+                Her eclectic interests and non-traditional schooling methods are invaluable to the effort to keep the group aligned with its mission and roots. 
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- Step 4 Footer -->
-        <div class="border-t border-slate-300 pt-2.5 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-slate-600">
-          <div><strong>Step 4 — Closure:</strong> Confirm boundaries in writing via neutral summary; keep active cases strictly confidential.</div>
-          <div class="font-semibold text-pine-800 shrink-0">Review Cycle: Annual Governance Circle</div>
+        <!-- Treasurer -->
+        <div class="snap-start shrink-0 w-[260px] sm:w-[280px] bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 font-bold text-xl overflow-hidden border-2 border-emerald-500/20">
+              <img src="Tristan.jpg" alt="Treasurer" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
+              <span class="hidden">TR</span>
+            </div>
+            <div class="text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wider mb-1">Treasurer</span>
+              <h3 class="text-base font-bold text-slate-900">Treasurer</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Tristan Hinz is balancing work as a contractor, homeschooler and board member. 
+                Tristan leads the chess and board game day through FaHa, which plays to his strengths as an educator. 
+                He builds trust with his kids and others through mutual respect and an infectious sense of curiosity.
+              </p>
+            </div>
+          </div>
         </div>
+
+        <!-- Secretary -->
+        <div class="snap-start shrink-0 w-[260px] sm:w-[280px] bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 mx-auto rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4 font-bold text-xl overflow-hidden border-2 border-indigo-500/20">
+              <img src="Jordan.jpg" alt="Secretary" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
+              <span class="hidden">SC</span>
+            </div>
+            <div class="text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider mb-1">Secretary</span>
+              <h3 class="text-base font-bold text-slate-900">Secretary</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Jordan Mudd is brave. Still parenting young ones she has stepped into a leadership role for FaHa, and we couldn't be more excited. 
+                Jordan embraces the eclectic, secular, and communal nature of the group almost by accident. 
+                We hope she will be an anchor for the group for many years to come!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Board Member at Large -->
+        <div class="snap-start shrink-0 w-[260px] sm:w-[280px] bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 mx-auto rounded-full bg-slate-100 text-slate-600 flex items-center justify-center mb-4 font-bold text-xl overflow-hidden border-2 border-slate-300">
+              <img src="Stephanie.jpg" alt="Board Member at Large" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
+              <span class="hidden">BM</span>
+            </div>
+            <div class="text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider mb-1">At-Large</span>
+              <h3 class="text-base font-bold text-slate-900">Board Member</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Stephanie Hummer has an unwavering willingness to act in support of the organization. 
+                Stephanie makes seeing through even the most complex tasks a joy. She is a homeschooling mother of one. 
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Board Member at Large -->
+        <div class="snap-start shrink-0 w-[260px] sm:w-[280px] bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 mx-auto rounded-full bg-slate-100 text-slate-600 flex items-center justify-center mb-4 font-bold text-xl overflow-hidden border-2 border-slate-300">
+              <img src="Jessica.jpg" alt="Board Member at Large" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')">
+              <span class="hidden">BM</span>
+            </div>
+            <div class="text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold uppercase tracking-wider mb-1">At-Large</span>
+              <h3 class="text-base font-bold text-slate-900">Board Member</h3>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                Jessica Mohrweiss is steady, competent and everywhere! Her willingness to give of herself to better the spaces she is a part of is inspiring.
+                She manages a calm presence despite the absolute storm of activity that surrounds her. We are lucky to have her to keep us in motion, keep us informed, and keep us moving forward.   
+              </p>
+            </div>
+          </div>
+        </div>
+
       </div>
-    </section>
 
-  </main>
+    </div>
+  </section>
 
-  <!-- Footer -->
-  <footer class="bg-linen-100 border-t border-linen-200 py-5 px-4 sm:px-6 lg:px-8 mt-auto no-print">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 text-center sm:text-left">
-      <span class="font-medium text-pine-900">FAHA Governance & Care Circle Toolkit · Collective & Sociocratic Stewardship</span>
-      <span>Observations · Feelings · Universal Needs · Doable Requests</span>
+  <!-- TRIP SCHOLARSHIPS -->
+  <section id="scholarships" class="py-12 md:py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-brand-700 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 shadow-xl flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-8">
+        
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-100 text-xs font-medium mb-3">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>Financial Accessibility</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Homeschool Trip Scholarships</h2>
+          <p class="mt-3 text-slate-200 leading-relaxed text-sm sm:text-base">
+            Cost should never keep a child from learning. FAHA raises non-profit funds to provide need-based trip scholarships for member families attending group outings and educational events.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+          <a href="https://www.zeffy.com/en-US/donation-form/scholarship-funds-4" target="_blank" rel="noopener noreferrer" class="w-full px-6 py-3.5 bg-brand-500/20 text-white font-semibold rounded-xl border border-white/20 hover:bg-brand-500/30 transition text-center text-sm min-h-[48px] flex items-center justify-center">
+            Donate to Scholarship Fund
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+  <!-- CLUB FUNDING REQUEST SECTION -->
+  <section id="funding" class="py-12 md:py-16 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 border border-slate-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-8">
+        
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-semibold mb-3">
+            <i data-lucide="coins" class="w-4 h-4"></i>
+            <span>Member Resource</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Need Budget for a Club?</h2>
+          <p class="mt-3 text-slate-300 text-sm leading-relaxed">
+            FAHA holds non-profit funds to cover member club supplies, venue rentals, and event equipment. Submit a quick budget request—no account required.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
+          <button onclick="openFundingModal()" class="px-6 py-3.5 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition text-center text-sm shadow min-h-[48px] flex items-center justify-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Request Club Funding</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+  <!-- DISCORD COMMUNITY -->
+  <section id="discord" class="py-12 md:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 border border-slate-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-8">
+        
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-semibold mb-3">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+            <span>Community Coordination</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Organized on Discord</h2>
+          <p class="mt-3 text-slate-300 text-sm leading-relaxed">
+            Our private Discord server connects members, schedules club meetups, and shares event details. An invite link is automatically delivered upon joining FAHA membership.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
+          <a href="https://www.zeffy.com/en-US/ticketing/fredericksburg-area-homeschool-associations-memberships" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition text-center text-sm shadow min-h-[48px] flex items-center justify-center">
+            Join &amp; Get Discord Invite
+          </a>
+          <button onclick="openDiscordModal()" class="px-6 py-3.5 bg-slate-800 text-slate-300 border border-slate-700 font-semibold rounded-xl hover:bg-slate-700 transition text-center text-sm min-h-[48px]">
+            Contact a Coordinator
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="mt-auto bg-slate-900 text-slate-400 py-10 md:py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800 text-sm">
+        
+        <div class="md:col-span-2">
+          <a href="#" class="text-white font-bold text-xl tracking-tight flex items-center gap-2">
+            <img src="FaHaLogoSource PNG.jpg" alt="FAHA" class="h-8 w-auto brightness-200" onerror="this.style.display='none'">
+            <span>FAHA</span>
+          </a>
+          <p class="mt-3 text-slate-400 text-xs leading-relaxed max-w-md">
+            FAHA (Secular Homeschool Together) is an officially recognized 501(c)(3) non-profit organization dedicated to empowering member-run secular homeschool communities with club support, trip scholarships, and inclusive connection.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-3 text-xs uppercase tracking-wider">Quick Links</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#about" class="hover:text-white transition py-1 block">About Us</a></li>
+            <li><a href="#structure" class="hover:text-white transition py-1 block">How We Work</a></li>
+            <li><a href="#board" class="hover:text-white transition py-1 block">Leadership</a></li>
+            <li><a href="#scholarships" class="hover:text-white transition py-1 block">Trip Scholarships</a></li>
+            <li><a href="#discord" class="hover:text-white transition py-1 block">Discord Community</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold mb-3 text-xs uppercase tracking-wider">Contact &amp; Governance</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            <strong class="text-slate-300">Fredericksburg Area Homeschool Association</strong><br>
+            10408 Courthouse Rd, PMB #42<br>
+            Spotsylvania, VA 22553<br><br>
+            Email: <a href="mailto:fahahelp@fahahome.com" class="text-brand-500 hover:underline">fahahelp@fahahome.com</a><br>
+            Website: <a href="https://fahahome.com" class="text-brand-500 hover:underline">fahahome.com</a><br>
+            501(c)(3) Tax-Exempt Non-Profit
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
+        <p>&copy; <script>document.write(new Date().getFullYear())</script> FAHA (fahahome.com). All rights reserved.</p>
+        <p>501(c)(3) Non-Profit Organization</p>
+      </div>
     </div>
   </footer>
 
-  <!-- Interactive JavaScript Logic -->
-  <script>
-    // Set default date in Incident Log to today
-    document.addEventListener('DOMContentLoaded', () => {
-      const today = new Date().toISOString().split('T')[0];
-      const dateInput = document.getElementById('log-date');
-      if (dateInput) dateInput.value = today;
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- CLUB FUNDING REQUEST MODAL -->
+  <div id="funding-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-slate-200 p-6 max-h-[90vh] overflow-y-auto">
       
-      updateTriageEngine();
-      updateNvcTranslator();
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <div>
+          <h3 class="font-bold text-slate-800 text-base">Member Club Funding Request</h3>
+          <p class="text-xs text-slate-500">Submit budget requests for club supplies, venues, or materials.</p>
+        </div>
+        <button onclick="closeFundingModal()" aria-label="Close modal" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="funding-form" onsubmit="handleFundingSubmit(event)" class="space-y-3.5">
+        
+        <!-- HONEYPOT DECOY FIELDS (Positioned off-screen, invisible to humans, visible to bots) -->
+        <div class="faha-hp-wrap" aria-hidden="true">
+          <label for="funding_fax">Fax Number</label>
+          <input type="text" id="funding_fax" name="fax_number" tabindex="-1" autocomplete="new-password">
+          <label for="funding_web">Company Website</label>
+          <input type="url" id="funding_web" name="company_website" tabindex="-1" autocomplete="new-password">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Club / Group Name *</label>
+          <input type="text" name="club_name" required placeholder="e.g. FAHA Robotics Club" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Person Name *</label>
+            <input type="text" name="contact_name" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Email *</label>
+            <input type="email" name="contact_email" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Amount Requested ($) *</label>
+          <input type="number" name="amount_requested" required min="1" step="any" placeholder="150.00" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Purpose &amp; Description *</label>
+          <textarea name="purpose" rows="3" required placeholder="Describe what these funds will be used for..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Itemized Cost Breakdown</label>
+          <textarea name="itemized_costs" rows="2" placeholder="e.g. 5x Kits ($20 ea), Venue Rental ($50)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+        </div>
+
+        <button id="funding-submit-btn" type="submit" class="w-full py-3 bg-brand-600 text-white font-bold rounded-xl hover:bg-brand-700 transition text-sm min-h-[48px] shadow">
+          Submit Funding Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DISCORD INQUIRY MODAL -->
+  <div id="discord-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-slate-200 p-6">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="font-bold text-slate-800 text-sm">Contact a Community Coordinator</h3>
+        <button onclick="closeDiscordModal()" aria-label="Close modal" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 mb-2">
+        Have questions about FAHA's secular community or Discord before joining? Send us a quick message.
+      </p>
+      
+      <p class="text-[11px] text-slate-500 mb-4 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+        📍 <strong>Mailing Address:</strong> 10408 Courthouse Rd, PMB #42, Spotsylvania, VA 22553
+      </p>
+
+      <form id="discord-form" onsubmit="handleDiscordSubmit(event)" class="space-y-3">
+        
+        <!-- HONEYPOT DECOY FIELDS (Positioned off-screen, invisible to humans, visible to bots) -->
+        <div class="faha-hp-wrap" aria-hidden="true">
+          <label for="discord_fax">Fax Number</label>
+          <input type="text" id="discord_fax" name="fax_number" tabindex="-1" autocomplete="new-password">
+          <label for="discord_web">Company Website</label>
+          <input type="url" id="discord_web" name="company_website" tabindex="-1" autocomplete="new-password">
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Parent Name *</label>
+          <input type="text" name="contact_name" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Email Address *</label>
+          <input type="email" name="contact_email" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Questions *</label>
+          <textarea name="purpose" rows="3" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+        </div>
+        <button id="discord-submit-btn" type="submit" class="w-full py-3 bg-brand-600 text-white font-bold rounded-lg hover:bg-brand-700 transition text-sm min-h-[44px]">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING SCROLL TO TOP BUTTON -->
+  <button id="scrollToTopBtn" onclick="scrollToTop()" aria-label="Scroll to top" class="fixed bottom-6 right-6 z-40 p-3 hover:px-4 bg-slate-900/70 hover:bg-slate-900/95 text-white rounded-full shadow-lg backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none border border-white/20 flex items-center gap-1.5 group">
+    <i data-lucide="chevron-up" class="w-5 h-5 shrink-0"></i>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 text-xs font-semibold">Back to Top</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: ORGANIZED FOR EASY EDITING                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. CONFIGURATION
+    // -----------------------------------------------------------------------
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwb4Nrn7y3BJ2nPP0BwDA-lpe10Zmzq6nKk0uVvxlURhWR2Q2hEtKmtJwfeaZQfftrC-Q/exec";
+    const MIN_HUMAN_FILL_MS = 2500; // Minimum milliseconds a human takes to fill a form
+
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // -----------------------------------------------------------------------
+    // 2. ANTI-SPAM PROTECTION (HONEYPOT + SPEED CHECK)
+    // -----------------------------------------------------------------------
+    let modalOpenedAt = 0;
+
+    function isSpamSubmission(form) {
+      // Check A: Did a bot fill out either hidden decoy field?
+      const faxTrap = form.querySelector('input[name="fax_number"]')?.value.trim();
+      const webTrap = form.querySelector('input[name="company_website"]')?.value.trim();
+      if (faxTrap || webTrap) {
+        console.warn("[FAHA Anti-Spam] Blocked: Decoy field populated.");
+        return true;
+      }
+
+      // Check B: Was the form submitted inhumanly fast?
+      const elapsedMs = Date.now() - modalOpenedAt;
+      if (modalOpenedAt === 0 || elapsedMs < MIN_HUMAN_FILL_MS) {
+        console.warn(`[FAHA Anti-Spam] Blocked: Submitted too fast (${elapsedMs}ms).`);
+        return true;
+      }
+
+      return false;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. UI & NAVIGATION CONTROLS
+    // -----------------------------------------------------------------------
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function scrollBoardCarousel(amount) {
+      document.getElementById('board-carousel').scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('scrollToTopBtn');
+      if (!btn) return;
+      if (window.scrollY > 300) {
+        btn.classList.remove('opacity-0', 'pointer-events-none');
+        btn.classList.add('opacity-100', 'pointer-events-auto');
+      } else {
+        btn.classList.add('opacity-0', 'pointer-events-none');
+        btn.classList.remove('opacity-100', 'pointer-events-auto');
+      }
     });
 
-    // Toast Notification Helper (Replaces alert())
-    function showToast(message) {
-      const banner = document.getElementById('toast-banner');
-      const msgEl = document.getElementById('toast-message');
-      msgEl.textContent = message;
-      banner.classList.remove('translate-y-24', 'opacity-0');
-      setTimeout(() => {
-        banner.classList.add('translate-y-24', 'opacity-0');
-      }, 3000);
+    // -----------------------------------------------------------------------
+    // 4. MODAL OPEN / CLOSE CONTROLS
+    // -----------------------------------------------------------------------
+    function openFundingModal() {
+      modalOpenedAt = Date.now();
+      document.getElementById('funding-modal').classList.remove('hidden');
     }
 
-    // Navigation Tab Switching
-    function switchTab(tabName) {
-      const views = ['triage', 'nvc', 'archetypes', 'sop'];
-      views.forEach(v => {
-        const section = document.getElementById(`view-${v}`);
-        const btn = document.getElementById(`tab-btn-${v}`);
-        const badge = btn.querySelector('span:first-child');
-        if (v === tabName) {
-          section.classList.remove('hidden');
-          btn.classList.add('bg-white', 'text-pine-800', 'shadow-soft', 'font-semibold', 'border', 'border-linen-200/80');
-          btn.classList.remove('text-slate-600', 'font-medium');
-          if (badge) {
-            badge.classList.add('bg-pine-100', 'text-pine-800');
-            badge.classList.remove('bg-linen-200/80', 'text-slate-700');
-          }
-        } else {
-          section.classList.add('hidden');
-          btn.classList.remove('bg-white', 'text-pine-800', 'shadow-soft', 'font-semibold', 'border', 'border-linen-200/80');
-          btn.classList.add('text-slate-600', 'font-medium');
-          if (badge) {
-            badge.classList.remove('bg-pine-100', 'text-pine-800');
-            badge.classList.add('bg-linen-200/80', 'text-slate-700');
-          }
-        }
-      });
+    function closeFundingModal() {
+      document.getElementById('funding-modal').classList.add('hidden');
     }
 
-    // Load an Archetype directly into the Triage Engine
-    function loadArchetypeIntoTriage(tier, type, willingness) {
-      document.querySelector(`input[name="venueTier"][value="${tier}"]`).checked = true;
-      document.querySelector(`input[name="conflictType"][value="${type}"]`).checked = true;
-      document.querySelector(`input[name="willingness"][value="${willingness}"]`).checked = true;
-      updateTriageEngine();
-      switchTab('triage');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast('Loaded conflict archetype into Triage Engine');
+    function openDiscordModal() {
+      modalOpenedAt = Date.now();
+      document.getElementById('discord-modal').classList.remove('hidden');
     }
 
-    function resetTriage() {
-      document.querySelector('input[name="venueTier"][value="tier1"]').checked = true;
-      document.querySelector('input[name="conflictType"][value="interpersonal"]').checked = true;
-      document.querySelector('input[name="willingness"][value="open"]').checked = true;
-      updateTriageEngine();
-      showToast('Triage selections reset');
+    function closeDiscordModal() {
+      document.getElementById('discord-modal').classList.add('hidden');
     }
 
-    // Dynamic Decision Matrix Logic
-    function updateTriageEngine() {
-      const tier = document.querySelector('input[name="venueTier"]:checked').value;
-      const type = document.querySelector('input[name="conflictType"]:checked').value;
-      const willingness = document.querySelector('input[name="willingness"]:checked').value;
+    // -----------------------------------------------------------------------
+    // 5. FORM SUBMISSION HANDLERS
+    // -----------------------------------------------------------------------
+    async function handleFundingSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
 
-      const badgeEl = document.getElementById('pathway-badge');
-      const titleEl = document.getElementById('pathway-title');
-      const dmEl = document.getElementById('decision-maker');
-      const guardrailEl = document.getElementById('governance-guardrail');
-      const stepsEl = document.getElementById('action-steps-list');
-      const templateEl = document.getElementById('email-template-box');
-
-      let plan = {
-        badge: '',
-        title: '',
-        decisionMaker: '',
-        guardrail: '',
-        steps: [],
-        template: ''
-      };
-
-      if (tier === 'tier3' && willingness !== 'urgent') {
-        plan = {
-          badge: 'Tier 3 · Autonomous Private Circle',
-          title: 'Observe & Log Only (No Board Intervention)',
-          decisionMaker: 'Private Host (Outside Board Domain)',
-          guardrail: 'Unlisted gatherings in private homes fall outside board governance. Policing private friendships drains collective capacity and infringes on freedom of association—provided no protected-class discrimination or severe safety threat spills into official events.',
-          steps: [
-            'Thank the notifying member within 48 hours and clarify that private gatherings remain under host autonomy.',
-            'Confirm objectively that any boundary set was based on conduct/language rather than a protected identity or disability.',
-            'Record a brief, neutral entry in the Confidential Board Log for institutional memory and close the matter.'
-          ],
-          template: `Hi [Member Name],\n\nThank you for keeping the Care Circle informed. Because this gathering took place privately outside our organization's official calendar, hosting and guest decisions remain entirely within your household's autonomy.\n\nWe have noted your update in our confidential governance log to ensure institutional continuity, and no further board action is required. Please let us know if you ever need support around an official calendar event.\n\nWarmly,\n[Your Name], Care Circle`
-        };
-      } else if (willingness === 'urgent' || (type === 'conduct' && tier !== 'tier3')) {
-        plan = {
-          badge: 'Pathway D · Sociocratic Conduct Action',
-          title: 'Safety Pause & Written Behavioral Notice',
-          decisionMaker: 'Board / Care Circle (By Consent)',
-          guardrail: 'While we honor diverse parenting styles and neurodiversity, aggressive adult confrontations, bullying, or unsafe conduct at official/calendar events require clear collective boundaries so targets are not forced to self-exclude.',
-          steps: [
-            'Enact an immediate, neutral cooling-off pause on attendance at Tier 1/2 events while the Care Circle reviews observable facts.',
-            'Separate underlying interpersonal disagreements from the specific aggressive or unsafe conduct.',
-            'Issue a written NVC-grounded behavioral notice specifying observable expectations for future participation, reviewed by sociocratic consent.'
-          ],
-          template: `Hi [Member Name],\n\nFollowing our recent gathering on [Date], the Care Circle reviewed reports of [observable behavior, e.g., raised voices / physical boundary crossings]. While we value every family's place in our collective, our community depends on shared safety and mutual respect.\n\nWe are asking for a [2-week] cooling-off pause from calendar events while we connect individually to discuss concrete agreements for moving forward safely. Are you available for a brief 15-minute check-in call on [Day/Time]?\n\nIn care,\n[Your Name], Care Circle`
-        };
-      } else if (tier === 'tier2' && (type === 'boundaries' || type === 'values')) {
-        plan = {
-          badge: 'Pathway A · Host Autonomy + NVC Coaching',
-          title: 'Empower Direct Host Communication (No Proxy Disinvites)',
-          decisionMaker: 'Private Host (Access) & Care Circle (Policy)',
-          guardrail: 'CRITICAL GUARDRAIL: Never have a board member deliver a disinvitation on a private host’s behalf. Doing so turns a household boundary into an apparent board sanction without due process—creating severe reputational and inclusion risks, especially when neurodiversity is involved.',
-          steps: [
-            'Affirm the host’s autonomy to set supervision, sensory, and behavioral expectations for their private home.',
-            'Coach the host using NVC framing so they can communicate directly with the other family rather than using the board as a messenger.',
-            'If both families are open, offer an optional board-facilitated conversation focused on adult-to-child supervision ratios and accommodations.'
-          ],
-          template: `Hi [Host Name],\n\nThank you for sharing what happened at your home gathering. Because you are hosting in your private residence, you have full autonomy to set the supervision and safety boundaries needed for your household.\n\nTo keep personal hosting choices distinct from formal board rulings, board members do not deliver disinvitations on a host's behalf. However, here is neutral phrasing you can use directly:\n\n"When [younger child] stepped back during play, I felt anxious about safety in our home. Moving forward, we're keeping our home playdates limited to kids who can stay within arm's reach of a parent. I'd love to still connect at larger park meetups."\n\nLet us know if you would like us to facilitate an NVC conversation between both families.\n\nWarmly,\n[Your Name], Care Circle`
-        };
-      } else if (willingness === 'declined') {
-        plan = {
-          badge: 'Pathway C · Structured Containment',
-          title: 'Neutral Coexistence Guardrails & First-to-RSVP',
-          decisionMaker: 'Board / Care Circle Operational Policy',
-          guardrail: 'A volunteer board cannot force adults to mediate. However, placing equal avoidance burdens on both parties often penalizes the aggrieved family. Use neutral operational rules so neither family monopolizes community access.',
-          steps: [
-            'Respect the refusal of mediation without judgment; shift immediately to structural coexistence guardrails.',
-            'Establish the Host Rule: Neither party attends small gatherings hosted by the other.',
-            'Establish the Neutral Event Rule: Both may attend events hosted by neutral members with a strict non-engagement boundary, using a "First-to-RSVP" rule for capacity-capped events.',
-            'If one party engaged in verbal aggression, pair this containment with a separate behavioral reminder.'
-          ],
-          template: `Hi [Party A] and [Party B],\n\nBecause mediation is not the right fit right now, the Care Circle has established simple, neutral guardrails so both families can remain connected to our broader community without direct friction:\n\n1. Host-Driven Events: Neither family will attend gatherings hosted at the other's home.\n2. Neutral Events: Both families are welcome at larger gatherings hosted by neutral members, with a mutual agreement to maintain space and refrain from direct engagement.\n3. Small/Capped Events: Access will follow a neutral "First-to-RSVP" order so neither family is asked to self-exclude.\n\nWe will revisit how this is working in 60 days. Thank you for helping keep our shared spaces peaceful.\n\nWarmly,\n[Your Name], Care Circle`
-        };
-      } else {
-        plan = {
-          badge: 'Pathway B · NVC Facilitated Mediation',
-          title: 'Sociocratic Restorative Circle (Consent-Based)',
-          decisionMaker: 'Impartial Care Circle Facilitator(s)',
-          guardrail: 'Families do not need to share identical parenting philosophies (Consensus). The facilitator guides them through NVC Observations, Feelings, Needs, and Requests to reach a 60-day coexistence agreement by Consent ("safe enough to try").',
-          steps: [
-            'Conduct separate 15-minute NVC intake calls with each party to hear their observations and identify underlying needs (safety, belonging, predictability).',
-            'Convene a 45-minute structured circle using speaking rounds (no interruptions or cross-talk).',
-            'Co-create 2–3 concrete, doable behavioral requests and test them for 60 days using Sociocratic Consent.'
-          ],
-          template: `Hi [Party A] and [Party B],\n\nThank you both for your openness to a constructive conversation. Our goal is not to judge parenting styles or re-litigate past moments, but to understand what each family needs to feel safe, respected, and at ease at community gatherings.\n\nI would like to invite you to a 45-minute facilitated NVC circle on [Date/Time] at [Location/Link]. We will use structured speaking rounds so each person is heard without interruption, and work toward a simple 60-day agreement that feels workable for everyone.\n\nPlease reply to confirm if this time works for you.\n\nIn partnership,\n[Your Name], Care Circle Facilitator`
-        };
+      // Silent block if bot is detected
+      if (isSpamSubmission(form)) {
+        alert("Your funding request has been submitted to the FAHA Board!");
+        form.reset();
+        closeFundingModal();
+        return;
       }
 
-      // Render into DOM
-      badgeEl.textContent = plan.badge;
-      titleEl.textContent = plan.title;
-      dmEl.textContent = plan.decisionMaker;
-      guardrailEl.textContent = plan.guardrail;
+      const submitBtn = document.getElementById('funding-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Submitting Request...";
 
-      stepsEl.innerHTML = plan.steps.map((step, idx) => `
-        <li class="flex items-start gap-3">
-          <span class="w-6 h-6 rounded-full bg-pine-100 text-pine-800 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-          <span>${step}</span>
-        </li>
-      `).join('');
+      // Strip decoy fields before sending to Google Sheets
+      const formData = new FormData(form);
+      formData.delete('fax_number');
+      formData.delete('company_website');
 
-      templateEl.value = plan.template;
-    }
-
-    // Copy Communication Template to Clipboard
-    function copyTemplateText() {
-      const textarea = document.getElementById('email-template-box');
-      textarea.select();
-      textarea.setSelectionRange(0, 99999);
       try {
-        document.execCommand('copy');
-        showToast('NVC email template copied to clipboard');
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        });
+        alert("Your funding request has been submitted to the FAHA Board!");
+        form.reset();
+        closeFundingModal();
       } catch (err) {
-        showToast('Unable to copy automatically—please press Ctrl+C');
+        alert("Thank you! Your request was submitted.");
+        form.reset();
+        closeFundingModal();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Submit Funding Request";
       }
     }
 
-    // Copy Formatted Confidential Incident Log
-    function copyIncidentLog() {
-      const date = document.getElementById('log-date').value || 'Unspecified Date';
-      const parties = document.getElementById('log-parties').value.trim() || 'Anonymized Parties';
-      const notes = document.getElementById('log-notes').value.trim() || 'No additional notes entered.';
-      const verified = document.getElementById('log-protected-check').checked ? 'YES (Conduct-based)' : 'REVIEW NEEDED';
-      const tier = document.querySelector('input[name="venueTier"]:checked').value.toUpperCase();
-      const pathway = document.getElementById('pathway-title').textContent;
+    async function handleDiscordSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
 
-      const formattedRecord = `CONFIDENTIAL CARE CIRCLE INCIDENT LOG\n` +
-        `----------------------------------------\n` +
-        `Date Logged: ${date}\n` +
-        `Venue Classification: ${tier}\n` +
-        `Parties: ${parties}\n` +
-        `Selected Pathway: ${pathway}\n` +
-        `Non-Discrimination Check: ${verified}\n` +
-        `Objective Observation Summary:\n${notes}\n` +
-        `----------------------------------------`;
+      // Silent block if bot is detected
+      if (isSpamSubmission(form)) {
+        alert("Thank you! Your message has been sent to our FAHA community coordinators.");
+        form.reset();
+        closeDiscordModal();
+        return;
+      }
 
-      const tempInput = document.createElement('textarea');
-      tempInput.value = formattedRecord;
-      document.body.appendChild(tempInput);
-      tempInput.select();
+      const submitBtn = document.getElementById('discord-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Sending...";
+
+      const formData = new FormData();
+      formData.append('club_name', 'General Discord / Coordinator Inquiry');
+      formData.append('contact_name', form.querySelector('input[name="contact_name"]').value);
+      formData.append('contact_email', form.querySelector('input[name="contact_email"]').value);
+      formData.append('amount_requested', 'N/A');
+      formData.append('purpose', form.querySelector('textarea[name="purpose"]').value);
+
       try {
-        document.execCommand('copy');
-        showToast('Confidential incident log copied to clipboard');
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formData
+        });
+        alert("Thank you! Your message has been sent to our FAHA community coordinators.");
+        form.reset();
+        closeDiscordModal();
       } catch (err) {
-        showToast('Copy failed—please copy manually');
+        alert("Thank you! Your message was sent.");
+        form.reset();
+        closeDiscordModal();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Send Message";
       }
-      document.body.removeChild(tempInput);
-    }
-
-    // Interactive NVC Reframer Data & Updater
-    const nvcExamples = [
-      {
-        empathy: `"It sounds like when voices were raised at the gathering, you felt shaken and overwhelmed, because physical and emotional safety for your family is deeply important to you. Is that accurate?"`,
-        proposal: `"Would you be willing to explore a concrete coexistence agreement—such as spatial boundaries or a First-to-RSVP structure—that protects everyone's need for safety without requiring you to share the same parenting philosophy?"`
-      },
-      {
-        empathy: `"Hearing how distressed your younger child was, it sounds like you felt protective and anxious, wanting reassurance that little ones' physical boundaries will be respected during group play."`,
-        proposal: `"What environmental supports or adult-to-child supervision agreements would make gatherings feel safe enough for both children to participate?"`
-      },
-      {
-        empathy: `"It sounds like you're feeling caught between wanting a peaceful gathering in your home and feeling uncomfortable delivering a difficult boundary message alone."`,
-        proposal: `"Because your home is your private space, you hold full authority over guest boundaries. Would it support you if we practiced a brief, compassionate NVC script together so you can share your boundary directly?"`
-      },
-      {
-        empathy: `"It sounds like you value creating a calm, intentional environment in your home, and when certain language is used around your kids, you feel uneasy because alignment with your household agreements matters to you."`,
-        proposal: `"Since this is a private gathering in your home, you're free to set household communication norms directly with guests. Would you like any support phrasing that boundary clearly?"`
-      },
-      {
-        empathy: `"It sounds like you're feeling exhausted by this tension and want clarity and peace of mind so you aren't walking on eggshells at community events."`,
-        proposal: `"We completely respect your decision not to mediate. Would you consent to trying a 60-day structured containment plan—where neither family attends the other's hosted events, and small events use First-to-RSVP—so you don't have to leave the community?"`
-      }
-    ];
-
-    function updateNvcTranslator() {
-      const idx = document.getElementById('nvc-scenario-select').value;
-      const item = nvcExamples[idx];
-      document.getElementById('nvc-empathy-output').textContent = item.empathy;
-      document.getElementById('nvc-proposal-output').textContent = item.proposal;
     }
   </script>
 </body>
