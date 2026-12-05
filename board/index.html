@@ -1140,22 +1140,22 @@
         <button type="button" class="tier-btn selected" data-tier="green">
           <span class="tier-pill green">Tier 1 &middot; Green</span>
           <span class="tier-title">Peer / Direct NVC</span>
-          <span class="tier-desc">Everyday friction, misunderstandings, or role preference shifts with low emotional heat.</span>
+          <span class="tier-desc">Everyday friction, misunderstandings.</span>
         </button>
         <button type="button" class="tier-btn" data-tier="yellow">
           <span class="tier-pill yellow">Tier 2 &middot; Yellow</span>
           <span class="tier-title">Facilitated Circle / Domain</span>
-          <span class="tier-desc">Recurring tension affecting a board domain, meeting cadence, or shared agreement.</span>
+          <span class="tier-desc">Recurring tension.</span>
         </button>
         <button type="button" class="tier-btn" data-tier="orange">
           <span class="tier-pill orange">Tier 3 &middot; Orange</span>
           <span class="tier-title">Care Steward / Formal Process</span>
-          <span class="tier-desc">Repeated boundary strain, heated exchange, or unresolved impact needing neutral facilitation.</span>
+          <span class="tier-desc">Repeated boundary strain.</span>
         </button>
         <button type="button" class="tier-btn" data-tier="red">
           <span class="tier-pill red">Tier 4 &middot; Blue</span>
           <span class="tier-title">Safety / Fiduciary / Escalation</span>
-          <span class="tier-desc">Immediate safety risk, harassment, policy breach, or fiduciary/legal concern requiring urgent action.</span>
+          <span class="tier-desc">Immediate safety risk.</span>
         </button>
       </div>
 
@@ -1165,7 +1165,7 @@
     <div class="card">
       <div class="section-head">
         <h2>2. Incident &amp; Tension Report</h2>
-        <p>Record known facts and submit directly to the shared CSV via the backend Web App endpoint.</p>
+        <p>Record known facts.</p>
       </div>
 
       <form id="incident-form">
@@ -1201,33 +1201,19 @@
 
         <div class="field" style="margin-top: 12px;">
           <label for="rep-obs">Observations (Specific, Observable Facts Only)</label>
-          <textarea id="rep-obs" placeholder="What happened, when, and in what setting—without labels, mind-reading, or blame?" required></textarea>
+          <textarea id="rep-obs" placeholder="What happened, when, and in what setting" required></textarea>
         </div>
 
         <div class="form-grid two-col" style="margin-top: 12px;">
           <div class="field">
             <label for="rep-feeling">Feelings Reported</label>
-            <input type="text" id="rep-feeling" placeholder="e.g., Overwhelmed, tense, disconnected, hopeful" />
+            <input type="text" id="rep-feeling" placeholder="Use feeling list for help" />
           </div>
           <div class="field">
             <label for="rep-request">Concrete Request / Next Step</label>
-            <input type="text" id="rep-request" placeholder="e.g., Clarify host role boundaries before the next gathering" />
+            <input type="text" id="rep-request" placeholder="Board Member Suggestion for resolving the conflict" />
           </div>
         </div>
-
-        <div class="field" style="margin-top: 12px;">
-          <label for="rep-webhook">Backend Web App URL (Shared CSV Endpoint)</label>
-          <input type="url" id="rep-webhook" placeholder="https://script.google.com/macros/s/.../exec" />
-        </div>
-
-        <div class="btn-row">
-          <button type="submit" class="btn btn-primary" id="submit-report-btn">Submit Report to Shared CSV</button>
-          <button type="reset" class="btn" id="clear-report-btn">Clear Form</button>
-        </div>
-
-        <div id="submit-feedback" class="submit-feedback" role="status" aria-live="polite"></div>
-      </form>
-    </div>
   </section>
 
   <!-- TAB 2: NVC & SOCIOCRACY -->
@@ -1481,7 +1467,7 @@
     green: {
       title: "Tier 1 (Forest Green) — Peer / Direct NVC",
       summary: "Everyday friction, scheduling mix-ups, or clarifying expectations directly between peers.",
-      recommendation: "Recommended Board Posture: Light-touch support. Encourage direct NVC check-ins or clear host/home expectations rather than formal board rulings.",
+      recommendation: "Recommended Response: Set up a concrete check-in for the future to ensure the problem has resolved.",
       steps: [
         "Clarify concrete observations and host/event boundaries before escalating.",
         "Distinguish private/home norms from group-wide membership rules.",
