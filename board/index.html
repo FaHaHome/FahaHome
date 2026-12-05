@@ -943,6 +943,83 @@
   .sop-box li + li {
     margin-top: 4px;
   }
+
+  .sop-flow-desktop {
+    display: none;
+  }
+
+  .sop-flow-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  @media (min-width: 700px) {
+    .sop-flow-desktop {
+      display: block;
+    }
+
+    .sop-flow-mobile {
+      display: none;
+    }
+  }
+
+  .flow-m-step,
+  .flow-m-branch,
+  .flow-m-outcome {
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    position: relative;
+  }
+
+  .flow-m-step.primary {
+    background: var(--pine-soft);
+    border-color: var(--pine);
+  }
+
+  .flow-m-branch {
+    background: var(--ochre-soft);
+    border-color: rgba(183, 132, 50, 0.45);
+  }
+
+  .flow-m-outcome.ok {
+    background: var(--pine-soft);
+    border-color: rgba(45, 90, 71, 0.45);
+  }
+
+  .flow-m-outcome.warn {
+    background: var(--terracotta-soft);
+    border-color: rgba(184, 93, 67, 0.45);
+  }
+
+  .flow-m-outcome.hate {
+    background: var(--plum-soft);
+    border-color: rgba(108, 74, 102, 0.55);
+  }
+
+  .flow-m-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pine-dark);
+    margin-bottom: 3px;
+  }
+
+  .flow-m-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .flow-m-body {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
 </style>
 </head>
 <body>
@@ -984,7 +1061,7 @@
   <section id="view-triage" class="panel active" role="tabpanel" aria-labelledby="tab-1">
     <div class="card">
       <div class="section-head">
-        <h2>1. Jurisdictional Triage</h2>
+        <h2>1. Degree of Conflict</h2>
         <p>Select the tier that matches the situation before submitting report details.</p>
       </div>
 
@@ -1125,7 +1202,7 @@
     </div>
   </section>
 
-  <!-- TAB 4: BOARD SOP -->
+  <!-- TAB 4: Standard Operating Procedure  -->
   <section id="view-sop" class="panel" role="tabpanel" aria-labelledby="tab-4">
     <div class="card">
       <div class="sop-sheet">
@@ -1135,6 +1212,168 @@
             <h2>Fahahome Board Conflict &amp; Consent SOP</h2>
           </div>
           <p>Sociocratic consent &middot; NVC sequence &middot; Clear boundaries</p>
+        </div>
+
+        <div class="sop-box" style="margin-top:12px;">
+          <h3>Board Resolution Practices Flowchart</h3>
+          <p style="margin-bottom:10px;">Responsive across desktop and mobile: starts at Step 1 when a conflict reaches the board, forks by setting/parties, applies mediation or RSVP/event rules, and enforces group removal if hate is shown.</p>
+
+          <!-- Desktop / Tablet SVG Flowchart (visible >= 700px) -->
+          <div class="sop-flow-desktop">
+            <svg viewBox="0 0 920 560" style="width:100%;max-width:920px;height:auto;display:block;margin:0 auto;" role="img" aria-label="Board Resolution Practices Flowchart">
+              <defs>
+                <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d5a47" />
+                </marker>
+                <marker id="flow-arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d43" />
+                </marker>
+              </defs>
+
+              <!-- Step 1 Top Box -->
+              <rect x="235" y="14" width="450" height="58" rx="12" fill="#e3ece7" stroke="#2d5a47" stroke-width="1.8" />
+              <text x="460" y="39" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1d3f31">Step 1: The Conflict Reaches the Board</text>
+              <text x="460" y="58" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1f2a24">Check setting, who is involved, &amp; whether hate behavior is present</text>
+
+              <!-- Vertical trunk & 3 Fork lines -->
+              <line x1="460" y1="72" x2="460" y2="98" stroke="#2d5a47" stroke-width="1.6" />
+              <line x1="155" y1="98" x2="765" y2="98" stroke="#2d5a47" stroke-width="1.6" />
+              <line x1="155" y1="98" x2="155" y2="120" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="460" y1="98" x2="460" y2="120" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="765" y1="98" x2="765" y2="120" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+
+              <!-- Fork 1: Host & Attendee in Private / Publicly Reserved Space -->
+              <rect x="20" y="124" width="270" height="84" rx="10" fill="#fcfaf5" stroke="#2d5a47" stroke-width="1.5" />
+              <text x="155" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1d3f31">Fork A: Host &amp; Attendee</text>
+              <text x="155" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Private home or publicly reserved</text>
+              <text x="155" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space between host &amp; attendee</text>
+
+              <!-- Fork 2: Two Attendees in Private / Publicly Reserved Space (No Host) -->
+              <rect x="325" y="124" width="270" height="84" rx="10" fill="#f7efe0" stroke="#b78432" stroke-width="1.5" />
+              <text x="460" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Fork B: Two Attendees (No Host)</text>
+              <text x="460" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Private home or publicly reserved</text>
+              <text x="460" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space between two attendees</text>
+
+              <!-- Fork 3: Two Attendees (No Host Involved) -->
+              <rect x="630" y="124" width="270" height="84" rx="10" fill="#f7efe0" stroke="#b78432" stroke-width="1.5" />
+              <text x="765" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Fork C: Two Attendees (No Host)</text>
+              <text x="765" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Between two attendees across</text>
+              <text x="765" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">group settings (no host involved)</text>
+
+              <!-- Arrows down from Forks -->
+              <line x1="155" y1="208" x2="155" y2="234" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="460" y1="208" x2="460" y2="234" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="765" y1="208" x2="765" y2="234" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+
+              <!-- Action under Fork A -->
+              <rect x="20" y="238" width="270" height="96" rx="10" fill="#e3ece7" stroke="#2d5a47" stroke-width="1.5" />
+              <text x="155" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1d3f31">Host Event Attendance Right</text>
+              <text x="155" y="277" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">In a private or publicly reserved</text>
+              <text x="155" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space, it is always within the</text>
+              <text x="155" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">event host's right to request a</text>
+              <text x="155" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#1d3f31">member no longer attend these events</text>
+
+              <!-- Action under Fork B -->
+              <rect x="325" y="238" width="270" height="96" rx="10" fill="#fcfaf5" stroke="#b78432" stroke-width="1.5" />
+              <text x="460" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Host Mediation or Board Escalation</text>
+              <text x="460" y="277" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">In a private or publicly reserved</text>
+              <text x="460" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space, the host may mediate the</text>
+              <text x="460" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">challenge themselves OR escalate to</text>
+              <text x="460" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#785314">the board for mediation</text>
+
+              <!-- Action under Fork C -->
+              <rect x="630" y="238" width="270" height="96" rx="10" fill="#fcfaf5" stroke="#b78432" stroke-width="1.5" />
+              <text x="765" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Board Mediation &amp; Boundaries</text>
+              <text x="765" y="277" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Without a host to set home/event</text>
+              <text x="765" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">exclusion, route to mediation and</text>
+              <text x="765" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">RSVP/attendance boundary options</text>
+              <text x="765" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#785314">below</text>
+
+              <!-- Connect Fork B & Fork C into Mediation Outcomes -->
+              <path d="M 460 334 L 460 356 L 765 356 L 765 334" fill="none" stroke="#2d5a47" stroke-width="1.5" />
+              <line x1="612" y1="356" x2="612" y2="378" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+
+              <!-- Mediation Accepted -->
+              <rect x="20" y="382" width="270" height="92" rx="10" fill="#e3ece7" stroke="#2d5a47" stroke-width="1.5" />
+              <text x="155" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1d3f31">Mediation Accepted</text>
+              <text x="155" y="424" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Use consent-based NVC</text>
+              <text x="155" y="440" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">communication tools (Observations,</text>
+              <text x="155" y="456" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Feelings, Needs, Requests)</text>
+
+              <!-- Mediation Fails / Not Accepted: Obviously Aggrieved Party -->
+              <rect x="315" y="382" width="285" height="92" rx="10" fill="#f6e7e2" stroke="#b85d43" stroke-width="1.5" />
+              <text x="457" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#7e3622">Mediation Declined / Fails:</text>
+              <text x="457" y="420" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#7e3622">Obviously Aggrieved Party</text>
+              <text x="457" y="438" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Aggrieved party may get "priority RSVP";</text>
+              <text x="457" y="454" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">other party does not attend if aggrieved</text>
+              <text x="457" y="468" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">has registered</text>
+
+              <!-- Mediation Fails / Not Accepted: No Obviously Aggrieved Party -->
+              <rect x="625" y="382" width="275" height="92" rx="10" fill="#f7efe0" stroke="#b78432" stroke-width="1.5" />
+              <text x="762" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Mediation Declined / Fails:</text>
+              <text x="762" y="420" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#785314">No Obviously Aggrieved Party</text>
+              <text x="762" y="438" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Split RSVP week to week, or in</text>
+              <text x="762" y="454" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">whatever format is logical and</text>
+              <text x="762" y="468" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">agreeable</text>
+
+              <!-- Hate Behavior Override Bar at Bottom -->
+              <line x1="460" y1="474" x2="460" y2="494" stroke="#b85d43" stroke-width="1.6" marker-end="url(#flow-arrow-warn)" />
+              <rect x="90" y="498" width="740" height="48" rx="10" fill="#efe7ee" stroke="#6c4a66" stroke-width="1.8" />
+              <text x="460" y="518" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#4b2f47">Hate Behavior Check (Applies Across Any Path)</text>
+              <text x="460" y="536" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#1f2a24">If any party is shown to be behaving out of hate, that party is removed from the group</text>
+            </svg>
+          </div>
+
+          <!-- Mobile Step-by-Step Flow Cards (visible < 700px) -->
+          <div class="sop-flow-mobile">
+            <div class="flow-m-step primary">
+              <div class="flow-m-badge">Step 1 &middot; Intake</div>
+              <div class="flow-m-title">The Conflict Reaches the Board</div>
+              <div class="flow-m-body">Forks into three setting/party branches below, while checking for hate behavior across all paths.</div>
+            </div>
+
+            <div class="flow-m-branch">
+              <div class="flow-m-badge">Fork A &middot; Host &amp; Attendee</div>
+              <div class="flow-m-title">Private Home or Publicly Reserved Space (Host &amp; Attendee)</div>
+              <div class="flow-m-body">It is always within the right of the event host to request a member no longer attend these events.</div>
+            </div>
+
+            <div class="flow-m-branch">
+              <div class="flow-m-badge">Fork B &middot; Two Attendees (No Host)</div>
+              <div class="flow-m-title">Private Home or Publicly Reserved Space (No Host Involved)</div>
+              <div class="flow-m-body">The host may mediate the challenge themselves or escalate to the board for the challenge to be mediated.</div>
+            </div>
+
+            <div class="flow-m-branch">
+              <div class="flow-m-badge">Fork C &middot; Two Attendees (No Host)</div>
+              <div class="flow-m-title">Between Two Attendees (No Host Involved)</div>
+              <div class="flow-m-body">Proceeds to mediation options and attendance/RSVP boundary rules below.</div>
+            </div>
+
+            <div class="flow-m-outcome ok">
+              <div class="flow-m-badge">Mediation Accepted</div>
+              <div class="flow-m-title">Consent-Based NVC Communication</div>
+              <div class="flow-m-body">Consent-based NVC communication tools should be used.</div>
+            </div>
+
+            <div class="flow-m-outcome warn">
+              <div class="flow-m-badge">Mediation Declined / Fails &middot; Aggrieved Party</div>
+              <div class="flow-m-title">Obviously Aggrieved Party</div>
+              <div class="flow-m-body">The aggrieved party may have "priority RSVP" to these events, and the other party should not attend if the aggrieved has registered.</div>
+            </div>
+
+            <div class="flow-m-outcome">
+              <div class="flow-m-badge">Mediation Declined / Fails &middot; Neutral</div>
+              <div class="flow-m-title">No Obviously Aggrieved Party</div>
+              <div class="flow-m-body">RSVP should be split week to week, or in whatever format is logical and agreeable.</div>
+            </div>
+
+            <div class="flow-m-outcome hate">
+              <div class="flow-m-badge">Hate Behavior Rule</div>
+              <div class="flow-m-title">Removal From Group</div>
+              <div class="flow-m-body">If any party is shown to be behaving out of hate, that party is removed from the group.</div>
+            </div>
+          </div>
         </div>
 
         <div class="sop-grid">
@@ -1151,8 +1390,8 @@
             <ul>
               <li><strong>Green:</strong> Direct peer conversation using NVC.</li>
               <li><strong>Yellow:</strong> Circle or domain facilitator review.</li>
-              <li><strong>Orange:</strong> Care steward neutral process for repeated/heated strain.</li>
-              <li><strong>Red:</strong> Immediate safety, harassment, or fiduciary escalation.</li>
+              <li><strong>Red:</strong> Care steward neutral process for repeated/heated strain.</li>
+              <li><strong>Purple:</strong> Immediate safety, harassment, or fiduciary escalation.</li>
             </ul>
           </div>
           <div class="sop-box">
@@ -1170,37 +1409,41 @@
   const TRIAGE_DATA = {
     green: {
       title: "Tier 1 (Green) — Peer / Direct NVC",
-      summary: "Best for everyday friction, scheduling mix-ups, or clarifying expectations directly between peers.",
+      summary: "Everyday friction, scheduling mix-ups, or clarifying expectations directly between peers.",
+      recommendation: "Recommended Board Posture: Light-touch support. Encourage direct NVC check-ins or clear host/home expectations rather than formal board rulings.",
       steps: [
-        "Share a specific observation first without blaming language.",
-        "Name the core need behind your request and check timing with the other person.",
-        "Log the factual summary in the report form below if helpful for pattern tracking."
+        "Clarify concrete observations and host/event boundaries before escalating.",
+        "Distinguish private/home norms from group-wide membership rules.",
+        "Submit factual details below for shared board record-keeping."
       ]
     },
     yellow: {
       title: "Tier 2 (Yellow) — Facilitated Circle / Domain",
-      summary: "Best when a recurring issue touches a board domain, domain policy, or meeting rhythm.",
+      summary: "Recurring tension affecting a board domain, event series, supervision norm, or shared agreement.",
+      recommendation: "Recommended Board Posture: Facilitate clear agreements, event-specific boundaries, or a time-bound sociocratic experiment rather than sweeping group bans when avoidable.",
       steps: [
-        "Bring the observation and affected need to the relevant circle or domain lead.",
-        "Propose a time-bound experiment using sociocratic consent ('safe enough to try').",
-        "Submit the incident/tension details below so the circle has shared context."
+        "Identify whether the friction applies to a specific hosted event/home or broader group spaces.",
+        "Offer structured mediation or clear boundary agreements tailored to the setting.",
+        "Submit factual details below so the board can track patterns and next steps."
       ]
     },
     orange: {
-      title: "Tier 3 (Orange) — Care Steward / Formal Process",
-      summary: "Best when prior direct talks stalled, tone escalated, or boundary strain is repeating.",
+      title: "Tier 3 (Orange) — Care Steward / Formal Mediation",
+      summary: "Repeated boundary strain, aggressive/accusatory confrontation, or unresolved impact needing neutral facilitation.",
+      recommendation: "Recommended Board Posture: Offer neutral board or third-party mediation, clarify unavoidable-contact event boundaries, and protect emotional/physical safety without taking punitive sides prematurely.",
       steps: [
-        "Request neutral facilitation through a designated Care Steward rather than debating in thread.",
-        "Separate factual timeline and impact from character judgments.",
-        "Submit the structured report below so stewards have accurate facts."
+        "Offer neutral mediation (board or third-party) and document whether parties accept or decline.",
+        "Clarify practical boundaries for shared vs. host-led events without forcing unilateral group departure.",
+        "Submit factual details below so stewards have accurate context."
       ]
     },
     red: {
       title: "Tier 4 (Red) — Safety / Fiduciary / Escalation",
-      summary: "Reserved for safety concerns, harm, policy violations, or financial/fiduciary risks.",
+      summary: "Immediate safety risk, severe boundary harm, policy breach, or fiduciary/legal concern requiring urgent action.",
+      recommendation: "Recommended Board Posture: Prioritize immediate safety and clear protective boundaries first, followed by formal board/governance review.",
       steps: [
-        "Prioritize immediate physical, emotional, or organizational safety first.",
-        "Escalate directly to designated governance/safety officers per board protocol.",
+        "Address immediate physical, emotional, or organizational safety risks first.",
+        "Route to designated governance/safety leads per board SOP.",
         "Submit factual details below for official record-keeping."
       ]
     }
@@ -1253,171 +1496,95 @@
 
   const ARCHETYPES = [
     {
-      code: "Pattern 01",
-      title: "Parenting & Caregiving Clashes",
-      tier: "Yellow / Orange",
-      summary: "Different caregiving norms or stress levels during shared work or gatherings.",
+      code: "Conflict 01",
+      title: "Parenting Clash, Aggressive Confrontation & Group Departure",
+      tier: "Orange",
+      summary: "Two parents clash over parenting style while kids regularly fuss in social settings; an aggressive, accusatory confrontation happens before the board is notified.",
       examples: [
         {
-          text: "Disagreement over how quickly to step in when children argue during a working session.",
-          meta: "Historical context: Tier 2 Domain · Needs: Safety, Mutual Care, Clarity"
+          text: "Kids regularly fuss with each other in social spaces, making gatherings difficult, followed by an aggressive and accusatory confrontation between parents.",
+          meta: "Outcome & Reflection: Board & third-party mediation declined; request to skip each other's planned and unavoidable small events ended with aggrieved family leaving the group—raising whether earlier structured boundary agreements could have prevented exit."
         },
         {
-          text: "One parent needing quiet focus while another carries active caregiving without a pre-agreed handoff.",
-          meta: "Historical context: Tier 1–2 · Needs: Mutual Care, Autonomy"
-        },
-        {
-          text: "Tension over snack, screen, or bedtime routines running past agreed gathering hours.",
-          meta: "Historical context: Tier 2 · Needs: Clarity, Rest"
-        }
-      ],
-      preset: {
-        tier: "Yellow (Facilitated Circle / Domain)",
-        jurisdiction: "Parenting & Youth Care",
-        need: "Clarity & Mutual Care",
-        obs: "Caregiving coverage and quiet-work boundaries shifted mid-session without a shared handoff.",
-        feeling: "Stretched and uncertain",
-        request: "Set a clear caregiving rotation and quiet-block agreement at the start of gatherings."
-      }
-    },
-    {
-      code: "Pattern 02",
-      title: "Escalated Confrontation & Tone",
-      tier: "Orange / Red",
-      summary: "Discussions shift from concrete observations to sharp pushback or defensive exchanges.",
-      examples: [
-        {
-          text: "A critique of a draft proposal is heard as personal dismissal, sparking rapid back-and-forth replies.",
-          meta: "Historical context: Tier 3 Care Steward · Needs: Safety, Respect, Clarity"
-        },
-        {
-          text: "Messages sent late at night or in group threads intensify tension before a live check-in occurs.",
-          meta: "Historical context: Tier 2–3 · Needs: Safety, Pace"
-        },
-        {
-          text: "Interruptions or raised voices during an unresolved disagreement shut down quieter voices.",
-          meta: "Historical context: Tier 3 · Needs: Inclusion, Safety"
+          text: "Delayed board notification after heated confrontation leaves positions hardened before mediation is offered.",
+          meta: "Board Resolution Lens: Offer neutral mediation first, separate unavoidable small-event boundaries from open group events, and avoid unilateral group expulsion."
         }
       ],
       preset: {
         tier: "Orange (Care Steward / Formal)",
-        jurisdiction: "Board Governance & Circles",
-        need: "Safety & Clarity",
-        obs: "Rapid back-and-forth responses escalated tension around a pending governance proposal.",
-        feeling: "Tense and guarded",
-        request: "Pause thread replies and schedule a facilitated NVC check-in with a Care Steward."
+        jurisdiction: "Parenting & Youth Care",
+        need: "Safety, Respect & Clarity",
+        obs: "After ongoing child fussing in social settings, one parent confronted the other aggressively and accusatorily before notifying the board; board and third-party mediation were declined.",
+        feeling: "Strained, defensive, and disconnected",
+        request: "Establish clear boundaries for unavoidable small events while keeping open group participation distinct unless safety requires otherwise."
       }
     },
     {
-      code: "Pattern 03",
-      title: "Neurodivergent Boundaries at Hosted Events",
+      code: "Conflict 02",
+      title: "Host-Planned Event, Younger Child Boundary & Event Series Removal",
       tier: "Yellow / Orange",
-      summary: "Sensory load, unpredictable transitions, or unwritten social expectations at events.",
+      summary: "At a family-hosted event series (often at a private home), a child—on the spectrum—does not respect boundaries set by a much younger child, perceived as bullying.",
       examples: [
         {
-          text: "Overlapping conversations, loud rooms, or sudden schedule changes cause sensory overload.",
-          meta: "Historical context: Tier 2 Hosted Events · Needs: Safety, Clarity, Autonomy"
+          text: "A child on the spectrum does not respect a much younger child's boundary during a host-led event, causing significant challenges for the younger child before reflection and board notice.",
+          meta: "Outcome & Reflection: Board noted host/home planning rights to request non-attendance at that event series; removed family begrudgingly accepted and aggrieved family declined mediation."
         },
         {
-          text: "Ambiguous expectations around small talk, eye contact, or stepping out for a break create friction.",
-          meta: "Historical context: Tier 1–2 · Needs: Autonomy, Belonging"
-        },
-        {
-          text: "Last-minute venue or agenda shifts leave neurodivergent participants without recovery time.",
-          meta: "Historical context: Tier 2 · Needs: Predictability, Care"
+          text: "Distinguishing host/home event boundaries from general group membership helps clarify where a host can set attendance requests.",
+          meta: "Board Resolution Lens: Respect host/home boundaries for that specific event series while offering support/mediation around neurodivergent support and younger-child safety."
         }
       ],
       preset: {
         tier: "Yellow (Facilitated Circle / Domain)",
         jurisdiction: "Hosted Events & Gatherings",
-        need: "Clarity, Safety & Autonomy",
-        obs: "Agenda and room transitions changed during the hosted gathering without advance notice or a quiet break space.",
-        feeling: "Overwhelmed and on edge",
-        request: "Publish predictable agendas, designate a low-sensory break space, and normalize stepping out."
+        need: "Safety, Support & Clarity",
+        obs: "During a family-hosted event series (often at the host's home), a child on the spectrum did not respect a much younger child's boundary; after reflection, the board was asked for advice and mediation was declined.",
+        feeling: "Protective, strained, and unsettled",
+        request: "Clarify host-led event series attendance boundaries while offering supportive guidance for both children's needs."
       }
     },
     {
-      code: "Pattern 04",
-      title: "Age-Gap Supervision & Expectations",
-      tier: "Yellow / Orange",
-      summary: "Generational differences in communication norms, autonomy, or oversight.",
-      examples: [
-        {
-          text: "Older and younger members interpret directness or check-ins differently—as care vs. micromanagement.",
-          meta: "Historical context: Tier 2 · Needs: Autonomy, Mutual Care"
-        },
-        {
-          text: "Assumptions about digital responsiveness or informal mentorship roles create uneven pressure.",
-          meta: "Historical context: Tier 1–2 · Needs: Clarity, Fair Boundaries"
-        },
-        {
-          text: "Unspoken expectations around who leads vs. who supports across age cohorts cause friction.",
-          meta: "Historical context: Tier 2 · Needs: Clarity, Respect"
-        }
-      ],
-      preset: {
-        tier: "Yellow (Facilitated Circle / Domain)",
-        jurisdiction: "Board Governance & Circles",
-        need: "Clarity & Autonomy",
-        obs: "Check-in cadence and role expectations differed across age cohorts during project execution.",
-        feeling: "Misunderstood and hesitant",
-        request: "Define explicit check-in agreements and decision rights for each role regardless of age."
-      }
-    },
-    {
-      code: "Pattern 05",
-      title: "Private Household Values & Norms",
+      code: "Conflict 03",
+      title: "Private Home Small Gathering & Values Language Boundary",
       tier: "Green / Yellow",
-      summary: "Personal home habits—cleanliness, guests, quiet hours, or food norms—differ across households.",
+      summary: "At a small gathering strictly inside a private home, a child repeatedly uses language contrary to the host family's values, and the host removes the individual and notifies the board.",
       examples: [
         {
-          text: "Shared space cleanup or kitchen standards differ between hosts and guests staying in a home.",
-          meta: "Historical context: Tier 1–2 Private Boundary · Needs: Clarity, Mutual Care"
+          text: "A child repeatedly uses language conflicting with the host family's values during a small private-home gathering, leading to removal from that private home with no further board request.",
+          meta: "Explicit Boundary Note: Objection is strictly to language vs. host values—NOT lifestyle or developmental identity (LGBTQIA+, transgender pronouns, or disabilities such as Autism Spectrum Disorder)."
         },
         {
-          text: "Personal household rhythms (early mornings, rest days, privacy) clash with informal visits.",
-          meta: "Historical context: Tier 2 · Needs: Autonomy, Rest"
-        },
-        {
-          text: "Dietary, scent, or household rules are assumed rather than named openly ahead of time.",
-          meta: "Historical context: Tier 1 · Needs: Clarity, Safety"
+          text: "Board receives notice of private-home removal with no additional request asked of the board.",
+          meta: "Board Resolution Lens: Acknowledge private-home autonomy for that gathering without broadening into a group-wide sanction when no further request is made."
         }
       ],
       preset: {
         tier: "Green (Peer / Direct NVC)",
         jurisdiction: "Private / Household Boundary",
-        need: "Clarity & Autonomy",
-        obs: "Household cleanup and quiet-hour expectations were not named prior to a shared home stay.",
-        feeling: "Uncertain and stretched",
-        request: "Share a brief household norms checklist before future visits or stays."
+        need: "Clarity & Respect for Home Norms",
+        obs: "At a small private-home gathering, a child repeatedly used language conflicting with host family values (unrelated to LGBTQIA+, pronoun, or developmental/spectrum status); the host removed the attendee and notified the board with no further request.",
+        feeling: "Clear on home boundary, noting notification only",
+        request: "Log as a private-home boundary notification with no additional board action requested."
       }
     },
     {
-      code: "Pattern 06",
-      title: "Official vs. Private Event Boundaries",
-      tier: "Yellow / Orange",
-      summary: "Blurring between official Fahahome board business and informal or personal gatherings.",
+      code: "Conflict 04",
+      title: "General / Uncategorized Group Tension",
+      tier: "Yellow",
+      summary: "Any other community or board tension where facts, setting (private home vs. group event), and desired resolution need triage.",
       examples: [
         {
-          text: "Board decisions or disputes are raised casually at a social or private gathering without agenda notice.",
-          meta: "Historical context: Tier 2 Governance · Needs: Clarity, Fairness"
-        },
-        {
-          text: "Personal friendship friction spills into official board voting or circle representation.",
-          meta: "Historical context: Tier 2–3 · Needs: Integrity, Clarity"
-        },
-        {
-          text: "Attendees are unsure whether a gathering is an official board meeting or an informal social hang.",
-          meta: "Historical context: Tier 1–2 · Needs: Clarity, Autonomy"
+          text: "A member raises a recurring friction point across shared activities and asks the board for guidance.",
+          meta: "Board Resolution Lens: Start with concrete observations, check whether mediation or a clear boundary agreement fits, and keep decisions proportional."
         }
       ],
       preset: {
         tier: "Yellow (Facilitated Circle / Domain)",
-        jurisdiction: "Hosted Events & Gatherings",
-        need: "Clarity & Integrity",
-        obs: "Board governance topics were brought up during an informal gathering that had not been noticed as a board session.",
-        feeling: "Confused and caught off guard",
-        request: "Label gatherings clearly as Official Board vs. Informal/Private and route formal items to the agenda."
+        jurisdiction: "Board Governance & Circles",
+        need: "Clarity & Mutual Care",
+        obs: "A recurring tension was brought to the board for guidance on an appropriate community resolution.",
+        feeling: "Seeking clarity",
+        request: "Identify the setting, whether mediation is open, and what specific boundary or next step is requested."
       }
     }
   ];
@@ -1450,7 +1617,8 @@
     const info = TRIAGE_DATA[tierKey] || TRIAGE_DATA.green;
     triageGuidanceEl.innerHTML = `
       <h3>${escapeHtml(info.title)}</h3>
-      <p style="margin:0;font-size:13.5px;color:var(--ink);">${escapeHtml(info.summary)}</p>
+      <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink);">${escapeHtml(info.summary)}</p>
+      <p style="margin:0 0 8px;padding:9px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--pine-dark);">${escapeHtml(info.recommendation)}</p>
       <ul>${info.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
     `;
   }
@@ -1564,7 +1732,7 @@
         "Aggravated", "Agitation", "Annoyed", "Bothered", "Chafed", "Exasperated",
         "Frustrated", "Grumpy", "Impatient", "Indignant", "Irked", "Irritated",
         "Nettled", "Perturbed", "Piqued", "Put out", "Resentful", "Riled",
-        "Rubbed raw", "Smoldering", "Exasperated", "Touched off"
+        "Rubbed raw", "Smoldering", "Touched off"
       ]
     },
     {
