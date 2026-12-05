@@ -16,15 +16,15 @@
     --ink: #1f2a24;
     --ink-muted: #4b5a52;
     --ink-soft: #6c7a72;
-    --pine: #2d5a47;
-    --pine-dark: #1d3f31;
-    --pine-soft: #e3ece7;
-    --terracotta: #b85d43;
-    --terracotta-soft: #f6e7e2;
-    --ochre: #b78432;
-    --ochre-soft: #f7efe0;
-    --plum: #6c4a66;
-    --plum-soft: #efe7ee;
+    --pine: #1b7837;
+    --pine-dark: #135326;
+    --pine-soft: #e6f4ea;
+    --terracotta: #c2410c;
+    --terracotta-soft: #ffedd5;
+    --ochre: #b45309;
+    --ochre-soft: #fef3c7;
+    --plum: #1d4ed8;
+    --plum-soft: #dbeafe;
     --border: rgba(31, 42, 36, 0.13);
     --border-strong: rgba(31, 42, 36, 0.24);
     --radius-sm: 10px;
@@ -353,9 +353,9 @@
   }
 
   .tier-pill.green { background: var(--pine-soft); color: var(--pine-dark); }
-  .tier-pill.yellow { background: var(--ochre-soft); color: #785314; }
-  .tier-pill.orange { background: var(--terracotta-soft); color: #7e3622; }
-  .tier-pill.red { background: var(--plum-soft); color: #4b2f47; }
+  .tier-pill.yellow { background: var(--ochre-soft); color: #78350f; }
+  .tier-pill.orange { background: var(--terracotta-soft); color: #7c2d12; }
+  .tier-pill.red { background: var(--plum-soft); color: #1e3a8a; }
 
   .tier-title {
     font-weight: 700;
@@ -507,7 +507,7 @@
   .submit-feedback.warn {
     display: block;
     background: var(--terracotta-soft);
-    color: #7e3622;
+    color: #7c2d12;
     border: 1px solid rgba(184, 93, 67, 0.28);
   }
 
@@ -1020,6 +1020,65 @@
     color: var(--ink-muted);
     line-height: 1.45;
   }
+
+  .return-home-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+
+  .return-home-eyebrow {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pine-dark);
+    margin-bottom: 2px;
+  }
+
+  .return-home-heading {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .return-home-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 280px;
+    justify-content: flex-end;
+  }
+
+  .return-home-controls input[type="url"] {
+    max-width: 260px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
 </style>
 </head>
 <body>
@@ -1037,7 +1096,19 @@
       </div>
     </div>
 
-    <nav class="tab-bar" role="tablist" aria-label="Board Conflict Toolkit Sections">
+    <div class="return-home-bar" role="region" aria-label="Return to Fahahome Website">
+      <div class="return-home-heading-wrap">
+        <span class="return-home-eyebrow">Main Site Navigation</span>
+        <h2 class="return-home-heading">Return to Fahahome Main Website</h2>
+      </div>
+      <div class="return-home-controls">
+        <label for="fahahome-site-url" class="sr-only">Fahahome Main Website URL</label>
+        <input type="url" id="fahahome-site-url" value="/" aria-label="Fahahome Main Website URL" title="Main Fahahome website URL" />
+        <a id="return-fahahome-link" href="/" class="btn btn-primary">Back to Fahahome &rarr;</a>
+      </div>
+    </div>
+
+        <nav class="tab-bar" role="tablist" aria-label="Board Conflict Toolkit Sections">
       <button class="tab-btn" role="tab" id="tab-1" aria-selected="true" aria-controls="view-triage" data-tab="triage">
         <span class="tab-num">1</span>
         <span>Triage &amp; Report</span>
@@ -1082,7 +1153,7 @@
           <span class="tier-desc">Repeated boundary strain, heated exchange, or unresolved impact needing neutral facilitation.</span>
         </button>
         <button type="button" class="tier-btn" data-tier="red">
-          <span class="tier-pill red">Tier 4 &middot; Red</span>
+          <span class="tier-pill red">Tier 4 &middot; Blue</span>
           <span class="tier-title">Safety / Fiduciary / Escalation</span>
           <span class="tier-desc">Immediate safety risk, harassment, policy breach, or fiduciary/legal concern requiring urgent action.</span>
         </button>
@@ -1109,7 +1180,7 @@
               <option value="Green (Peer / Direct NVC)">Green — Peer / Direct NVC</option>
               <option value="Yellow (Facilitated Circle / Domain)">Yellow — Facilitated Circle / Domain</option>
               <option value="Orange (Care Steward / Formal)">Orange — Care Steward / Formal</option>
-              <option value="Red (Safety / Fiduciary / Escalation)">Red — Safety / Fiduciary / Escalation</option>
+              <option value="Blue (Safety / Fiduciary / Escalation)">Blue — Safety / Fiduciary / Escalation</option>
             </select>
           </div>
           <div class="field">
@@ -1179,7 +1250,7 @@
         </button>
         <button type="button" class="nvc-step-btn" role="tab" aria-selected="false" data-nvc-step="needs">
           <span class="nvc-step-kicker">Step 3 &middot; Needs Wheel</span>
-          <span class="nvc-step-text">Exploding core needs &amp; Met/Unmet feelings.</span>
+          <span class="nvc-step-text">6 needs wedges; click to open Met (Forest Green) &amp; Unmet (Orange) rings.</span>
         </button>
         <button type="button" class="nvc-step-btn" role="tab" aria-selected="false" data-nvc-step="requests">
           <span class="nvc-step-kicker">Step 4 &middot; Requests</span>
@@ -1223,103 +1294,103 @@
             <svg viewBox="0 0 920 560" style="width:100%;max-width:920px;height:auto;display:block;margin:0 auto;" role="img" aria-label="Board Resolution Practices Flowchart">
               <defs>
                 <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d5a47" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b7837" />
                 </marker>
                 <marker id="flow-arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b85d43" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c" />
                 </marker>
               </defs>
 
               <!-- Step 1 Top Box -->
-              <rect x="235" y="14" width="450" height="58" rx="12" fill="#e3ece7" stroke="#2d5a47" stroke-width="1.8" />
-              <text x="460" y="39" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#1d3f31">Step 1: The Conflict Reaches the Board</text>
+              <rect x="235" y="14" width="450" height="58" rx="12" fill="#e6f4ea" stroke="#1b7837" stroke-width="1.8" />
+              <text x="460" y="39" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#135326">Step 1: The Conflict Reaches the Board</text>
               <text x="460" y="58" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1f2a24">Check setting, who is involved, &amp; whether hate behavior is present</text>
 
               <!-- Vertical trunk & 3 Fork lines -->
-              <line x1="460" y1="72" x2="460" y2="98" stroke="#2d5a47" stroke-width="1.6" />
-              <line x1="155" y1="98" x2="765" y2="98" stroke="#2d5a47" stroke-width="1.6" />
-              <line x1="155" y1="98" x2="155" y2="120" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-              <line x1="460" y1="98" x2="460" y2="120" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-              <line x1="765" y1="98" x2="765" y2="120" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="460" y1="72" x2="460" y2="98" stroke="#1b7837" stroke-width="1.6" />
+              <line x1="155" y1="98" x2="765" y2="98" stroke="#1b7837" stroke-width="1.6" />
+              <line x1="155" y1="98" x2="155" y2="120" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="460" y1="98" x2="460" y2="120" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="765" y1="98" x2="765" y2="120" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
 
               <!-- Fork 1: Host & Attendee in Private / Publicly Reserved Space -->
-              <rect x="20" y="124" width="270" height="84" rx="10" fill="#fcfaf5" stroke="#2d5a47" stroke-width="1.5" />
-              <text x="155" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1d3f31">Fork A: Host &amp; Attendee</text>
+              <rect x="20" y="124" width="270" height="84" rx="10" fill="#fcfaf5" stroke="#1b7837" stroke-width="1.5" />
+              <text x="155" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#135326">Fork A: Host &amp; Attendee</text>
               <text x="155" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Private home or publicly reserved</text>
               <text x="155" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space between host &amp; attendee</text>
 
               <!-- Fork 2: Two Attendees in Private / Publicly Reserved Space (No Host) -->
-              <rect x="325" y="124" width="270" height="84" rx="10" fill="#f7efe0" stroke="#b78432" stroke-width="1.5" />
-              <text x="460" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Fork B: Two Attendees (No Host)</text>
+              <rect x="325" y="124" width="270" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+              <text x="460" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Fork B: Two Attendees (No Host)</text>
               <text x="460" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Private home or publicly reserved</text>
               <text x="460" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space between two attendees</text>
 
               <!-- Fork 3: Two Attendees (No Host Involved) -->
-              <rect x="630" y="124" width="270" height="84" rx="10" fill="#f7efe0" stroke="#b78432" stroke-width="1.5" />
-              <text x="765" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Fork C: Two Attendees (No Host)</text>
+              <rect x="630" y="124" width="270" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+              <text x="765" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Fork C: Two Attendees (No Host)</text>
               <text x="765" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Between two attendees across</text>
               <text x="765" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">group settings (no host involved)</text>
 
               <!-- Arrows down from Forks -->
-              <line x1="155" y1="208" x2="155" y2="234" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-              <line x1="460" y1="208" x2="460" y2="234" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-              <line x1="765" y1="208" x2="765" y2="234" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="155" y1="208" x2="155" y2="234" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="460" y1="208" x2="460" y2="234" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <line x1="765" y1="208" x2="765" y2="234" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
 
               <!-- Action under Fork A -->
-              <rect x="20" y="238" width="270" height="96" rx="10" fill="#e3ece7" stroke="#2d5a47" stroke-width="1.5" />
-              <text x="155" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1d3f31">Host Event Attendance Right</text>
+              <rect x="20" y="238" width="270" height="96" rx="10" fill="#e6f4ea" stroke="#1b7837" stroke-width="1.5" />
+              <text x="155" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#135326">Host Event Attendance Right</text>
               <text x="155" y="277" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">In a private or publicly reserved</text>
               <text x="155" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space, it is always within the</text>
               <text x="155" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">event host's right to request a</text>
-              <text x="155" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#1d3f31">member no longer attend these events</text>
+              <text x="155" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#135326">member no longer attend these events</text>
 
               <!-- Action under Fork B -->
-              <rect x="325" y="238" width="270" height="96" rx="10" fill="#fcfaf5" stroke="#b78432" stroke-width="1.5" />
-              <text x="460" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Host Mediation or Board Escalation</text>
+              <rect x="325" y="238" width="270" height="96" rx="10" fill="#fcfaf5" stroke="#b45309" stroke-width="1.5" />
+              <text x="460" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Host Mediation or Board Escalation</text>
               <text x="460" y="277" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">In a private or publicly reserved</text>
               <text x="460" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space, the host may mediate the</text>
               <text x="460" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">challenge themselves OR escalate to</text>
-              <text x="460" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#785314">the board for mediation</text>
+              <text x="460" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#78350f">the board for mediation</text>
 
               <!-- Action under Fork C -->
-              <rect x="630" y="238" width="270" height="96" rx="10" fill="#fcfaf5" stroke="#b78432" stroke-width="1.5" />
-              <text x="765" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Board Mediation &amp; Boundaries</text>
+              <rect x="630" y="238" width="270" height="96" rx="10" fill="#fcfaf5" stroke="#b45309" stroke-width="1.5" />
+              <text x="765" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Board Mediation &amp; Boundaries</text>
               <text x="765" y="277" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Without a host to set home/event</text>
               <text x="765" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">exclusion, route to mediation and</text>
               <text x="765" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">RSVP/attendance boundary options</text>
-              <text x="765" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#785314">below</text>
+              <text x="765" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#78350f">below</text>
 
               <!-- Connect Fork B & Fork C into Mediation Outcomes -->
-              <path d="M 460 334 L 460 356 L 765 356 L 765 334" fill="none" stroke="#2d5a47" stroke-width="1.5" />
-              <line x1="612" y1="356" x2="612" y2="378" stroke="#2d5a47" stroke-width="1.6" marker-end="url(#flow-arrow)" />
+              <path d="M 460 334 L 460 356 L 765 356 L 765 334" fill="none" stroke="#1b7837" stroke-width="1.5" />
+              <line x1="612" y1="356" x2="612" y2="378" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
 
               <!-- Mediation Accepted -->
-              <rect x="20" y="382" width="270" height="92" rx="10" fill="#e3ece7" stroke="#2d5a47" stroke-width="1.5" />
-              <text x="155" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#1d3f31">Mediation Accepted</text>
+              <rect x="20" y="382" width="270" height="92" rx="10" fill="#e6f4ea" stroke="#1b7837" stroke-width="1.5" />
+              <text x="155" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#135326">Mediation Accepted</text>
               <text x="155" y="424" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Use consent-based NVC</text>
               <text x="155" y="440" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">communication tools (Observations,</text>
               <text x="155" y="456" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Feelings, Needs, Requests)</text>
 
               <!-- Mediation Fails / Not Accepted: Obviously Aggrieved Party -->
-              <rect x="315" y="382" width="285" height="92" rx="10" fill="#f6e7e2" stroke="#b85d43" stroke-width="1.5" />
-              <text x="457" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#7e3622">Mediation Declined / Fails:</text>
-              <text x="457" y="420" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#7e3622">Obviously Aggrieved Party</text>
+              <rect x="315" y="382" width="285" height="92" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" />
+              <text x="457" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12">Mediation Declined / Fails:</text>
+              <text x="457" y="420" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#7c2d12">Obviously Aggrieved Party</text>
               <text x="457" y="438" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Aggrieved party may get "priority RSVP";</text>
               <text x="457" y="454" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">other party does not attend if aggrieved</text>
               <text x="457" y="468" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">has registered</text>
 
               <!-- Mediation Fails / Not Accepted: No Obviously Aggrieved Party -->
-              <rect x="625" y="382" width="275" height="92" rx="10" fill="#f7efe0" stroke="#b78432" stroke-width="1.5" />
-              <text x="762" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#785314">Mediation Declined / Fails:</text>
-              <text x="762" y="420" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#785314">No Obviously Aggrieved Party</text>
+              <rect x="625" y="382" width="275" height="92" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+              <text x="762" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Mediation Declined / Fails:</text>
+              <text x="762" y="420" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#78350f">No Obviously Aggrieved Party</text>
               <text x="762" y="438" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Split RSVP week to week, or in</text>
               <text x="762" y="454" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">whatever format is logical and</text>
               <text x="762" y="468" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">agreeable</text>
 
               <!-- Hate Behavior Override Bar at Bottom -->
-              <line x1="460" y1="474" x2="460" y2="494" stroke="#b85d43" stroke-width="1.6" marker-end="url(#flow-arrow-warn)" />
-              <rect x="90" y="498" width="740" height="48" rx="10" fill="#efe7ee" stroke="#6c4a66" stroke-width="1.8" />
-              <text x="460" y="518" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#4b2f47">Hate Behavior Check (Applies Across Any Path)</text>
+              <line x1="460" y1="474" x2="460" y2="494" stroke="#c2410c" stroke-width="1.6" marker-end="url(#flow-arrow-warn)" />
+              <rect x="90" y="498" width="740" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" />
+              <text x="460" y="518" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Hate Behavior Check (Applies Across Any Path)</text>
               <text x="460" y="536" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#1f2a24">If any party is shown to be behaving out of hate, that party is removed from the group</text>
             </svg>
           </div>
@@ -1388,10 +1459,10 @@
           <div class="sop-box">
             <h3>3. Jurisdictional Escalation</h3>
             <ul>
-              <li><strong>Green:</strong> Direct peer conversation using NVC.</li>
-              <li><strong>Yellow:</strong> Circle or domain facilitator review.</li>
-              <li><strong>Red:</strong> Care steward neutral process for repeated/heated strain.</li>
-              <li><strong>Purple:</strong> Immediate safety, harassment, or fiduciary escalation.</li>
+              <li><strong>Tier 1 &middot; Forest Green (#1b7837):</strong> Direct peer conversation using NVC.</li>
+              <li><strong>Tier 2 &middot; Amber (#b45309):</strong> Circle or domain facilitator review.</li>
+              <li><strong>Tier 3 &middot; Vermilion Orange (#c2410c):</strong> Care steward neutral process for repeated/heated strain.</li>
+              <li><strong>Tier 4 &middot; Blue / Escalation (Cobalt #1d4ed8):</strong> Immediate safety, harassment, or fiduciary escalation.</li>
             </ul>
           </div>
           <div class="sop-box">
@@ -1408,7 +1479,7 @@
 (function () {
   const TRIAGE_DATA = {
     green: {
-      title: "Tier 1 (Green) — Peer / Direct NVC",
+      title: "Tier 1 (Forest Green) — Peer / Direct NVC",
       summary: "Everyday friction, scheduling mix-ups, or clarifying expectations directly between peers.",
       recommendation: "Recommended Board Posture: Light-touch support. Encourage direct NVC check-ins or clear host/home expectations rather than formal board rulings.",
       steps: [
@@ -1418,7 +1489,7 @@
       ]
     },
     yellow: {
-      title: "Tier 2 (Yellow) — Facilitated Circle / Domain",
+      title: "Tier 2 (Amber) — Facilitated Circle / Domain",
       summary: "Recurring tension affecting a board domain, event series, supervision norm, or shared agreement.",
       recommendation: "Recommended Board Posture: Facilitate clear agreements, event-specific boundaries, or a time-bound sociocratic experiment rather than sweeping group bans when avoidable.",
       steps: [
@@ -1428,7 +1499,7 @@
       ]
     },
     orange: {
-      title: "Tier 3 (Orange) — Care Steward / Formal Mediation",
+      title: "Tier 3 (Vermilion Orange) — Care Steward / Formal Mediation",
       summary: "Repeated boundary strain, aggressive/accusatory confrontation, or unresolved impact needing neutral facilitation.",
       recommendation: "Recommended Board Posture: Offer neutral board or third-party mediation, clarify unavoidable-contact event boundaries, and protect emotional/physical safety without taking punitive sides prematurely.",
       steps: [
@@ -1438,7 +1509,7 @@
       ]
     },
     red: {
-      title: "Tier 4 (Red) — Safety / Fiduciary / Escalation",
+      title: "Tier 4 (Blue) — Safety / Fiduciary / Escalation",
       summary: "Immediate safety risk, severe boundary harm, policy breach, or fiduciary/legal concern requiring urgent action.",
       recommendation: "Recommended Board Posture: Prioritize immediate safety and clear protective boundaries first, followed by formal board/governance review.",
       steps: [
@@ -1453,42 +1524,42 @@
     {
       id: "connection",
       label: "Connection",
-      color: "#2d5a47",
+      color: "#1b7837",
       met: ["Warmth", "Belonging", "Closeness", "Seen"],
       unmet: ["Isolated", "Distant", "Unheard", "Alone"]
     },
     {
       id: "autonomy",
       label: "Autonomy",
-      color: "#b85d43",
+      color: "#c2410c",
       met: ["Grounded", "Free", "Capable", "Self-led"],
       unmet: ["Trapped", "Pressured", "Constrained", "Resentful"]
     },
     {
       id: "clarity",
       label: "Clarity",
-      color: "#b78432",
+      color: "#b45309",
       met: ["Oriented", "Certain", "Steady", "Clear"],
       unmet: ["Confused", "Foggy", "Uncertain", "Scattered"]
     },
     {
       id: "safety",
       label: "Safety",
-      color: "#6c4a66",
+      color: "#1d4ed8",
       met: ["Secure", "Protected", "Calm", "Settled"],
       unmet: ["Guarded", "On edge", "Unsafe", "Alert"]
     },
     {
       id: "care",
       label: "Mutual Care",
-      color: "#3b6e5c",
+      color: "#0f766e",
       met: ["Supported", "Nurtured", "Valued", "Tended"],
       unmet: ["Depleted", "Overextended", "Neglected", "Drained"]
     },
     {
       id: "purpose",
       label: "Purpose",
-      color: "#9c523b",
+      color: "#7e22ce",
       met: ["Aligned", "Meaningful", "Energized", "Purposeful"],
       unmet: ["Discouraged", "Aimless", "Fragmented", "Weary"]
     }
@@ -1629,8 +1700,15 @@
       tierButtons.forEach((b) => b.classList.toggle("selected", b === btn));
       renderTriageGuidance(selectedTier);
 
+      const tierToSelectPrefix = {
+        green: "green",
+        yellow: "yellow",
+        orange: "orange",
+        red: "blue"
+      };
+      const targetPrefix = tierToSelectPrefix[selectedTier] || selectedTier;
       const matchingOption = Array.from(repTierSelect.options).find((opt) =>
-        opt.value.toLowerCase().startsWith(selectedTier)
+        opt.value.toLowerCase().startsWith(targetPrefix)
       );
       if (matchingOption) {
         repTierSelect.value = matchingOption.value;
@@ -1918,10 +1996,10 @@
 
     if (!activeCluster) {
       focusTitleEl.textContent = "All Core Needs — Click any wedge to explode Met & Unmet feelings";
-      focusMetaEl.textContent = "6 core needs · Click a slice to open inner Met (pine) & outer Unmet (terracotta) pie sub-sectors";
+      focusMetaEl.textContent = "6 core needs · Click a slice to open inner Met (Forest Green) & outer Unmet (Orange) pie sub-sectors";
     } else {
       focusTitleEl.textContent = `Exploded Need: ${activeCluster.label}`;
-      focusMetaEl.textContent = "Inner ring: Met feelings · Outer ring: Unmet feelings · Click center or Reset to return";
+      focusMetaEl.textContent = "Inner ring: Met feelings (Forest Green) · Outer ring: Unmet feelings (Orange) · Click Close or Reset to return";
     }
 
     svgEl.appendChild(createSvgEl("circle", {
@@ -2030,7 +2108,7 @@
         sliceG.appendChild(createSvgEl("path", {
           class: "feeling-slice-path",
           d: describeAnnularSector(safeCx, safeCy, 26, 82, sDeg, eDeg),
-          fill: "#2d5a47"
+          fill: "#1b7837"
         }));
         appendCurvedLabels(sliceG, defs, safeCx, safeCy, 26, 82, sDeg, eDeg, feeling, `met-${activeCluster.id}-${fIdx}`, 11);
         pieGroup.appendChild(sliceG);
@@ -2043,7 +2121,7 @@
         sliceG.appendChild(createSvgEl("path", {
           class: "feeling-slice-path",
           d: describeAnnularSector(safeCx, safeCy, 85, 144, sDeg, eDeg),
-          fill: "#b85d43"
+          fill: "#c2410c"
         }));
         appendCurvedLabels(sliceG, defs, safeCx, safeCy, 85, 144, sDeg, eDeg, feeling, `unmet-${activeCluster.id}-${fIdx}`, 11.5);
         pieGroup.appendChild(sliceG);
@@ -2180,7 +2258,7 @@
       nvcStageContentEl.innerHTML = `
         <div class="wheel-focus-header">
           <div class="wheel-focus-title" id="wheel-focus-title">All Core Needs — Click any wedge to explode Met &amp; Unmet feelings</div>
-          <div class="wheel-focus-meta" id="wheel-focus-meta">Inner band: Met feelings (pine) &middot; Outer band: Unmet feelings (terracotta)</div>
+          <div class="wheel-focus-meta" id="wheel-focus-meta">Inner ring: Met feelings (Forest Green #1b7837) &middot; Outer ring: Unmet feelings (Orange #c2410c)</div>
         </div>
         <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
           <button type="button" class="btn" id="reset-wheel-btn">Reset Wheel View</button>
@@ -2291,6 +2369,19 @@
     activateTab("triage");
     document.getElementById("rep-obs").focus();
   });
+
+
+  const siteUrlInput = document.getElementById("fahahome-site-url");
+  const returnSiteLink = document.getElementById("return-fahahome-link");
+  if (siteUrlInput && returnSiteLink) {
+    const syncReturnUrl = () => {
+      const raw = (siteUrlInput.value || "").trim() || "/";
+      const safeHref = /^(https?:\/\/|\/)/i.test(raw) ? raw : "/";
+      returnSiteLink.setAttribute("href", safeHref);
+    };
+    siteUrlInput.addEventListener("input", syncReturnUrl);
+    syncReturnUrl();
+  }
 
   function escapeHtml(str) {
     return String(str)
