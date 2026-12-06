@@ -145,7 +145,7 @@
 
   .tab-bar {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 8px;
     background: var(--surface-2);
     padding: 6px;
@@ -153,9 +153,9 @@
     border: 1px solid var(--border);
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .tab-bar {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
@@ -188,25 +188,6 @@
     color: var(--pine-dark);
     border-color: var(--border-strong);
     box-shadow: var(--shadow-sm);
-  }
-
-  .tab-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    font-size: 11px;
-    font-weight: 700;
-    background: var(--surface-3);
-    color: var(--ink);
-    flex-shrink: 0;
-  }
-
-  .tab-btn[aria-selected="true"] .tab-num {
-    background: var(--pine);
-    color: #fff;
   }
 
   .panel {
@@ -264,18 +245,6 @@
     color: var(--ink-muted);
   }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  @media (min-width: 860px) {
-    .grid-2 {
-      grid-template-columns: 1.05fr 0.95fr;
-    }
-  }
-
   .tier-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -294,7 +263,8 @@
     }
   }
 
-  .tier-btn {
+  .tier-btn,
+  .loc-btn {
     appearance: none;
     text-align: left;
     background: var(--surface);
@@ -310,7 +280,8 @@
     font-family: var(--font-sans);
   }
 
-  .tier-btn:hover {
+  .tier-btn:hover,
+  .loc-btn:hover {
     border-color: var(--border-strong);
     transform: translateY(-1px);
   }
@@ -339,6 +310,12 @@
     box-shadow: 0 0 0 2px rgba(108, 74, 102, 0.16);
   }
 
+  .loc-btn.selected {
+    background: var(--pine-soft);
+    border-color: var(--pine);
+    box-shadow: 0 0 0 2px rgba(27, 120, 55, 0.15);
+  }
+
   .tier-pill {
     display: inline-flex;
     align-items: center;
@@ -356,6 +333,12 @@
   .tier-pill.yellow { background: var(--ochre-soft); color: #78350f; }
   .tier-pill.orange { background: var(--terracotta-soft); color: #7c2d12; }
   .tier-pill.red { background: var(--plum-soft); color: #1e3a8a; }
+  .tier-pill.neutral { background: var(--surface-2); color: var(--ink-muted); }
+
+  .loc-btn.selected .tier-pill.neutral {
+    background: var(--pine);
+    color: #fff;
+  }
 
   .tier-title {
     font-weight: 700;
@@ -369,29 +352,87 @@
     line-height: 1.42;
   }
 
+  .matrix-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 18px 0;
+  }
+
   .triage-guidance {
-    margin-top: 14px;
-    padding: 15px 16px;
+    margin-top: 16px;
+    padding: 16px 18px;
     border-radius: var(--radius-md);
     background: var(--surface-2);
-    border: 1px solid var(--border);
+    border: 1.5px solid var(--border-strong);
+  }
+
+  .guidance-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
   }
 
   .triage-guidance h3 {
     margin: 0 0 6px;
-    font-size: 15px;
+    font-size: 16.5px;
     font-weight: 700;
+    color: var(--ink);
   }
 
-  .triage-guidance ul {
-    margin: 8px 0 0;
-    padding-left: 18px;
-    font-size: 13.5px;
-    color: var(--ink-muted);
+  .protocol-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
   }
 
-  .triage-guidance li + li {
+  @media (min-width: 768px) {
+    .protocol-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .protocol-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+
+  .protocol-box h4 {
+    margin: 0 0 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pine-dark);
+  }
+
+  .protocol-box p,
+  .protocol-box ul {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.48;
+  }
+
+  .protocol-box ul {
+    padding-left: 17px;
+  }
+
+  .protocol-box li + li {
     margin-top: 4px;
+  }
+
+  .hate-override-banner {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: var(--radius-sm);
+    background: var(--plum-soft);
+    border: 1px solid rgba(29, 78, 216, 0.35);
+    font-size: 12.8px;
+    color: #1e3a8a;
   }
 
   .form-grid {
@@ -485,7 +526,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 14px;
   }
 
   .submit-feedback {
@@ -550,21 +591,6 @@
     .nvc-order-strip {
       grid-template-columns: repeat(4, 1fr);
     }
-  }
-
-  .nvc-step-pill {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 9px 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .nvc-step-pill.active-step {
-    background: var(--pine-soft);
-    border-color: var(--pine);
   }
 
   .nvc-step-kicker {
@@ -895,11 +921,11 @@
     margin-top: 1px;
   }
 
-  /* Tab 4: Board SOP */
+  /* Integrated Board SOP Reference */
   .sop-sheet {
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
-    padding: 20px;
+    padding: 18px;
     background: #fffdf9;
   }
 
@@ -941,84 +967,13 @@
   }
 
   .sop-box li + li {
+    margin-top: 5px;
+  }
+
+  .sop-sublist {
     margin-top: 4px;
-  }
-
-  .sop-flow-desktop {
-    display: none;
-  }
-
-  .sop-flow-mobile {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  @media (min-width: 700px) {
-    .sop-flow-desktop {
-      display: block;
-    }
-
-    .sop-flow-mobile {
-      display: none;
-    }
-  }
-
-  .flow-m-step,
-  .flow-m-branch,
-  .flow-m-outcome {
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    padding: 12px 14px;
-    background: var(--surface);
-    position: relative;
-  }
-
-  .flow-m-step.primary {
-    background: var(--pine-soft);
-    border-color: var(--pine);
-  }
-
-  .flow-m-branch {
-    background: var(--ochre-soft);
-    border-color: rgba(183, 132, 50, 0.45);
-  }
-
-  .flow-m-outcome.ok {
-    background: var(--pine-soft);
-    border-color: rgba(45, 90, 71, 0.45);
-  }
-
-  .flow-m-outcome.warn {
-    background: var(--terracotta-soft);
-    border-color: rgba(184, 93, 67, 0.45);
-  }
-
-  .flow-m-outcome.hate {
-    background: var(--plum-soft);
-    border-color: rgba(108, 74, 102, 0.55);
-  }
-
-  .flow-m-badge {
-    font-size: 10.5px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--pine-dark);
-    margin-bottom: 3px;
-  }
-
-  .flow-m-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
-
-  .flow-m-body {
-    font-size: 12.5px;
-    color: var(--ink-muted);
-    line-height: 1.45;
+    padding-left: 16px;
+    list-style-type: circle;
   }
 
   .return-home-bar {
@@ -1057,28 +1012,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    flex: 1 1 280px;
     justify-content: flex-end;
   }
-
-  .return-home-controls input[type="url"] {
-    max-width: 260px;
-    padding: 8px 11px;
-    font-size: 12.5px;
-  }
-
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
 </style>
 </head>
 <body>
@@ -1086,9 +1021,9 @@
   <header class="top-header">
     <div class="brand-row">
       <div>
-        <div class="eyebrow">Fahahome &middot; Board Governance &amp; Care Circle</div>
+        <div class="eyebrow">Fahahome &middot; 501(c)(3) Board Governance &amp; Care Circle</div>
         <h1>Board Conflict Toolkit</h1>
-        <p class="subtitle">Conflict Resolution practice for FaHa</p>
+        <p class="subtitle">Standard Operating Procedure for Nonviolent Communication (NVC) &amp; Horizontal Sociocratic Practice</p>
       </div>
       <div class="status-badge" title="Protected via Cloudflare Zero Trust OTP">
         <span class="status-dot"></span>
@@ -1102,69 +1037,94 @@
         <h2 class="return-home-heading">Return to Fahahome Main Website</h2>
       </div>
       <div class="return-home-controls">
-        <label for="fahahome-site-url" class="sr-only">Fahahome Main Website URL</label>
         <a id="return-fahahome-link" href="/" class="btn btn-primary">Back to Fahahome &rarr;</a>
       </div>
     </div>
 
-        <nav class="tab-bar" role="tablist" aria-label="Board Conflict Toolkit Sections">
+    <nav class="tab-bar" role="tablist" aria-label="Board Conflict Toolkit Sections">
       <button class="tab-btn" role="tab" id="tab-1" aria-selected="true" aria-controls="view-triage" data-tab="triage">
-        <span class="tab-num">1</span>
-        <span>Triage &amp; Report</span>
+        <span>SOP &amp; Conflict Triage</span>
       </button>
       <button class="tab-btn" role="tab" id="tab-2" aria-selected="false" aria-controls="view-nvc" data-tab="nvc">
-        <span class="tab-num">2</span>
         <span>NVC &amp; Sociocracy</span>
       </button>
       <button class="tab-btn" role="tab" id="tab-3" aria-selected="false" aria-controls="view-archetypes" data-tab="archetypes">
-        <span class="tab-num">3</span>
         <span>Case Archetypes</span>
-      </button>
-      <button class="tab-btn" role="tab" id="tab-4" aria-selected="false" aria-controls="view-sop" data-tab="sop">
-        <span class="tab-num">4</span>
-        <span>Board SOP</span>
       </button>
     </nav>
   </header>
 
-  <!-- TAB 1: TRIAGE & REPORT -->
+  <!-- TAB 1: MERGED SOP & CONFLICT TRIAGE -->
   <section id="view-triage" class="panel active" role="tabpanel" aria-labelledby="tab-1">
+    <!-- INTERACTIVE SELECTION MATRIX -->
     <div class="card">
       <div class="section-head">
-        <h2>1. Degree of Conflict</h2>
-        <p>Select the tier that matches the situation before submitting report details.</p>
+        <h2>Degree of Conflict</h2>
+        <p>Select the conflict tier first to establish a consistent, non-emotionally charged baseline.</p>
       </div>
 
-      <div class="tier-grid" id="tier-grid">
+      <div class="tier-grid" id="tier-grid" role="group" aria-label="Degree of Conflict">
         <button type="button" class="tier-btn selected" data-tier="green">
-          <span class="tier-pill green">Tier 1 &middot; Green</span>
-          <span class="tier-title">Peer / Direct NVC</span>
-          <span class="tier-desc">Everyday friction, misunderstandings.</span>
+          <span class="tier-pill green">Green</span>
+          <span class="tier-title">Everyday Friction</span>
+          <span class="tier-desc">Minor misunderstandings, scheduling mix-ups, or one-off interpersonal rubs.</span>
         </button>
         <button type="button" class="tier-btn" data-tier="yellow">
-          <span class="tier-pill yellow">Tier 2 &middot; Yellow</span>
-          <span class="tier-title">Facilitated Circle / Domain</span>
-          <span class="tier-desc">Recurring tension.</span>
+          <span class="tier-pill yellow">Amber</span>
+          <span class="tier-title">Recurring Tension</span>
+          <span class="tier-desc">Ongoing friction across outings, shared norms, or circle coordination.</span>
         </button>
         <button type="button" class="tier-btn" data-tier="orange">
-          <span class="tier-pill orange">Tier 3 &middot; Orange</span>
-          <span class="tier-title">Care Steward / Formal Process</span>
-          <span class="tier-desc">Repeated boundary strain.</span>
+          <span class="tier-pill orange">Orange</span>
+          <span class="tier-title">Repeated Boundary Strain</span>
+          <span class="tier-desc">Unresolved boundary crossing, heated confrontation, or repeated strain.</span>
         </button>
         <button type="button" class="tier-btn" data-tier="red">
-          <span class="tier-pill red">Tier 4 &middot; Blue</span>
-          <span class="tier-title">Safety / Fiduciary / Escalation</span>
-          <span class="tier-desc">Immediate safety risk.</span>
+          <span class="tier-pill red">Blue</span>
+          <span class="tier-title">Immediate Safety Risk</span>
+          <span class="tier-desc">Physical/emotional safety hazard, harassment, hate behavior, or 501(c)(3) fiduciary risk.</span>
         </button>
       </div>
 
-      <div class="triage-guidance" id="triage-guidance"></div>
+      <div class="matrix-divider"></div>
+
+      <div class="section-head">
+        <h2>Location &amp; Host Details</h2>
+        <p>Select where the conflict occurred and whether the event host is directly involved.</p>
+      </div>
+
+      <div class="tier-grid" id="location-grid" role="group" aria-label="Location Details">
+        <button type="button" class="loc-btn selected" data-loc="private_host">
+          <span class="tier-pill neutral">Private &middot; Host Involved</span>
+          <span class="tier-title">Private Space &middot; Conflict Involves Host</span>
+          <span class="tier-desc">Private home or privately reserved space where the host is a party to the conflict.</span>
+        </button>
+        <button type="button" class="loc-btn" data-loc="public_host">
+          <span class="tier-pill neutral">Public &middot; Host Involved</span>
+          <span class="tier-title">Public Space (Park Day) &middot; Involves Host</span>
+          <span class="tier-desc">Public park or venue where the outing organizer/host is directly involved.</span>
+        </button>
+        <button type="button" class="loc-btn" data-loc="private_no_host">
+          <span class="tier-pill neutral">Private &middot; Neutral Host</span>
+          <span class="tier-title">Private Space &middot; Host Not Involved</span>
+          <span class="tier-desc">Private home or reserved space between two attendees; host is neutral.</span>
+        </button>
+        <button type="button" class="loc-btn" data-loc="public_no_host">
+          <span class="tier-pill neutral">Public &middot; Neutral Host</span>
+          <span class="tier-title">Public Space (Park Day) &middot; Host Not Involved</span>
+          <span class="tier-desc">Public park day or open gathering between two attendees; host is neutral.</span>
+        </button>
+      </div>
+
+      <!-- DYNAMIC RESOLUTION OUTPUT -->
+      <div class="triage-guidance" id="triage-guidance" aria-live="polite"></div>
     </div>
 
+    <!-- INCIDENT & TENSION REPORT (COPY TO CLIPBOARD) -->
     <div class="card">
       <div class="section-head">
-        <h2>2. Incident &amp; Tension Report</h2>
-        <p>Record known facts.</p>
+        <h2>Incident &amp; Tension Report</h2>
+        <p>Record observable NVC facts and copy a formatted summary to paste into an email to <strong>Board@fahahome.com</strong>.</p>
       </div>
 
       <form id="incident-form">
@@ -1176,10 +1136,19 @@
           <div class="field">
             <label for="rep-tier">Degree of Conflict</label>
             <select id="rep-tier">
-              <option value="Green (Peer / Direct NVC)">Green — Peer / Direct NVC</option>
-              <option value="Yellow (Facilitated Circle / Domain)">Yellow — Facilitated Circle / Domain</option>
-              <option value="Orange (Care Steward / Formal)">Orange — Care Steward / Formal</option>
-              <option value="Blue (Safety / Fiduciary / Escalation)">Blue — Safety / Fiduciary / Escalation</option>
+              <option value="Everyday Friction (Green)">Everyday Friction (Green)</option>
+              <option value="Recurring Tension (Amber)">Recurring Tension (Amber)</option>
+              <option value="Repeated Boundary Strain (Orange)">Repeated Boundary Strain (Orange)</option>
+              <option value="Immediate Safety Risk (Blue)">Immediate Safety Risk (Blue)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rep-location">Location &amp; Host Details</label>
+            <select id="rep-location">
+              <option value="Private space, conflict involves host">Private space, conflict involves host</option>
+              <option value="Public space (park day), conflict involves host">Public space (park day), conflict involves host</option>
+              <option value="Private space, host not involved in conflict">Private space, host not involved in conflict</option>
+              <option value="Public space (park day), host not involved in conflict">Public space (park day), host not involved in conflict</option>
             </select>
           </div>
           <div class="field">
@@ -1190,19 +1159,67 @@
 
         <div class="field" style="margin-top: 12px;">
           <label for="rep-obs">Observations (Specific, Observable Facts Only)</label>
-          <textarea id="rep-obs" placeholder="What happened, when, and in what setting" required></textarea>
+          <textarea id="rep-obs" placeholder="What happened, when, and in what setting—without labels or blame" required></textarea>
         </div>
 
         <div class="form-grid two-col" style="margin-top: 12px;">
           <div class="field">
             <label for="rep-feeling">Feelings Reported</label>
-            <input type="text" id="rep-feeling" placeholder="Use feeling list for help" />
+            <input type="text" id="rep-feeling" placeholder="Use the NVC &amp; Sociocracy tab feelings list for precise words" />
           </div>
           <div class="field">
-            <label for="rep-request">Concrete Request / Next Step</label>
-            <input type="text" id="rep-request" placeholder="Board Member Suggestion for resolving the conflict" />
+            <label for="rep-request">Recommended SOP Resolution / Next Step</label>
+            <input type="text" id="rep-request" placeholder="e.g., Offer board mediation, Priority RSVP, Split RSVP..." />
           </div>
         </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="copy-report-btn">Copy Formatted Report to Clipboard</button>
+        </div>
+        <div id="submit-feedback" class="submit-feedback" role="status"></div>
+      </form>
+    </div>
+
+    <!-- BOARD SOP REFERENCE -->
+    <div class="card">
+      <div class="sop-sheet">
+        <div class="section-head" style="margin-bottom: 6px;">
+          <div>
+            <div class="eyebrow">Standard Operating Procedure</div>
+            <h2>Fahahome Board Conflict &amp; Sociocratic Consent SOP</h2>
+          </div>
+          <p>NVC sequence &middot; Host &amp; RSVP rules &middot; 501(c)(3) Fiduciary Guardrails</p>
+        </div>
+
+        <div class="sop-grid">
+          <div class="sop-box">
+            <h3>Core Resolution Options</h3>
+            <ul>
+              <li><strong>Mediation by Board Member:</strong> Neutral NVC facilitation by a non-involved director.</li>
+              <li><strong>Mediation by 3rd-Party Mediator:</strong> External neutral facilitator when board neutrality is strained or requested.</li>
+              <li><strong>Host Restricts Attendance:</strong> In private spaces, hosts retain full discretion. At public park days, hosts may restrict participation in the <em>host-organized portion</em> of the event (cannot bar public park access).</li>
+              <li><strong>Conflicting Parties Share Attendance:</strong> When mediation is declined or fails:
+                <ul class="sop-sublist">
+                  <li><em>Obviously aggrieved party:</em> Receives <strong>"Priority RSVP"</strong> (other party does not attend when the aggrieved party registers).</li>
+                  <li><em>No obviously aggrieved party:</em> <strong>Split RSVP</strong> week-to-week or another logical, agreeable rotation.</li>
+                </ul>
+              </li>
+              <li><strong>Hate or Intolerance Override:</strong> In all cases, if a board member believes hate or intolerance is at the heart of the conflict, a family may be removed from the organization by a <strong>vote of the board</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="sop-box">
+            <h3>NVC &amp; Sociocracy within 501(c)(3) Governance</h3>
+            <ul>
+              <li><strong>NVC Sequence First:</strong> Separate <em>Observations</em> from evaluations, name <em>Feelings</em>, identify <em>Universal Needs</em>, and make <em>Concrete Requests</em>.</li>
+              <li><strong>Sociocratic Consent:</strong> Operational decisions pass when no circle member has a <em>paramount objection</em> that threatens safety, inclusion, or mission ("good enough for now, safe enough to try").</li>
+              <li><strong>501(c)(3) Fiduciary Duty:</strong> Horizontal governance guides daily care and mediation, while the Board of Directors retains legal and fiduciary responsibility for child safety, non-discrimination, and membership removal votes.</li>
+              <li><strong>Private vs. Organizational Boundaries:</strong> Do not import private household friction into official group sanctions unless safety, harassment, or hate/intolerance is implicated.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- TAB 2: NVC & SOCIOCRACY -->
@@ -1216,19 +1233,19 @@
 
       <div class="nvc-order-strip" id="nvc-step-selector" role="tablist" aria-label="NVC Steps">
         <button type="button" class="nvc-step-btn active-step" role="tab" aria-selected="true" data-nvc-step="observations">
-          <span class="nvc-step-kicker">Step 1 &middot; Observations</span>
+          <span class="nvc-step-kicker">Observations</span>
           <span class="nvc-step-text">Facts vs. evaluations &amp; Jackal vs. Giraffe.</span>
         </button>
         <button type="button" class="nvc-step-btn" role="tab" aria-selected="false" data-nvc-step="feelings">
-          <span class="nvc-step-kicker">Step 2 &middot; Feelings</span>
+          <span class="nvc-step-kicker">Feelings</span>
           <span class="nvc-step-text">Precise emotional vocabulary &amp; body signals.</span>
         </button>
         <button type="button" class="nvc-step-btn" role="tab" aria-selected="false" data-nvc-step="needs">
-          <span class="nvc-step-kicker">Step 3 &middot; Needs Wheel</span>
-          <span class="nvc-step-text">6 needs wedges; click to open Met (Forest Green) &amp; Unmet (Orange) rings.</span>
+          <span class="nvc-step-kicker">Needs Wheel</span>
+          <span class="nvc-step-text">Core needs wedges; click to open Met (Forest Green) &amp; Unmet (Orange) rings.</span>
         </button>
         <button type="button" class="nvc-step-btn" role="tab" aria-selected="false" data-nvc-step="requests">
-          <span class="nvc-step-kicker">Step 4 &middot; Requests</span>
+          <span class="nvc-step-kicker">Requests</span>
           <span class="nvc-step-text">Requests vs. domination &amp; sociocratic consent.</span>
         </button>
       </div>
@@ -1247,247 +1264,296 @@
       <div class="archetype-grid" id="archetype-grid"></div>
     </div>
   </section>
-
-  <!-- TAB 4: Standard Operating Procedure  -->
-  <section id="view-sop" class="panel" role="tabpanel" aria-labelledby="tab-4">
-    <div class="card">
-      <div class="sop-sheet">
-        <div class="section-head" style="margin-bottom: 6px;">
-          <div>
-            <div class="eyebrow">One-Page Reference</div>
-            <h2>Fahahome Board Conflict &amp; Consent SOP</h2>
-          </div>
-          <p>Sociocratic consent &middot; NVC sequence &middot; Clear boundaries</p>
-        </div>
-
-        <div class="sop-box" style="margin-top:12px;">
-          <h3>Board Resolution Practices Flowchart</h3>
-          <p style="margin-bottom:10px;">Responsive across desktop and mobile: starts at Step 1 when a conflict reaches the board, forks by setting/parties, applies mediation or RSVP/event rules, and enforces group removal if hate is shown.</p>
-
-          <!-- Desktop / Tablet SVG Flowchart (visible >= 700px) -->
-          <div class="sop-flow-desktop">
-            <svg viewBox="0 0 920 560" style="width:100%;max-width:920px;height:auto;display:block;margin:0 auto;" role="img" aria-label="Board Resolution Practices Flowchart">
-              <defs>
-                <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b7837" />
-                </marker>
-                <marker id="flow-arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c" />
-                </marker>
-              </defs>
-
-              <!-- Step 1 Top Box -->
-              <rect x="235" y="14" width="450" height="58" rx="12" fill="#e6f4ea" stroke="#1b7837" stroke-width="1.8" />
-              <text x="460" y="39" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700" fill="#135326">Step 1: The Conflict Reaches the Board</text>
-              <text x="460" y="58" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#1f2a24">Check setting, who is involved, &amp; whether hate behavior is present</text>
-
-              <!-- Vertical trunk & 3 Fork lines -->
-              <line x1="460" y1="72" x2="460" y2="98" stroke="#1b7837" stroke-width="1.6" />
-              <line x1="155" y1="98" x2="765" y2="98" stroke="#1b7837" stroke-width="1.6" />
-              <line x1="155" y1="98" x2="155" y2="120" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-              <line x1="460" y1="98" x2="460" y2="120" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-              <line x1="765" y1="98" x2="765" y2="120" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-
-              <!-- Fork 1: Host & Attendee in Private / Publicly Reserved Space -->
-              <rect x="20" y="124" width="270" height="84" rx="10" fill="#fcfaf5" stroke="#1b7837" stroke-width="1.5" />
-              <text x="155" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#135326">Fork A: Host &amp; Attendee</text>
-              <text x="155" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Private home or publicly reserved</text>
-              <text x="155" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space between host &amp; attendee</text>
-
-              <!-- Fork 2: Two Attendees in Private / Publicly Reserved Space (No Host) -->
-              <rect x="325" y="124" width="270" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
-              <text x="460" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Fork B: Two Attendees (No Host)</text>
-              <text x="460" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Private home or publicly reserved</text>
-              <text x="460" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space between two attendees</text>
-
-              <!-- Fork 3: Two Attendees (No Host Involved) -->
-              <rect x="630" y="124" width="270" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
-              <text x="765" y="145" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Fork C: Two Attendees (No Host)</text>
-              <text x="765" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Between two attendees across</text>
-              <text x="765" y="177" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">group settings (no host involved)</text>
-
-              <!-- Arrows down from Forks -->
-              <line x1="155" y1="208" x2="155" y2="234" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-              <line x1="460" y1="208" x2="460" y2="234" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-              <line x1="765" y1="208" x2="765" y2="234" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-
-              <!-- Action under Fork A -->
-              <rect x="20" y="238" width="270" height="96" rx="10" fill="#e6f4ea" stroke="#1b7837" stroke-width="1.5" />
-              <text x="155" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#135326">Host Event Attendance Right</text>
-              <text x="155" y="277" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">In a private or publicly reserved</text>
-              <text x="155" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space, it is always within the</text>
-              <text x="155" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">event host's right to request a</text>
-              <text x="155" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#135326">member no longer attend these events</text>
-
-              <!-- Action under Fork B -->
-              <rect x="325" y="238" width="270" height="96" rx="10" fill="#fcfaf5" stroke="#b45309" stroke-width="1.5" />
-              <text x="460" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Host Mediation or Board Escalation</text>
-              <text x="460" y="277" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">In a private or publicly reserved</text>
-              <text x="460" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">space, the host may mediate the</text>
-              <text x="460" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">challenge themselves OR escalate to</text>
-              <text x="460" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#78350f">the board for mediation</text>
-
-              <!-- Action under Fork C -->
-              <rect x="630" y="238" width="270" height="96" rx="10" fill="#fcfaf5" stroke="#b45309" stroke-width="1.5" />
-              <text x="765" y="259" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Board Mediation &amp; Boundaries</text>
-              <text x="765" y="277" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Without a host to set home/event</text>
-              <text x="765" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">exclusion, route to mediation and</text>
-              <text x="765" y="307" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">RSVP/attendance boundary options</text>
-              <text x="765" y="322" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" fill="#78350f">below</text>
-
-              <!-- Connect Fork B & Fork C into Mediation Outcomes -->
-              <path d="M 460 334 L 460 356 L 765 356 L 765 334" fill="none" stroke="#1b7837" stroke-width="1.5" />
-              <line x1="612" y1="356" x2="612" y2="378" stroke="#1b7837" stroke-width="1.6" marker-end="url(#flow-arrow)" />
-
-              <!-- Mediation Accepted -->
-              <rect x="20" y="382" width="270" height="92" rx="10" fill="#e6f4ea" stroke="#1b7837" stroke-width="1.5" />
-              <text x="155" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#135326">Mediation Accepted</text>
-              <text x="155" y="424" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Use consent-based NVC</text>
-              <text x="155" y="440" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">communication tools (Observations,</text>
-              <text x="155" y="456" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Feelings, Needs, Requests)</text>
-
-              <!-- Mediation Fails / Not Accepted: Obviously Aggrieved Party -->
-              <rect x="315" y="382" width="285" height="92" rx="10" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5" />
-              <text x="457" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#7c2d12">Mediation Declined / Fails:</text>
-              <text x="457" y="420" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#7c2d12">Obviously Aggrieved Party</text>
-              <text x="457" y="438" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Aggrieved party may get "priority RSVP";</text>
-              <text x="457" y="454" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">other party does not attend if aggrieved</text>
-              <text x="457" y="468" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">has registered</text>
-
-              <!-- Mediation Fails / Not Accepted: No Obviously Aggrieved Party -->
-              <rect x="625" y="382" width="275" height="92" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
-              <text x="762" y="404" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#78350f">Mediation Declined / Fails:</text>
-              <text x="762" y="420" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#78350f">No Obviously Aggrieved Party</text>
-              <text x="762" y="438" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">Split RSVP week to week, or in</text>
-              <text x="762" y="454" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">whatever format is logical and</text>
-              <text x="762" y="468" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#1f2a24">agreeable</text>
-
-              <!-- Hate Behavior Override Bar at Bottom -->
-              <line x1="460" y1="474" x2="460" y2="494" stroke="#c2410c" stroke-width="1.6" marker-end="url(#flow-arrow-warn)" />
-              <rect x="90" y="498" width="740" height="48" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8" />
-              <text x="460" y="518" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Hate Behavior Check (Applies Across Any Path)</text>
-              <text x="460" y="536" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#1f2a24">If any party is shown to be behaving out of hate, that party is removed from the group</text>
-            </svg>
-          </div>
-
-          <!-- Mobile Step-by-Step Flow Cards (visible < 700px) -->
-          <div class="sop-flow-mobile">
-            <div class="flow-m-step primary">
-              <div class="flow-m-badge">Step 1 &middot; Intake</div>
-              <div class="flow-m-title">The Conflict Reaches the Board</div>
-              <div class="flow-m-body">Forks into three setting/party branches below, while checking for hate behavior across all paths.</div>
-            </div>
-
-            <div class="flow-m-branch">
-              <div class="flow-m-badge">Fork A &middot; Host &amp; Attendee</div>
-              <div class="flow-m-title">Private Home or Publicly Reserved Space (Host &amp; Attendee)</div>
-              <div class="flow-m-body">It is always within the right of the event host to request a member no longer attend these events.</div>
-            </div>
-
-            <div class="flow-m-branch">
-              <div class="flow-m-badge">Fork B &middot; Two Attendees (No Host)</div>
-              <div class="flow-m-title">Private Home or Publicly Reserved Space (No Host Involved)</div>
-              <div class="flow-m-body">The host may mediate the challenge themselves or escalate to the board for the challenge to be mediated.</div>
-            </div>
-
-            <div class="flow-m-branch">
-              <div class="flow-m-badge">Fork C &middot; Two Attendees (No Host)</div>
-              <div class="flow-m-title">Between Two Attendees (No Host Involved)</div>
-              <div class="flow-m-body">Proceeds to mediation options and attendance/RSVP boundary rules below.</div>
-            </div>
-
-            <div class="flow-m-outcome ok">
-              <div class="flow-m-badge">Mediation Accepted</div>
-              <div class="flow-m-title">Consent-Based NVC Communication</div>
-              <div class="flow-m-body">Consent-based NVC communication tools should be used.</div>
-            </div>
-
-            <div class="flow-m-outcome warn">
-              <div class="flow-m-badge">Mediation Declined / Fails &middot; Aggrieved Party</div>
-              <div class="flow-m-title">Obviously Aggrieved Party</div>
-              <div class="flow-m-body">The aggrieved party may have "priority RSVP" to these events, and the other party should not attend if the aggrieved has registered.</div>
-            </div>
-
-            <div class="flow-m-outcome">
-              <div class="flow-m-badge">Mediation Declined / Fails &middot; Neutral</div>
-              <div class="flow-m-title">No Obviously Aggrieved Party</div>
-              <div class="flow-m-body">RSVP should be split week to week, or in whatever format is logical and agreeable.</div>
-            </div>
-
-            <div class="flow-m-outcome hate">
-              <div class="flow-m-badge">Hate Behavior Rule</div>
-              <div class="flow-m-title">Removal From Group</div>
-              <div class="flow-m-body">If any party is shown to be behaving out of hate, that party is removed from the group.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="sop-grid">
-          <div class="sop-box">
-            <h3>1. NVC Sequence First</h3>
-            <p>Start every tension check-in with <strong>1. Observations</strong> (what happened), then <strong>2. Feelings</strong>, <strong>3. Needs</strong>, and <strong>4. Concrete Requests</strong>. Keep observations separate from interpretations.</p>
-          </div>
-          <div class="sop-box">
-            <h3>2. Sociocratic Consent Over Consensus</h3>
-            <p>Proposals pass when no member has a <em>paramount objection</em> that would harm the mission or safety. "Good enough for now, safe enough to try" keeps work moving without forced unanimity.</p>
-          </div>
-          <div class="sop-box">
-            <h3>3. Jurisdictional Escalation</h3>
-            <ul>
-              <li><strong>Tier 1 &middot; Forest Green (#1b7837):</strong> Direct peer conversation using NVC.</li>
-              <li><strong>Tier 2 &middot; Amber (#b45309):</strong> Circle or domain facilitator review.</li>
-              <li><strong>Tier 3 &middot; Vermilion Orange (#c2410c):</strong> Care steward neutral process for repeated/heated strain.</li>
-              <li><strong>Tier 4 &middot; Blue / Escalation (Cobalt #1d4ed8):</strong> Immediate safety, harassment, or fiduciary escalation.</li>
-            </ul>
-          </div>
-          <div class="sop-box">
-            <h3>4. Official vs. Private Boundaries</h3>
-            <p>Distinguish formal board/organizational roles from personal friendships or private household agreements. Do not import private friction into official votes—or treat informal chats as binding board policy.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </div>
 
 <script>
 (function () {
-  const TRIAGE_DATA = {
+  const BOARD_EMAIL = "Board@fahahome.com";
+
+  const TIER_META = {
     green: {
-      title: "Tier 1 (Forest Green) — Peer / Direct NVC",
-      summary: "Everyday friction, scheduling mix-ups, or clarifying expectations directly between peers.",
-      recommendation: "Recommended Response: Set up a concrete check-in for the future to ensure the problem has resolved.",
-      steps: [
-      ]
+      code: "Everyday Friction",
+      badgeClass: "green",
+      selectValue: "Everyday Friction (Green)",
+      tone: "Direct peer NVC check-in and light preventive clarity; keep response proportional and unhurried."
     },
     yellow: {
-      title: "Tier 2 (Amber) — Facilitated Circle / Domain",
-      summary: "Recurring tension affecting a board domain, event series, supervision norm, or shared agreement.",
-      recommendation: "Recommended Response: Discuss possible strategies for avoiding or understanding how the conflict exists, use the NVC tab for suggestions on communication skills, follow up periodically",
-      steps: [
-      ]
+      code: "Recurring Tension",
+      badgeClass: "yellow",
+      selectValue: "Recurring Tension (Amber)",
+      tone: "Structured NVC conversation, early board/host check-in, and clear attendance expectations before positions harden."
     },
     orange: {
-      title: "Tier 3 (Vermilion Orange) — Care Steward / Formal Mediation",
-      summary: "Repeated boundary strain, aggressive/accusatory confrontation, or unresolved impact needing neutral facilitation.",
-      recommendation: "Recommended Response: Offer neutral board or third-party mediation, clarify unavoidable-contact event boundaries, and protect emotional/physical safety without taking punitive sides prematurely.",
-      steps: [
-        "Offer neutral mediation (board or third-party) and document whether parties accept or decline.",
-        "Share options for requesting a member not attend an event, or share attendance depending on the situation",
-      ]
+      code: "Repeated Boundary Strain",
+      badgeClass: "orange",
+      selectValue: "Repeated Boundary Strain (Orange)",
+      tone: "Formal neutral mediation offer (Board or 3rd-party) paired with enforceable attendance/RSVP boundaries."
     },
     red: {
-      title: "Tier 4 (Blue) — Safety / Fiduciary / Escalation",
-      summary: "Immediate safety risk, severe boundary harm, policy breach, or fiduciary/legal concern requiring urgent action.",
-      recommendation: "Recommended Board Posture: Prioritize immediate safety and clear protective boundaries first, followed by formal board/governance review.",
-      steps: [
-        "Address immediate physical, emotional, or organizational safety risks first.",
-        "Offer neutral mediation (board or third-party) and document whether parties accept or decline.",
-        "Make a suggestion to the board for removal or restriction of individuals to resolve the conflict."
-      ]
+      code: "Immediate Safety Risk",
+      badgeClass: "red",
+      selectValue: "Immediate Safety Risk (Blue)",
+      tone: "Immediate protective boundary first to ensure physical/emotional safety, followed by formal 501(c)(3) board review."
     }
   };
 
+  const LOCATION_META = {
+    private_host: {
+      code: "Private Space · Host Involved",
+      selectValue: "Private space, conflict involves host",
+      authoritySummary: "Host holds full private-property discretion over attendance at their home or privately reserved event.",
+      primarySteps: [
+        "Host Restricts Attendance: The host may unilaterally decline or revoke attendance for their private event.",
+        "Mediation: Offer neutral Board Member or 3rd-party mediation if both the host and attendee wish to repair the relationship for future group events.",
+        "Keep private-home boundaries distinct from general group membership unless safety or hate/intolerance applies."
+      ],
+      rsvpRule: "Not required for the host's private event (host controls their guest list), though Split/Priority RSVP may be used for separate group outings if tension carries over."
+    },
+    public_host: {
+      code: "Public Space (Park Day) · Host Involved",
+      selectValue: "Public space (park day), conflict involves host",
+      authoritySummary: "Host retains unilateral restriction rights over the host-organized portion of the outing, but cannot bar anyone from public space.",
+      primarySteps: [
+        "Scoped Host Restriction: Because the host organized the outing, they may restrict the other party from participating in the host-planned activity, materials, or reserved table—while explicitly noting they cannot prevent anyone from using a public park.",
+        "Mediation: Offer neutral Board Member or 3rd-party NVC mediation to prevent ongoing park-day friction.",
+        "Shared Attendance: If both parties regularly attend the same public park day and mediation is declined or fails, apply Priority RSVP (if one party is obviously aggrieved) or Split RSVP week-to-week."
+      ],
+      rsvpRule: "Host controls participation in the organized activity only; for recurring group RSVP listings, use Priority RSVP (aggrieved party) or week-to-week Split RSVP."
+    },
+    private_no_host: {
+      code: "Private Space · Host Not Involved",
+      selectValue: "Private space, host not involved in conflict",
+      authoritySummary: "The uninvolved host may mediate directly, set boundaries for their home, or refer the conflict to the Board.",
+      primarySteps: [
+        "Mediation: The neutral host may facilitate an initial NVC check-in, or escalate to a neutral Board Member or 3rd-party mediator.",
+        "Host Discretion: If behavior disrupts the host's household norms or safety, the host may still restrict attendance at their private space.",
+        "Shared Attendance: If mediation is declined or fails across recurring private gatherings, coordinate Priority RSVP (aggrieved party) or Split RSVP rotation."
+      ],
+      rsvpRule: "If mediation does not resolve the conflict: Priority RSVP goes to an obviously aggrieved party; otherwise Split RSVP week-to-week or in an agreeable rotation."
+    },
+    public_no_host: {
+      code: "Public Space (Park Day) · Host Not Involved",
+      selectValue: "Public space (park day), host not involved in conflict",
+      authoritySummary: "Neutral public venue with no host party to the conflict; focus on neutral mediation and structured RSVP sharing.",
+      primarySteps: [
+        "Mediation: Offer neutral Board Member or 3rd-party NVC mediation before positions harden.",
+        "Conflicting Parties Share Attendance: When mediation is declined or fails, apply structured RSVP sharing for group-listed outings.",
+        "Note that while public park access is open to the public, group RSVP coordination keeps official Fahahome gatherings predictable and calm."
+      ],
+      rsvpRule: "Obviously aggrieved party gets 'Priority RSVP' (other party skips when aggrieved registers). If there is no obviously aggrieved party, Split RSVP week-to-week or in a logical agreeable format."
+    }
+  };
+
+  function getDynamicResolution(tierKey, locKey) {
+    const tier = TIER_META[tierKey] || TIER_META.green;
+    const loc = LOCATION_META[locKey] || LOCATION_META.private_host;
+
+    let immediateAction = "";
+    if (tierKey === "green") {
+      immediateAction = "Start with NVC framing (Observations → Feelings → Needs → Requests) and set a brief follow-up check-in to confirm resolution.";
+    } else if (tierKey === "yellow") {
+      immediateAction = "Act early before positions harden: offer a facilitated NVC conversation (Board Member or neutral host) and clarify expectations for upcoming gatherings.";
+    } else if (tierKey === "orange") {
+      immediateAction = "Formally offer Board Member or 3rd-Party Mediation, document acceptance/declination, and put clear attendance/RSVP boundaries in place immediately.";
+    } else {
+      immediateAction = "Enact immediate safety separation first (pause attendance / apply Host Restriction or Priority RSVP), document observable facts, and convene a 501(c)(3) Board review.";
+    }
+
+    return {
+      tier,
+      loc,
+      immediateAction
+    };
+  }
+
+  // Tab switching
+  const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+  const panels = Array.from(document.querySelectorAll(".panel"));
+
+  function activateTab(tabName) {
+    tabButtons.forEach((btn) => {
+      const selected = btn.dataset.tab === tabName;
+      btn.setAttribute("aria-selected", String(selected));
+    });
+    panels.forEach((panel) => {
+      panel.classList.toggle("active", panel.id === "view-" + tabName);
+    });
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+  });
+
+  // Matrix state & rendering
+  let selectedTier = "green";
+  let selectedLocation = "private_host";
+
+  const tierButtons = Array.from(document.querySelectorAll(".tier-btn"));
+  const locButtons = Array.from(document.querySelectorAll(".loc-btn"));
+  const triageGuidanceEl = document.getElementById("triage-guidance");
+  const repTierSelect = document.getElementById("rep-tier");
+  const repLocationSelect = document.getElementById("rep-location");
+
+  function renderTriageGuidance() {
+    const { tier, loc, immediateAction } = getDynamicResolution(selectedTier, selectedLocation);
+
+    triageGuidanceEl.innerHTML = `
+      <div class="guidance-badges">
+        <span class="tier-pill ${tier.badgeClass}">${escapeHtml(tier.code)}</span>
+        <span class="tier-pill neutral">${escapeHtml(loc.code)}</span>
+      </div>
+      <h3>Applicable Board SOP Resolution Protocol</h3>
+      <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink);"><strong>Immediate Posture:</strong> ${escapeHtml(immediateAction)}</p>
+      <p style="margin:0 0 4px;font-size:13px;color:var(--ink-muted);">${escapeHtml(tier.tone)} ${escapeHtml(loc.authoritySummary)}</p>
+
+      <div class="protocol-grid">
+        <div class="protocol-box">
+          <h4>Resolution Steps</h4>
+          <ul>
+            ${loc.primarySteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="protocol-box">
+          <h4>Attendance &amp; RSVP Sharing Rule</h4>
+          <p>${escapeHtml(loc.rsvpRule)}</p>
+          <ul style="margin-top:6px;">
+            <li><strong>Obviously Aggrieved Party:</strong> Receives <em>"Priority RSVP"</em>; the other party does not attend when the aggrieved party registers.</li>
+            <li><strong>No Obviously Aggrieved Party:</strong> <em>Split RSVP</em> week-to-week or in whatever format is logical and agreeable.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hate-override-banner">
+        <strong>Hate or Intolerance Override:</strong> In all cases—regardless of tier or location—if a board member believes hate or intolerance is at the heart of the conflict, a family may be removed from the organization with a <strong>vote of the board</strong>.
+      </div>
+    `;
+  }
+
+  function syncFormSelectsFromMatrix() {
+    if (TIER_META[selectedTier] && repTierSelect) {
+      repTierSelect.value = TIER_META[selectedTier].selectValue;
+    }
+    if (LOCATION_META[selectedLocation] && repLocationSelect) {
+      repLocationSelect.value = LOCATION_META[selectedLocation].selectValue;
+    }
+  }
+
+  tierButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedTier = btn.dataset.tier;
+      tierButtons.forEach((b) => b.classList.toggle("selected", b === btn));
+      syncFormSelectsFromMatrix();
+      renderTriageGuidance();
+    });
+  });
+
+  locButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedLocation = btn.dataset.loc;
+      locButtons.forEach((b) => b.classList.toggle("selected", b === btn));
+      syncFormSelectsFromMatrix();
+      renderTriageGuidance();
+    });
+  });
+
+  // Reverse sync if user changes dropdowns directly in the form
+  repTierSelect.addEventListener("change", () => {
+    const foundEntry = Object.entries(TIER_META).find(([, meta]) => meta.selectValue === repTierSelect.value);
+    if (foundEntry) {
+      selectedTier = foundEntry[0];
+      tierButtons.forEach((b) => b.classList.toggle("selected", b.dataset.tier === selectedTier));
+      renderTriageGuidance();
+    }
+  });
+
+  repLocationSelect.addEventListener("change", () => {
+    const foundEntry = Object.entries(LOCATION_META).find(([, meta]) => meta.selectValue === repLocationSelect.value);
+    if (foundEntry) {
+      selectedLocation = foundEntry[0];
+      locButtons.forEach((b) => b.classList.toggle("selected", b.dataset.loc === selectedLocation));
+      renderTriageGuidance();
+    }
+  });
+
+  syncFormSelectsFromMatrix();
+  renderTriageGuidance();
+
+  // Set default date to today
+  const dateInput = document.getElementById("rep-date");
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().slice(0, 10);
+  }
+
+  // Copy Formatted Report to Clipboard
+  const incidentForm = document.getElementById("incident-form");
+  const copyReportBtn = document.getElementById("copy-report-btn");
+  const feedbackEl = document.getElementById("submit-feedback");
+
+  function showFeedback(type, msg) {
+    feedbackEl.className = "submit-feedback " + type;
+    feedbackEl.textContent = msg;
+  }
+
+  function buildFormattedBoardReport() {
+    const dateVal = document.getElementById("rep-date").value || new Date().toISOString().slice(0, 10);
+    const tierVal = document.getElementById("rep-tier").value;
+    const locVal = document.getElementById("rep-location").value;
+    const needVal = document.getElementById("rep-need").value.trim() || "Not specified";
+    const obsVal = document.getElementById("rep-obs").value.trim();
+    const feelingVal = document.getElementById("rep-feeling").value.trim() || "Not specified";
+    const reqVal = document.getElementById("rep-request").value.trim() || "Not specified";
+
+    const subject = `[Fahahome Conflict SOP] ${tierVal} | ${locVal} (${dateVal})`;
+    const body = [
+      "FAHAHOME BOARD OF DIRECTORS — CONFLICT & TENSION REPORT",
+      "=======================================================",
+      `To: ${BOARD_EMAIL}`,
+      `Subject: ${subject}`,
+      "",
+      `Date Observed: ${dateVal}`,
+      `Degree of Conflict: ${tierVal}`,
+      `Location & Host Details: ${locVal}`,
+      "",
+      "Observations (Specific, Observable Facts):",
+      obsVal,
+      "",
+      "Feelings Reported:",
+      feelingVal,
+      "",
+      "Primary Unmet Need(s):",
+      needVal,
+      "",
+      "Recommended SOP Resolution / Request:",
+      reqVal,
+      "",
+      "-------------------------------------------------------",
+      "Formatted via Fahahome Board Conflict Toolkit (NVC & Sociocratic SOP)"
+    ].join("\n");
+
+    return { body, obsVal };
+  }
+
+  incidentForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    copyReportBtn.click();
+  });
+
+  copyReportBtn.addEventListener("click", async () => {
+    const { body, obsVal } = buildFormattedBoardReport();
+    if (!obsVal) {
+      showFeedback("warn", "Please enter specific, observable facts before copying the report.");
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(body);
+      showFeedback("ok", `Formatted report copied to clipboard—ready to paste into an email to ${BOARD_EMAIL}.`);
+    } catch (err) {
+      showFeedback("warn", "Clipboard access was blocked by your browser. Please allow clipboard permissions and try again.");
+    }
+  });
+
+  // Multi-step NVC controller: Observations, Feelings, Needs Wheel, Requests
   const NEEDS_CLUSTERS = [
     {
       id: "connection",
@@ -1533,216 +1599,6 @@
     }
   ];
 
-  const ARCHETYPES = [
-    {
-      code: "Adults just can't get along",
-      title: "Parenting Clash, Aggressive Confrontation & Group Departure",
-      tier: "3 Orange",
-      summary: "Two parents clash over parenting style while kids regularly fuss in social settings; an aggressive, accusatory confrontation happens before the board is notified.",
-      examples: [
-        {
-          text: "When regularly running into one another at public social outings like park days, these families (parents and kids) just don't get along. when tempers become flared resolution becomes neccessary",
-          meta: "Outcome & Reflection: Board & third-party mediation declined; request to skip each other's planned and unavoidable small events ended with aggrieved family leaving the group. Maybe jumping on this earlier, or not required the aggrieved party defend what dates and times they would share the space could have prevented the departure."
-        },
-        {
-          text: "Delayed board notification after heated confrontation leaves positions hardened before mediation is offered.",
-          meta: "Board Resolution Lens: Offer neutral mediation first, separate unavoidable small-event boundaries from open group events, and avoid unilateral group expulsion."
-        }
-      ],
-      preset: {
-        tier: "Orange (Care Steward / Formal)",
-        jurisdiction: "Parenting & Youth Care",
-        need: "Safety, Respect & Clarity",
-        obs: "After ongoing child fussing in social settings, one parent confronted the other aggressively and accusatorily before notifying the board; board and third-party mediation were declined.",
-        feeling: "Strained, defensive, and disconnected",
-        request: "Establish clear boundaries for unavoidable small events while keeping open group participation distinct unless safety requires otherwise."
-      }
-    },
-    {
-      code: "You really shouldn't do that.",
-      title: "Host-Planned Event, Younger Child Boundary & Event Series Removal",
-      tier: "Yellow / Orange",
-      summary: "At a family-hosted event series (often at a private home), a child—on the spectrum—does not respect boundaries set by a much younger child, perceived as bullying.",
-      examples: [
-        {
-          text: "A child on the spectrum does not respect a much younger child's boundary during a host-led event, causing significant challenges for the younger child before reflection and board notice.",
-          meta: "Outcome & Reflection: Board noted host/home planning rights to request non-attendance at that event series; removed family begrudgingly accepted and aggrieved family declined mediation. The child being on the spectrum is largely irrelevant here, but for families with little experience it can be helpful to try to give perspective if they don't have it, and we have to be conscious of possible discrimination from that accusational family."
-        },
-        {
-          text: "Distinguishing host/home event boundaries from general group membership helps clarify where a host can set attendance requests.",
-          meta: "Board Resolution Lens: Respect host/home boundaries for that specific event series while offering support/mediation around neurodivergent support and younger-child safety."
-        }
-      ],
-      preset: {
-        tier: "Yellow (Facilitated Circle / Domain)",
-        jurisdiction: "Hosted Events & Gatherings",
-        need: "Safety, Support & Clarity",
-        obs: "During a family-hosted event series (often at the host's home), a child on the spectrum did not respect a much younger child's boundary; after reflection, the board was asked for advice and mediation was declined.",
-        feeling: "Protective, strained, and unsettled",
-        request: "Clarify host-led event series attendance boundaries while offering supportive guidance for both children's needs."
-      }
-    },
-    {
-      code: "Conflict 03",
-      title: "Private Home Small Gathering & Values Language Boundary",
-      tier: "Green / Yellow",
-      summary: "At a small gathering strictly inside a private home, a child repeatedly uses language contrary to the host family's values, and the host removes the individual and notifies the board.",
-      examples: [
-        {
-          text: "A child repeatedly uses language conflicting with the host family's values during a small private-home gathering, leading to removal from that private home with no further board request.",
-          meta: "Explicit Boundary Note: Objection is strictly to language vs. host values—NOT lifestyle or developmental identity (LGBTQIA+, transgender pronouns, or disabilities such as Autism Spectrum Disorder)."
-        },
-        {
-          text: "Board receives notice of private-home removal with no additional request asked of the board.",
-          meta: "Board Resolution Lens: Acknowledge private-home autonomy for that gathering without broadening into a group-wide sanction when no further request is made."
-        }
-      ],
-      preset: {
-        tier: "Green (Peer / Direct NVC)",
-        jurisdiction: "Private / Household Boundary",
-        need: "Clarity & Respect for Home Norms",
-        obs: "At a small private-home gathering, a child repeatedly used language conflicting with host family values (unrelated to LGBTQIA+, pronoun, or developmental/spectrum status); the host removed the attendee and notified the board with no further request.",
-        feeling: "Clear on home boundary, noting notification only",
-        request: "Log as a private-home boundary notification with no additional board action requested."
-      }
-    },
-    {
-      code: "Conflict 04",
-      title: "General / Uncategorized Group Tension",
-      tier: "Yellow",
-      summary: "Any other community or board tension where facts, setting (private home vs. group event), and desired resolution need triage.",
-      examples: [
-        {
-          text: "A member raises a recurring friction point across shared activities and asks the board for guidance.",
-          meta: "Board Resolution Lens: Start with concrete observations, check whether mediation or a clear boundary agreement fits, and keep decisions proportional."
-        }
-      ],
-      preset: {
-        tier: "Yellow (Facilitated Circle / Domain)",
-        jurisdiction: "Board Governance & Circles",
-        need: "Clarity & Mutual Care",
-        obs: "A recurring tension was brought to the board for guidance on an appropriate community resolution.",
-        feeling: "Seeking clarity",
-        request: "Identify the setting, whether mediation is open, and what specific boundary or next step is requested."
-      }
-    }
-  ];
-
-  // Tab switching
-  const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
-  const panels = Array.from(document.querySelectorAll(".panel"));
-
-  function activateTab(tabName) {
-    tabButtons.forEach((btn) => {
-      const selected = btn.dataset.tab === tabName;
-      btn.setAttribute("aria-selected", String(selected));
-    });
-    panels.forEach((panel) => {
-      panel.classList.toggle("active", panel.id === "view-" + tabName);
-    });
-  }
-
-  tabButtons.forEach((btn) => {
-    btn.addEventListener("click", () => activateTab(btn.dataset.tab));
-  });
-
-  // Triage logic
-  let selectedTier = "green";
-  const tierButtons = Array.from(document.querySelectorAll(".tier-btn"));
-  const triageGuidanceEl = document.getElementById("triage-guidance");
-  const repTierSelect = document.getElementById("rep-tier");
-
-  function renderTriageGuidance(tierKey) {
-    const info = TRIAGE_DATA[tierKey] || TRIAGE_DATA.green;
-    triageGuidanceEl.innerHTML = `
-      <h3>${escapeHtml(info.title)}</h3>
-      <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink);">${escapeHtml(info.summary)}</p>
-      <p style="margin:0 0 8px;padding:9px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--pine-dark);">${escapeHtml(info.recommendation)}</p>
-      <ul>${info.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
-    `;
-  }
-
-  tierButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      selectedTier = btn.dataset.tier;
-      tierButtons.forEach((b) => b.classList.toggle("selected", b === btn));
-      renderTriageGuidance(selectedTier);
-
-      const tierToSelectPrefix = {
-        green: "green",
-        yellow: "yellow",
-        orange: "orange",
-        red: "blue"
-      };
-      const targetPrefix = tierToSelectPrefix[selectedTier] || selectedTier;
-      const matchingOption = Array.from(repTierSelect.options).find((opt) =>
-        opt.value.toLowerCase().startsWith(targetPrefix)
-      );
-      if (matchingOption) {
-        repTierSelect.value = matchingOption.value;
-      }
-    });
-  });
-
-  renderTriageGuidance(selectedTier);
-
-  // Set default date to today
-  const dateInput = document.getElementById("rep-date");
-  if (dateInput && !dateInput.value) {
-    dateInput.value = new Date().toISOString().slice(0, 10);
-  }
-
-  // Submit report directly to backend Web App URL
-  const incidentForm = document.getElementById("incident-form");
-  const submitBtn = document.getElementById("submit-report-btn");
-  const feedbackEl = document.getElementById("submit-feedback");
-
-  function showFeedback(type, msg) {
-    feedbackEl.className = "submit-feedback " + type;
-    feedbackEl.textContent = msg;
-  }
-
-  incidentForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const webhookUrl = document.getElementById("rep-webhook").value.trim();
-    const payload = {
-      date: document.getElementById("rep-date").value,
-      tier: document.getElementById("rep-tier").value,
-      jurisdiction: document.getElementById("rep-jurisdiction").value,
-      need: document.getElementById("rep-need").value.trim(),
-      observations: document.getElementById("rep-obs").value.trim(),
-      feelings: document.getElementById("rep-feeling").value.trim(),
-      request: document.getElementById("rep-request").value.trim(),
-      submittedAt: new Date().toISOString()
-    };
-
-    if (!webhookUrl) {
-      showFeedback("warn", "Enter the backend Web App URL so this report can be uploaded to the shared CSV.");
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
-
-    try {
-      await fetch(webhookUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      showFeedback("ok", "Report sent to the backend Web App for shared CSV logging.");
-      incidentForm.reset();
-      dateInput.value = new Date().toISOString().slice(0, 10);
-    } catch (err) {
-      showFeedback("warn", "Could not reach the Web App URL. Verify the endpoint URL and try again.");
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Submit Report to Shared CSV";
-    }
-  });
-
-  // Multi-step NVC controller: Observations, Feelings, Needs Wheel, Requests
   const FEELINGS_VOCABULARY = [
     {
       category: "Grounded, Warm & Open (Needs Met)",
@@ -1766,7 +1622,7 @@
     {
       category: "Anxious, Tense & Guarded (Safety / Clarity / Pace)",
       words: [
-        "Apprehensive", "Cautious", "Consternated", "Difident", "Edgy", "Fearful",
+        "Apprehensive", "Cautious", "Consternated", "Diffident", "Edgy", "Fearful",
         "Fidgety", "Flustered", "Guarded", "Hesitant", "Jittery", "Jumpy",
         "Leery", "Nervous", "On edge", "Overwhelmed", "Panicked", "Preoccupied",
         "Restless", "Skittish", "Taut", "Tense", "Uneasy", "Unsettled", "Wary", "Worried"
@@ -1775,7 +1631,7 @@
     {
       category: "Frustrated, Irritated & Heated (Autonomy / Fairness / Respect)",
       words: [
-        "Aggravated", "Agitation", "Annoyed", "Bothered", "Chafed", "Exasperated",
+        "Aggravated", "Agitated", "Annoyed", "Bothered", "Chafed", "Exasperated",
         "Frustrated", "Grumpy", "Impatient", "Indignant", "Irked", "Irritated",
         "Nettled", "Perturbed", "Piqued", "Put out", "Resentful", "Riled",
         "Rubbed raw", "Smoldering", "Touched off"
@@ -1964,7 +1820,7 @@
 
     if (!activeCluster) {
       focusTitleEl.textContent = "All Core Needs — Click any wedge to explode Met & Unmet feelings";
-      focusMetaEl.textContent = "6 core needs · Click a slice to open inner Met (Forest Green) & outer Unmet (Orange) pie sub-sectors";
+      focusMetaEl.textContent = "Core needs · Click a slice to open inner Met (Forest Green) & outer Unmet (Orange) pie sub-sectors";
     } else {
       focusTitleEl.textContent = `Exploded Need: ${activeCluster.label}`;
       focusMetaEl.textContent = "Inner ring: Met feelings (Forest Green) · Outer ring: Unmet feelings (Orange) · Click Close or Reset to return";
@@ -2164,7 +2020,7 @@
       focusMetaEl = null;
       nvcStageContentEl.innerHTML = `
         <div class="nvc-subcard">
-          <h3>Step 1: Observations — Facts vs. Evaluations (Jackal vs. Giraffe)</h3>
+          <h3>Observations — Facts vs. Evaluations (Jackal vs. Giraffe)</h3>
           <p>In NVC, we begin with <strong>observations</strong>—what a video camera or neutral witness could see or hear—before interpreting motives or judging character. In the Jackal vs. Giraffe metaphor, the <strong>Jackal</strong> reacts with labels, blame, and moralistic verdicts, while the <strong>Giraffe</strong> (with a large heart and wide perspective) names concrete facts in time and space.</p>
           <div class="obs-compare-grid">
             <div class="obs-col jackal">
@@ -2197,7 +2053,7 @@
       focusMetaEl = null;
       nvcStageContentEl.innerHTML = `
         <div class="nvc-subcard">
-          <h3>Step 2: Feelings — Expanding Precise Emotional Vocabulary</h3>
+          <h3>Feelings — Expanding Precise Emotional Vocabulary</h3>
           <p>Everyday language often compresses dozens of distinct states into words like "fine," "mad," or "stressed"—or uses thought-labels ("I feel ignored," "I feel manipulated") that describe what we think others are doing. Use the filter below to pinpoint more accurate feelings.</p>
           <div class="feelings-filter-row">
             <input type="text" id="feelings-search-input" placeholder="Filter feeling words (e.g., tender, taut, weary)..." value="${escapeHtml(feelingsSearchQuery)}" aria-label="Filter feeling words" />
@@ -2246,13 +2102,12 @@
       return;
     }
 
-    // Step 4: Requests & Sociocratic Consent
     svgEl = null;
     focusTitleEl = null;
     focusMetaEl = null;
     nvcStageContentEl.innerHTML = `
       <div class="nvc-subcard">
-        <h3>Step 4: Requests vs. Domination &amp; What Consent Means</h3>
+        <h3>Requests vs. Domination &amp; What Consent Means</h3>
         <p>A <strong>request</strong> invites collaboration and remains open to a genuine "no" or counter-proposal without punishment. A <strong>demand</strong> (domination) treats compliance as mandatory and punishes pushback with guilt, shaming, or coercion. In <strong>sociocratic consent</strong>, decisions move forward when no one has a <em>paramount objection</em>—meaning an objection that would harm the mission, safety, or core boundaries.</p>
         <div class="req-grid">
           <div class="req-box">
@@ -2287,7 +2142,98 @@
 
   renderNvcStepStage();
 
-  // Render Case Archetypes (Tab 3)
+  // Case Archetypes (Tab 3)
+  const ARCHETYPES = [
+    {
+      code: "Adults just can't get along",
+      title: "Parenting Clash, Aggressive Confrontation & Group Departure",
+      tier: "Repeated Boundary Strain · Orange",
+      summary: "Two parents clash over parenting style while kids regularly fuss at public park days; an aggressive, accusatory confrontation happens before the board is notified.",
+      examples: [
+        {
+          text: "When regularly running into one another at public social outings like park days, these families just don't get along. When tempers flare, structured SOP resolution becomes necessary.",
+          meta: "SOP Application (Repeated Boundary Strain + Public Space / Host Not Involved): Offer Board or 3rd-party mediation first; if declined or unsuccessful, apply Priority RSVP for an obviously aggrieved party without requiring them to defend their schedule."
+        },
+        {
+          text: "Delayed board notification after heated confrontation leaves positions hardened before mediation is offered.",
+          meta: "Board Resolution Lens: Step in early with neutral mediation and clear RSVP rotation rather than letting unilateral pressure push a family out."
+        }
+      ],
+      preset: {
+        tierKey: "orange",
+        locKey: "public_no_host",
+        need: "Safety, Respect & Predictability",
+        obs: "After ongoing child fussing at public park days, one parent confronted the other aggressively and accusatorily before notifying the board; mediation was declined.",
+        feeling: "Strained, defensive, and disconnected",
+        request: "Apply Priority RSVP for the aggrieved family across group-listed outings while keeping public park access clearly distinguished."
+      }
+    },
+    {
+      code: "You really shouldn't do that.",
+      title: "Host-Planned Event, Younger Child Boundary & Event Series Removal",
+      tier: "Recurring Tension / Boundary Strain",
+      summary: "At a family-hosted event series (private home or organized outing), a child—on the spectrum—does not respect boundaries set by a much younger child.",
+      examples: [
+        {
+          text: "A child on the spectrum does not respect a much younger child's boundary during a host-led event, causing distress before board notice.",
+          meta: "SOP Application (Recurring Tension + Private Space / Host Involved): Host holds discretion to restrict attendance at their hosted event series, while the Board checks for neurodivergent bias/intolerance and offers supportive perspective."
+        },
+        {
+          text: "Distinguishing host-organized event boundaries from general group membership clarifies where a host can set attendance requests.",
+          meta: "Board Resolution Lens: Respect host boundaries for that specific event series while offering supportive NVC mediation around developmental differences and younger-child safety."
+        }
+      ],
+      preset: {
+        tierKey: "yellow",
+        locKey: "private_host",
+        need: "Safety, Support & Clarity",
+        obs: "During a family-hosted event series, a child on the spectrum did not respect a much younger child's boundary; the host asked the board for guidance and mediation was declined.",
+        feeling: "Protective, strained, and unsettled",
+        request: "Confirm host discretion for the private event series while checking for fair treatment and offering optional supportive guidance."
+      }
+    },
+    {
+      code: "Private Home Values Boundary",
+      title: "Private Home Small Gathering & Values Language Boundary",
+      tier: "Everyday Friction / Recurring Tension",
+      summary: "At a small gathering strictly inside a private home, a child repeatedly uses language contrary to the host family's values, and the host removes the individual and notifies the board.",
+      examples: [
+        {
+          text: "A child repeatedly uses language conflicting with the host family's values during a small private-home gathering, leading to removal from that private home with no further board request.",
+          meta: "SOP Application (Everyday Friction + Private Space / Host Involved): Host exercised private-home discretion. Board verifies the Hate or Intolerance Override (confirming objection was strictly to language, not LGBTQIA+, pronoun, or disability/spectrum identity) and logs notice only."
+        }
+      ],
+      preset: {
+        tierKey: "green",
+        locKey: "private_host",
+        need: "Clarity & Respect for Home Norms",
+        obs: "At a small private-home gathering, a child repeatedly used language conflicting with host family values (unrelated to LGBTQIA+, pronoun, or developmental/spectrum identity); the host removed the attendee and notified the board with no further request.",
+        feeling: "Clear on home boundary, noting notification only",
+        request: "Log as a private-home boundary notification with no additional board action requested."
+      }
+    },
+    {
+      code: "General Group Tension",
+      title: "General / Uncategorized Group Tension",
+      tier: "Recurring Tension · Amber",
+      summary: "Any other community or board tension where observable facts, setting (private vs. public, host involvement), and desired resolution need triage.",
+      examples: [
+        {
+          text: "A member raises a recurring friction point across shared activities and asks the board for guidance.",
+          meta: "Board Resolution Lens: Select the Degree of Conflict and Location in the SOP & Conflict Triage tab to apply consistent NVC and sociocratic steps."
+        }
+      ],
+      preset: {
+        tierKey: "yellow",
+        locKey: "public_no_host",
+        need: "Clarity & Mutual Care",
+        obs: "A recurring tension was brought to the board for guidance on an appropriate community resolution.",
+        feeling: "Seeking clarity",
+        request: "Offer Board Member mediation and establish a clear check-in date."
+      }
+    }
+  ];
+
   const archetypeGridEl = document.getElementById("archetype-grid");
 
   ARCHETYPES.forEach((arch, index) => {
@@ -2308,7 +2254,7 @@
         </ul>
       </div>
       <div class="btn-row" style="margin-top:4px;">
-        <button type="button" class="btn" data-arch-idx="${index}">Load Example into Tab 1</button>
+        <button type="button" class="btn" data-arch-idx="${index}">Load Example into Triage Matrix &amp; Form</button>
       </div>
     `;
     archetypeGridEl.appendChild(card);
@@ -2320,36 +2266,23 @@
     const arch = ARCHETYPES[Number(btn.dataset.archIdx)];
     if (!arch || !arch.preset) return;
 
-    document.getElementById("rep-tier").value = arch.preset.tier;
-    document.getElementById("rep-jurisdiction").value = arch.preset.jurisdiction;
+    selectedTier = arch.preset.tierKey;
+    selectedLocation = arch.preset.locKey;
+
+    tierButtons.forEach((b) => b.classList.toggle("selected", b.dataset.tier === selectedTier));
+    locButtons.forEach((b) => b.classList.toggle("selected", b.dataset.loc === selectedLocation));
+
+    syncFormSelectsFromMatrix();
+    renderTriageGuidance();
+
     document.getElementById("rep-need").value = arch.preset.need;
     document.getElementById("rep-obs").value = arch.preset.obs;
     document.getElementById("rep-feeling").value = arch.preset.feeling;
     document.getElementById("rep-request").value = arch.preset.request;
 
-    const tierKey = arch.preset.tier.split(" ")[0].toLowerCase();
-    if (TRIAGE_DATA[tierKey]) {
-      selectedTier = tierKey;
-      tierButtons.forEach((b) => b.classList.toggle("selected", b.dataset.tier === tierKey));
-      renderTriageGuidance(tierKey);
-    }
-
     activateTab("triage");
-    document.getElementById("rep-obs").focus();
+    document.getElementById("triage-guidance").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
-
-
-  const siteUrlInput = document.getElementById("fahahome-site-url");
-  const returnSiteLink = document.getElementById("return-fahahome-link");
-  if (siteUrlInput && returnSiteLink) {
-    const syncReturnUrl = () => {
-      const raw = (siteUrlInput.value || "").trim() || "/";
-      const safeHref = /^(https?:\/\/|\/)/i.test(raw) ? raw : "/";
-      returnSiteLink.setAttribute("href", safeHref);
-    };
-    siteUrlInput.addEventListener("input", syncReturnUrl);
-    syncReturnUrl();
-  }
 
   function escapeHtml(str) {
     return String(str)
