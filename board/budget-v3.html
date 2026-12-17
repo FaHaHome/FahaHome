@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Organization Budget — Fahahome Board Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #fcfaf5;
+    --surface-2: #efeae0;
+    --surface-3: #e4ddd0;
+    --ink: #1f2a24;
+    --ink-muted: #4b5a52;
+    --ink-soft: #6c7a72;
+    --pine: #1b7837;
+    --pine-dark: #135326;
+    --pine-soft: #e6f4ea;
+    --terracotta: #c2410c;
+    --terracotta-soft: #ffedd5;
+    --ochre: #b45309;
+    --ochre-soft: #fef3c7;
+    --cobalt: #1d4ed8;
+    --cobalt-soft: #dbeafe;
+    --border: rgba(31, 42, 36, 0.13);
+    --border-strong: rgba(31, 42, 36, 0.24);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --shadow-sm: 0 2px 10px rgba(31, 42, 36, 0.05);
+    --shadow-md: 0 12px 32px rgba(31, 42, 36, 0.12);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(45, 90, 71, 0.07), transparent 42%),
+      radial-gradient(circle at 88% 14%, rgba(184, 93, 67, 0.07), transparent 40%);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .app-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 14px 72px;
+  }
+
+  @media (min-width: 768px) {
+    .app-shell { padding: 24px 24px 80px; }
+  }
+
+  /* Header */
+  .top-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  @media (min-width: 768px) {
+    .top-header { padding: 22px 26px; }
+  }
+
+  .header-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--pine);
+    margin-bottom: 3px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4.2vw, 38px);
+    font-weight: 700;
+    line-height: 1.08;
+    margin: 0;
+  }
+
+  .subtitle {
+    margin: 5px 0 0;
+    color: var(--ink-muted);
+    font-size: 13.5px;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Year & Utility Bar */
+  .utility-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .fy-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .fy-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  select.fy-select {
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .data-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  /* Buttons */
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn:hover { background: var(--surface-2); }
+
+  .btn-primary {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--pine-dark);
+    border-color: var(--pine-dark);
+  }
+
+  .btn-danger {
+    color: var(--terracotta);
+    border-color: rgba(194, 65, 12, 0.3);
+    background: var(--surface);
+  }
+
+  .btn-danger:hover { background: var(--terracotta-soft); }
+
+  .btn-sm {
+    padding: 5px 9px;
+    font-size: 11.5px;
+    border-radius: 7px;
+  }
+
+  /* Tabs */
+  .tab-bar {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    background: var(--surface-2);
+    padding: 6px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: 1 0 auto;
+    transition: all 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--pine-dark);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .panel { display: none; animation: fadeIn 0.18s ease; }
+  .panel.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .card { padding: 22px; }
+  }
+
+  .card + .card { margin-top: 16px; }
+
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.15;
+  }
+
+  .section-head p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  @media (min-width: 560px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 960px) {
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .kpi-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .kpi-value {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .kpi-value.green { color: var(--pine-dark); }
+  .kpi-value.orange { color: var(--terracotta); }
+
+  .kpi-sub {
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .grid-2 > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 860px) {
+    .grid-2 { grid-template-columns: 1.15fr 0.85fr; }
+    .grid-2.equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  /* Progress Bars */
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    overflow: hidden;
+    margin-top: 6px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--pine);
+    transition: width 0.25s ease;
+  }
+
+  .progress-fill.warn { background: var(--ochre); }
+  .progress-fill.over { background: var(--terracotta); }
+  .progress-fill.cobalt { background: var(--cobalt); }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #fffdf9;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    min-width: 600px;
+  }
+
+  table.compact-table {
+    min-width: 0;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  th {
+    background: var(--surface-2);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  tbody tr:hover { background: rgba(27, 120, 55, 0.03); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .badge.program { background: var(--pine-soft); color: var(--pine-dark); }
+  .badge.admin { background: var(--cobalt-soft); color: #1e3a8a; }
+  .badge.fundraising { background: var(--ochre-soft); color: #78350f; }
+  .badge.warn { background: var(--terracotta-soft); color: #7c2d12; }
+  .badge.neutral { background: var(--surface-2); color: var(--ink-muted); }
+
+  /* Filters */
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+
+  .filter-row input,
+  .filter-row select {
+    padding: 8px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .filter-row input { flex: 1 1 200px; }
+
+  /* Accounts list */
+  .account-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #fffdf9;
+    margin-bottom: 8px;
+  }
+
+  .account-name { font-weight: 600; font-size: 13.5px; }
+  .account-bal { font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; }
+
+  /* 990 Alert Box */
+  .callout {
+    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(29, 78, 216, 0.25);
+    background: var(--cobalt-soft);
+    color: #1e3a8a;
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .callout.green {
+    border-color: rgba(27, 120, 55, 0.25);
+    background: var(--pine-soft);
+    color: var(--pine-dark);
+  }
+
+  .callout.warn {
+    border-color: rgba(180, 83, 9, 0.3);
+    background: var(--ochre-soft);
+    color: #78350f;
+  }
+
+  .callout.danger {
+    border-color: rgba(194, 65, 12, 0.35);
+    background: var(--terracotta-soft);
+    color: #7c2d12;
+  }
+
+  /* Bar visual in Dashboard */
+  .mini-bar-list { display: flex; flex-direction: column; gap: 8px; }
+  .mini-bar-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    margin: 0;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+  .mini-bar-item:hover {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+  .mini-bar-item:active {
+    transform: translateY(1px);
+  }
+  .mini-bar-item:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 1px;
+  }
+  .mini-bar-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .mini-bar-meta { color: var(--ink-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 42, 36, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .modal h3 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin: 0 0 12px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  @media (min-width: 520px) {
+    .form-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--ink); }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    display: none;
+    z-index: 1100;
+  }
+
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-header">
+    <div class="header-top-row">
+      <div>
+        <div class="eyebrow">Fahahome &middot; 501(c)(3) Nonprofit Finance</div>
+        <h1>Organization Budget &amp; Ledger</h1>
+        <p class="subtitle">Evergreen fiscal-year tracker &middot; Built for Form 990-N today, Form 990-EZ &amp; Full 990 ready</p>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn">&larr; Board Hub</a>
+        <a href="https://docs.google.com/document/d/1nS1HfJ2Hiq3bj8l0bJ1bChuJFV2VeVTeODjApegifiM/edit?usp=sharing" target="_blank" rel="noopener" class="btn">Spending Procedures &nearr;</a>
+        <a href="/" class="btn btn-primary">Main Site</a>
+      </div>
+    </div>
+
+    <div class="utility-bar">
+      <div class="fy-controls">
+        <span class="fy-label">Fiscal Year:</span>
+        <select id="fy-select" class="fy-select" aria-label="Select Fiscal Year"></select>
+        <button type="button" class="btn btn-sm" id="new-fy-btn">+ Start New Fiscal Year</button>
+      </div>
+      <div class="data-controls">
+        <button type="button" class="btn btn-sm" id="export-csv-btn">Export CSV</button>
+        <button type="button" class="btn btn-sm" id="export-json-btn">Save Backup (JSON)</button>
+        <button type="button" class="btn btn-sm" id="import-json-btn">Load Backup</button>
+        <input type="file" id="import-json-input" accept=".json" style="display:none" />
+        <button type="button" class="btn btn-sm btn-danger" id="reset-demo-btn" title="Reset to initial 2026-2027 spreadsheet data">Reset Data</button>
+      </div>
+    </div>
+
+    <nav class="tab-bar" role="tablist" aria-label="Budget Sections">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Overview &amp; Cash</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="budget">Budget vs. Actual</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="expenses">Expense Ledger</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="income">Income Ledger</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tax990">990-N &amp; Full 990</button>
+    </nav>
+  </header>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="view-overview" class="panel active">
+    <div id="kpi-row" class="kpi-grid"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Remaining Budget</h2>
+            <p>Click any category to jump to the Expense Ledger filtered to its spending.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="quick-add-expense-btn">+ Record Expense</button>
+        </div>
+        <div id="overview-bars" class="mini-bar-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2>Accounts &amp; Starting Cash</h2>
+            <p id="starting-asof-label">Starting balances for this fiscal year.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="edit-accounts-btn">Edit Balances</button>
+        </div>
+        <div id="accounts-list"></div>
+        <div class="callout green" style="margin-top:12px;margin-bottom:0;" id="quick-990-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BUDGET VS ACTUAL -->
+  <section id="view-budget" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>Budget vs. Actual Allotments</h2>
+          <p>Update annual allotments or add new clubs/programs anytime. Functional classes map directly to IRS Form 990 Part IX.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="add-category-btn">+ Add Budget Category</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Category / Club</th>
+              <th>990 Function</th>
+              <th class="num">Allotment</th>
+              <th class="num">Actual Spent</th>
+              <th class="num">Remaining</th>
+              <th>Usage</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="budget-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EXPENSE LEDGER -->
+  <section id="view-expenses" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>Expense Ledger</h2>
+          <p>Every recorded transaction updates your Budget vs. Actual, cash balance, and 990 functional totals automatically.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="add-expense-btn">+ Add Expense</button>
+      </div>
+
+      <div class="filter-row">
+        <input type="text" id="exp-search" placeholder="Search item, category, or payment method..." />
+        <select id="exp-cat-filter"><option value="">All Categories</option></select>
+        <select id="exp-method-filter"><option value="">All Payment Methods</option></select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Payment Method</th>
+              <th class="num">Amount</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="expenses-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: INCOME LEDGER -->
+  <section id="view-income" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>Income &amp; Receipts Ledger</h2>
+          <p>Track memberships, donations, fundraising, and asset sales. Feeds your IRS Form 990-N Gross Receipts monitor.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="add-income-btn">+ Add Income</button>
+      </div>
+
+      <div class="filter-row">
+        <input type="text" id="inc-search" placeholder="Search source or description..." />
+        <select id="inc-stream-filter">
+          <option value="">All Revenue Streams</option>
+          <option value="Contributions & Grants">Contributions &amp; Grants</option>
+          <option value="Program / Memberships">Program / Memberships</option>
+          <option value="Fundraising Events">Fundraising Events</option>
+          <option value="Other / Asset Sales">Other / Asset Sales</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Revenue Stream (990 Part VIII)</th>
+              <th>Method</th>
+              <th class="num">Amount</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="income-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: 990-N & FULL 990 READINESS -->
+  <section id="view-tax990" class="panel">
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <h2>IRS Form 990-N &amp; Full 990 Readiness</h2>
+          <p>Live gross receipts threshold tracker and Statement of Activities (Profit &amp; Loss) ready for annual filing.</p>
+        </div>
+      </div>
+
+      <div id="tax-threshold-banner" class="callout"></div>
+
+      <div style="margin-bottom:20px;">
+        <div class="mini-bar-top">
+          <span>Gross Receipts vs. Form 990-N Limit ($50,000)</span>
+          <span id="tax-progress-text" class="mini-bar-meta"></span>
+        </div>
+        <div class="progress-track" style="height:14px;">
+          <div id="tax-progress-fill" class="progress-fill cobalt" style="width:0%"></div>
+        </div>
+        <p style="font-size:12px;color:var(--ink-soft);margin:6px 0 0;">
+          <strong>$0–$50,000:</strong> Form 990-N (e-Postcard) &middot; <strong>$50,001–$199,999:</strong> Form 990-EZ &middot; <strong>$200,000+ (or $500k+ assets):</strong> Full Form 990
+        </p>
+      </div>
+
+      <div class="grid-2 equal">
+        <div>
+          <h3 style="font-family:var(--font-display);font-size:21px;margin:0 0 8px;">Statement of Activities — Revenue</h3>
+          <div class="table-wrap">
+            <table class="compact-table">
+              <thead>
+                <tr><th>990 Part VIII Revenue Line</th><th class="num">Amount</th></tr>
+              </thead>
+              <tbody id="tax-rev-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-family:var(--font-display);font-size:21px;margin:0 0 8px;">Functional Expenses (Part IX)</h3>
+          <div class="table-wrap">
+            <table class="compact-table">
+              <thead>
+                <tr><th>Functional Class</th><th class="num">Amount</th><th class="num">% of Total</th></tr>
+              </thead>
+              <tbody id="tax-exp-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL -->
+<div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+(function () {
+  const STORAGE_KEY = "fahahome_budget_data_v1";
+
+  function buildInitialSeed() {
+    return {
+      activeYear: "FY 2026-2027",
+      years: {
+        "FY 2026-2027": {
+          asOfLabel: "Starting balances as of 8/30/2026",
+          accounts: [
+            { id: "acc-topside", name: "Topside", balance: 15958.00 },
+            { id: "acc-paypal", name: "PayPal", balance: 87.83 },
+            { id: "acc-venmo", name: "Venmo", balance: 0.00 },
+            { id: "acc-cash", name: "Cash on Hand", balance: 163.00 }
+          ],
+          categories: [
+            { id: "cat-gen", group: "General Fund", name: "General Fund", allotment: 500, fnClass: "Management & General" },
+            { id: "cat-schol", group: "Scholarships", name: "Scholarships", allotment: 1000, fnClass: "Program Services" },
+            { id: "cat-res", group: "Reserved Fund", name: "Reserved Fund", allotment: 0, fnClass: "Management & General" },
+
+            { id: "cat-sci", group: "Club Sponsorship", name: "Science for Littles", allotment: 150, fnClass: "Program Services" },
+            { id: "cat-park", group: "Club Sponsorship", name: "Park Days: Fredericksburg", allotment: 150, fnClass: "Program Services" },
+            { id: "cat-thea", group: "Club Sponsorship", name: "Theater", allotment: 200, fnClass: "Program Services" },
+            { id: "cat-retro", group: "Club Sponsorship", name: "Retro Gaming Club", allotment: 80, fnClass: "Program Services" },
+            { id: "cat-dnd", group: "Club Sponsorship", name: "DnD Night", allotment: 100, fnClass: "Program Services" },
+            { id: "cat-pno", group: "Club Sponsorship", name: "Parents Night Out", allotment: 1000, fnClass: "Program Services" },
+            { id: "cat-chess", group: "Club Sponsorship", name: "Chess Club / Board Games", allotment: 0, fnClass: "Program Services" },
+            { id: "cat-lego", group: "Club Sponsorship", name: "Lego Club", allotment: 150, fnClass: "Program Services" },
+            { id: "cat-cos", group: "Club Sponsorship", name: "Cosplay", allotment: 200, fnClass: "Program Services" },
+            { id: "cat-eng", group: "Club Sponsorship", name: "Engineering: Adaptive Toys", allotment: 413, fnClass: "Program Services" },
+            { id: "cat-wild", group: "Club Sponsorship", name: "WildSchooling", allotment: 150, fnClass: "Program Services" },
+            { id: "cat-art", group: "Club Sponsorship", name: "Art Club", allotment: 400, fnClass: "Program Services" },
+
+            { id: "cat-events", group: "Events", name: "Events (Dances, Potlucks, Festivals)", allotment: 2500, fnClass: "Program Services" },
+            { id: "cat-admin", group: "Admin Costs", name: "Admin Costs (Insurance, PO Box, Domain, SCC)", allotment: 1022, fnClass: "Management & General" }
+          ],
+          expenses: [
+            { id: "e1", date: "2026-09-01", desc: "Triangle Bits", categoryId: "cat-eng", method: "PayPal", amount: 10.52 },
+            { id: "e2", date: "2026-09-02", desc: "Book Binding", categoryId: "cat-pno", method: "PayPal", amount: 22.12 },
+            { id: "e3", date: "2026-09-03", desc: "NBTS Raffle (Art Basket)", categoryId: "cat-events", method: "PayPal", amount: 35.49 },
+            { id: "e4", date: "2026-09-04", desc: "PO Box 1 year", categoryId: "cat-admin", method: "PayPal", amount: 240.00 },
+            { id: "e5", date: "2026-09-05", desc: "Tubing for Adaptive Toys", categoryId: "cat-eng", method: "PayPal", amount: 6.52 },
+            { id: "e6", date: "2026-09-06", desc: "Ear Plugs", categoryId: "cat-events", method: "PayPal", amount: 10.52 },
+            { id: "e7", date: "2026-09-07", desc: "Female Mono Cables and Snail", categoryId: "cat-eng", method: "PayPal", amount: 156.52 },
+            { id: "e8", date: "2026-09-08", desc: "Apple Tree Sewing Handcraft", categoryId: "cat-wild", method: "PayPal", amount: 23.00 },
+            { id: "e9", date: "2026-09-09", desc: "Potlucks", categoryId: "cat-events", method: "PayPal", amount: 50.00 },
+            { id: "e10", date: "2026-09-10", desc: "Book Purchase from URS to VAhome", categoryId: "cat-gen", method: "PayPal", amount: 20.00 },
+            { id: "e11", date: "2026-09-12", desc: "Fall Ball Rental", categoryId: "cat-events", method: "PayPal", amount: 200.00 },
+            { id: "e12", date: "2026-09-14", desc: "DJ DEELACK Cashapp", categoryId: "cat-events", method: "Bank Transfer", amount: 360.00 },
+            { id: "e13", date: "2026-09-15", desc: "Model UN", categoryId: "cat-events", method: "PayPal", amount: 105.20 },
+            { id: "e14", date: "2026-10-02", desc: "Blacksmithing and Fiber first Payment", categoryId: "cat-events", method: "PayPal", amount: 210.60 },
+            { id: "e15", date: "2026-10-05", desc: "Blacksmithing Deposit Dec6 Adult", categoryId: "cat-pno", method: "PayPal", amount: 210.60 },
+            { id: "e16", date: "2026-10-08", desc: "Art Club Supplies", categoryId: "cat-art", method: "PayPal", amount: 308.73 },
+            { id: "e17", date: "2026-10-10", desc: "Apples", categoryId: "cat-wild", method: "Cash (Receipt Required)", amount: 5.00 },
+            { id: "e18", date: "2026-10-14", desc: "Sneads Farm Trip", categoryId: "cat-schol", method: "PayPal", amount: 75.00 },
+            { id: "e19", date: "2026-10-18", desc: "SCC Filing", categoryId: "cat-admin", method: "PayPal", amount: 35.00 },
+            { id: "e20", date: "2026-11-03", desc: "Blacksmithing final pay (Scholarship)", categoryId: "cat-schol", method: "Bank Transfer", amount: 140.60 },
+            { id: "e21", date: "2026-11-03", desc: "Blacksmithing final pay", categoryId: "cat-events", method: "PayPal", amount: 239.40 },
+            { id: "e22", date: "2026-11-12", desc: "Zoo Nov 19th trip (Scholarship)", categoryId: "cat-schol", method: "PayPal", amount: 149.00 },
+            { id: "e23", date: "2026-11-12", desc: "Zoo Nov 19th trip", categoryId: "cat-events", method: "PayPal", amount: 288.00 },
+            { id: "e24", date: "2026-11-18", desc: "Handcraft Supplies", categoryId: "cat-wild", method: "Bank Transfer", amount: 53.00 },
+            { id: "e25", date: "2026-12-01", desc: "D&O Liability Insurance", categoryId: "cat-admin", method: "Bank Transfer", amount: 725.00 },
+            { id: "e26", date: "2026-12-04", desc: "Domain Transfer to Cloudflare", categoryId: "cat-admin", method: "PayPal", amount: 11.17 }
+          ],
+          income: [
+            { id: "i1", date: "2026-11-01", desc: "Van sale 1", stream: "Other / Asset Sales", method: "Bank Transfer", amount: 3500.00 },
+            { id: "i2", date: "2026-11-01", desc: "Van sale 2", stream: "Other / Asset Sales", method: "Bank Transfer", amount: 3500.00 },
+            { id: "i3", date: "2026-11-05", desc: "Raquel Cash donation", stream: "Contributions & Grants", method: "Cash", amount: 20.00 }
+          ]
+        }
+      }
+    };
+  }
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.years && parsed.activeYear && parsed.years[parsed.activeYear]) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return buildInitialSeed();
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function curYear() {
+    return state.years[state.activeYear];
+  }
+
+  function fmt(n) {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(n) || 0);
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function calcTotals(yr) {
+    const startingCash = yr.accounts.reduce((s, a) => s + Number(a.balance || 0), 0);
+    const totalIncome = yr.income.reduce((s, i) => s + Number(i.amount || 0), 0);
+    const totalExpenses = yr.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+    const totalBudget = yr.categories.reduce((s, c) => s + Number(c.allotment || 0), 0);
+    const currentCash = startingCash + totalIncome - totalExpenses;
+    const netChange = totalIncome - totalExpenses;
+
+    const spentByCat = {};
+    yr.categories.forEach(c => spentByCat[c.id] = 0);
+    yr.expenses.forEach(e => {
+      spentByCat[e.categoryId] = (spentByCat[e.categoryId] || 0) + Number(e.amount || 0);
+    });
+
+    return { startingCash, totalIncome, totalExpenses, totalBudget, currentCash, netChange, spentByCat };
+  }
+
+  // Tabs
+  function switchTab(target) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === target)));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "view-" + target));
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // Jump from Overview Remaining Budget category directly to filtered Expense Ledger
+  document.getElementById("overview-bars").addEventListener("click", e => {
+    const btn = e.target.closest("[data-open-cat]");
+    if (!btn) return;
+    const catId = btn.dataset.openCat;
+    document.getElementById("exp-search").value = "";
+    document.getElementById("exp-method-filter").value = "";
+    document.getElementById("exp-cat-filter").value = catId;
+    renderExpensesTable();
+    switchTab("expenses");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Fiscal Year Switcher
+  function renderFySelect() {
+    const sel = document.getElementById("fy-select");
+    sel.innerHTML = Object.keys(state.years).map(y =>
+      `<option value="${esc(y)}" ${y === state.activeYear ? "selected" : ""}>${esc(y)}</option>`
+    ).join("");
+  }
+
+  document.getElementById("fy-select").addEventListener("change", e => {
+    state.activeYear = e.target.value;
+    saveState();
+    renderAll();
+  });
+
+  // Modal helpers
+  const backdrop = document.getElementById("modal-backdrop");
+  const modalContent = document.getElementById("modal-content");
+
+  function openModal(html) {
+    modalContent.innerHTML = html;
+    backdrop.classList.add("open");
+  }
+
+  function closeModal() {
+    backdrop.classList.remove("open");
+  }
+
+  backdrop.addEventListener("click", e => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  // Render All
+  function renderAll() {
+    renderFySelect();
+    const yr = curYear();
+    const t = calcTotals(yr);
+
+    // Overview KPIs
+    document.getElementById("kpi-row").innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">Current Cash on Hand</div>
+        <div class="kpi-value green">${fmt(t.currentCash)}</div>
+        <div class="kpi-sub">Start: ${fmt(t.startingCash)} &middot; Net: ${t.netChange >= 0 ? "+" : ""}${fmt(t.netChange)}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Income (YTD)</div>
+        <div class="kpi-value">${fmt(t.totalIncome)}</div>
+        <div class="kpi-sub">${yr.income.length} recorded receipt${yr.income.length === 1 ? "" : "s"}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Expenses (YTD)</div>
+        <div class="kpi-value ${t.totalExpenses > t.totalBudget ? "orange" : ""}">${fmt(t.totalExpenses)}</div>
+        <div class="kpi-sub">${yr.expenses.length} recorded transaction${yr.expenses.length === 1 ? "" : "s"}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Annual Budget Remaining</div>
+        <div class="kpi-value">${fmt(t.totalBudget - t.totalExpenses)}</div>
+        <div class="kpi-sub">of ${fmt(t.totalBudget)} projected allotment</div>
+      </div>
+    `;
+
+    // Overview Remaining Budget Bars (all existing categories — clickable to Expense Ledger)
+    document.getElementById("overview-bars").innerHTML = yr.categories.map(c => {
+      const allot = Number(c.allotment || 0);
+      const spent = t.spentByCat[c.id] || 0;
+      const rem = allot - spent;
+      const pct = allot > 0 ? Math.min(100, (spent / allot) * 100) : (spent > 0 ? 100 : 0);
+      const cls = spent > allot ? "over" : (pct >= 80 ? "warn" : "");
+      const remColor = rem < 0 ? "color:var(--terracotta);font-weight:700;" : "color:var(--pine-dark);font-weight:700;";
+      return `
+        <button type="button" class="mini-bar-item" data-open-cat="${esc(c.id)}" title="View ${esc(c.name)} expenses in the Expense Ledger">
+          <div class="mini-bar-top">
+            <span>${esc(c.name)} <span style="color:var(--ink-soft);font-weight:400;font-size:12px;">&rarr;</span></span>
+            <span class="mini-bar-meta"><span style="${remColor}">${fmt(rem)} left</span> &middot; ${fmt(spent)} / ${fmt(allot)}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ${cls}" style="width:${pct.toFixed(1)}%"></div>
+          </div>
+        </button>
+      `;
+    }).join("");
+
+    // Accounts list
+    document.getElementById("starting-asof-label").textContent = yr.asOfLabel || "Starting balances for this fiscal year.";
+    document.getElementById("accounts-list").innerHTML = yr.accounts.map(a => `
+      <div class="account-row">
+        <span class="account-name">${esc(a.name)}</span>
+        <span class="account-bal">${fmt(a.balance)}</span>
+      </div>
+    `).join("") + `
+      <div class="account-row" style="background:var(--surface-2);border-color:var(--border-strong);">
+        <span class="account-name">Total Starting Cash</span>
+        <span class="account-bal">${fmt(t.startingCash)}</span>
+      </div>
+    `;
+
+    // Quick 990 status
+    const pct990 = (t.totalIncome / 50000) * 100;
+    const statusBox = document.getElementById("quick-990-status");
+    if (t.totalIncome >= 50000) {
+      statusBox.className = "callout warn";
+      statusBox.innerHTML = `<strong>990-EZ / Full 990 Alert:</strong> Gross receipts (${fmt(t.totalIncome)}) exceed the $50,000 Form 990-N threshold.`;
+    } else {
+      statusBox.className = "callout green";
+      statusBox.innerHTML = `<strong>Form 990-N Eligible:</strong> ${fmt(t.totalIncome)} of $50,000 threshold used (${pct990.toFixed(1)}%).`;
+    }
+
+    // Budget vs Actual Table
+    document.getElementById("budget-table-body").innerHTML = yr.categories.map(c => {
+      const spent = t.spentByCat[c.id] || 0;
+      const rem = Number(c.allotment || 0) - spent;
+      const pct = c.allotment > 0 ? Math.min(100, (spent / c.allotment) * 100) : (spent > 0 ? 100 : 0);
+      const barCls = spent > c.allotment ? "over" : (pct >= 80 ? "warn" : "");
+      const fnCls = c.fnClass === "Program Services" ? "program" : (c.fnClass === "Fundraising" ? "fundraising" : "admin");
+      return `
+        <tr>
+          <td><span class="badge neutral">${esc(c.group)}</span></td>
+          <td><strong>${esc(c.name)}</strong></td>
+          <td><span class="badge ${fnCls}">${esc(c.fnClass)}</span></td>
+          <td class="num">${fmt(c.allotment)}</td>
+          <td class="num">${fmt(spent)}</td>
+          <td class="num" style="color:${rem < 0 ? "var(--terracotta)" : "inherit"};font-weight:600;">${fmt(rem)}</td>
+          <td style="min-width:95px;">
+            <div class="progress-track" style="height:7px;margin:0;"><div class="progress-fill ${barCls}" style="width:${pct.toFixed(1)}%"></div></div>
+          </td>
+          <td class="num">
+            <button type="button" class="btn btn-sm" data-edit-cat="${esc(c.id)}">Edit</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    // Populate Expense Filters
+    const expCatFilter = document.getElementById("exp-cat-filter");
+    const prevCat = expCatFilter.value;
+    expCatFilter.innerHTML = `<option value="">All Categories</option>` +
+      yr.categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+    expCatFilter.value = prevCat;
+
+    const expMethodFilter = document.getElementById("exp-method-filter");
+    const prevMethod = expMethodFilter.value;
+    const methods = Array.from(new Set(yr.expenses.map(e => e.method).filter(Boolean))).sort();
+    expMethodFilter.innerHTML = `<option value="">All Payment Methods</option>` +
+      methods.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+    expMethodFilter.value = prevMethod;
+
+    renderExpensesTable();
+    renderIncomeTable();
+    render990Tab(yr, t);
+  }
+
+  function renderExpensesTable() {
+    const yr = curYear();
+    const catMap = {};
+    yr.categories.forEach(c => catMap[c.id] = c.name);
+    const q = (document.getElementById("exp-search").value || "").toLowerCase();
+    const catF = document.getElementById("exp-cat-filter").value;
+    const methF = document.getElementById("exp-method-filter").value;
+
+    const filtered = [...yr.expenses]
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+      .filter(e => {
+        if (catF && e.categoryId !== catF) return false;
+        if (methF && e.method !== methF) return false;
+        if (q) {
+          const blob = `${e.desc} ${catMap[e.categoryId] || ""} ${e.method}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+    document.getElementById("expenses-table-body").innerHTML = filtered.length ? filtered.map(e => `
+      <tr>
+        <td style="white-space:nowrap;">${esc(e.date)}</td>
+        <td><strong>${esc(e.desc)}</strong></td>
+        <td><span class="badge neutral">${esc(catMap[e.categoryId] || "Uncategorized")}</span></td>
+        <td>${esc(e.method)}</td>
+        <td class="num" style="font-weight:600;">${fmt(e.amount)}</td>
+        <td class="num" style="white-space:nowrap;">
+          <button type="button" class="btn btn-sm" data-edit-exp="${esc(e.id)}">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger" data-del-exp="${esc(e.id)}">Del</button>
+        </td>
+      </tr>
+    `).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--ink-soft);padding:20px;">No expenses match your filter.</td></tr>`;
+  }
+
+  function renderIncomeTable() {
+    const yr = curYear();
+    const q = (document.getElementById("inc-search").value || "").toLowerCase();
+    const streamF = document.getElementById("inc-stream-filter").value;
+
+    const filtered = [...yr.income]
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+      .filter(i => {
+        if (streamF && i.stream !== streamF) return false;
+        if (q) {
+          const blob = `${i.desc} ${i.stream} ${i.method}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+    document.getElementById("income-table-body").innerHTML = filtered.length ? filtered.map(i => `
+      <tr>
+        <td style="white-space:nowrap;">${esc(i.date)}</td>
+        <td><strong>${esc(i.desc)}</strong></td>
+        <td><span class="badge program">${esc(i.stream)}</span></td>
+        <td>${esc(i.method)}</td>
+        <td class="num" style="font-weight:600;color:var(--pine-dark);">${fmt(i.amount)}</td>
+        <td class="num" style="white-space:nowrap;">
+          <button type="button" class="btn btn-sm" data-edit-inc="${esc(i.id)}">Edit</button>
+          <button type="button" class="btn btn-sm btn-danger" data-del-inc="${esc(i.id)}">Del</button>
+        </td>
+      </tr>
+    `).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--ink-soft);padding:20px;">No income entries match your filter.</td></tr>`;
+  }
+
+  function render990Tab(yr, t) {
+    const banner = document.getElementById("tax-threshold-banner");
+    const pct = Math.min(100, (t.totalIncome / 50000) * 100);
+    document.getElementById("tax-progress-text").textContent = `${fmt(t.totalIncome)} / $50,000 (${pct.toFixed(1)}%)`;
+    const fill = document.getElementById("tax-progress-fill");
+    fill.style.width = `${pct.toFixed(1)}%`;
+
+    if (t.totalIncome >= 200000) {
+      fill.className = "progress-fill over";
+      banner.className = "callout danger";
+      banner.innerHTML = `<strong>Full Form 990 Required:</strong> Gross receipts (${fmt(t.totalIncome)}) have reached $200,000+. Use the Functional Expense & Revenue breakdowns below for filing.`;
+    } else if (t.totalIncome > 50000) {
+      fill.className = "progress-fill warn";
+      banner.className = "callout warn";
+      banner.innerHTML = `<strong>Form 990-EZ Required:</strong> Gross receipts (${fmt(t.totalIncome)}) exceed the $50,000 e-Postcard limit. You are in the Form 990-EZ tier ($50k–$199k).`;
+    } else {
+      fill.className = "progress-fill cobalt";
+      banner.className = "callout green";
+      banner.innerHTML = `<strong>Form 990-N (e-Postcard) Eligible:</strong> Gross receipts (${fmt(t.totalIncome)}) are below $50,000. Continue categorizing every transaction below so transitioning to Form 990-EZ or Full Form 990 is effortless.`;
+    }
+
+    // Revenue by stream
+    const streams = ["Contributions & Grants", "Program / Memberships", "Fundraising Events", "Other / Asset Sales"];
+    const streamTotals = {};
+    streams.forEach(s => streamTotals[s] = 0);
+    yr.income.forEach(i => streamTotals[i.stream] = (streamTotals[i.stream] || 0) + Number(i.amount || 0));
+
+    document.getElementById("tax-rev-body").innerHTML = streams.map(s => `
+      <tr><td>${esc(s)}</td><td class="num">${fmt(streamTotals[s])}</td></tr>
+    `).join("") + `
+      <tr style="background:var(--surface-2);font-weight:700;"><td>Total Gross Receipts</td><td class="num">${fmt(t.totalIncome)}</td></tr>
+    `;
+
+    // Functional expenses
+    const fnMap = {};
+    yr.categories.forEach(c => fnMap[c.id] = c.fnClass);
+    const fnTotals = { "Program Services": 0, "Management & General": 0, "Fundraising": 0 };
+    yr.expenses.forEach(e => {
+      const cls = fnMap[e.categoryId] || "Program Services";
+      fnTotals[cls] = (fnTotals[cls] || 0) + Number(e.amount || 0);
+    });
+
+    document.getElementById("tax-exp-body").innerHTML = Object.entries(fnTotals).map(([k, v]) => {
+      const p = t.totalExpenses > 0 ? (v / t.totalExpenses) * 100 : 0;
+      return `<tr><td>${esc(k)}</td><td class="num">${fmt(v)}</td><td class="num">${p.toFixed(1)}%</td></tr>`;
+    }).join("") + `
+      <tr style="background:var(--surface-2);font-weight:700;"><td>Total Functional Expenses</td><td class="num">${fmt(t.totalExpenses)}</td><td class="num">100.0%</td></tr>
+    `;
+  }
+
+  // Filter event listeners
+  document.getElementById("exp-search").addEventListener("input", renderExpensesTable);
+  document.getElementById("exp-cat-filter").addEventListener("change", renderExpensesTable);
+  document.getElementById("exp-method-filter").addEventListener("change", renderExpensesTable);
+  document.getElementById("inc-search").addEventListener("input", renderIncomeTable);
+  document.getElementById("inc-stream-filter").addEventListener("change", renderIncomeTable);
+
+  // Add/Edit Expense Modal
+  function openExpenseModal(existing) {
+    const yr = curYear();
+    const isEdit = Boolean(existing);
+    const exp = existing || {
+      id: "e-" + Date.now(),
+      date: new Date().toISOString().slice(0, 10),
+      desc: "",
+      categoryId: yr.categories[0] ? yr.categories[0].id : "",
+      method: "PayPal",
+      amount: ""
+    };
+    openModal(`
+      <h3>${isEdit ? "Edit Expense" : "Record New Expense"}</h3>
+      <form id="modal-exp-form">
+        <div class="form-grid two-col">
+          <div class="field"><label>Date</label><input type="date" id="m-exp-date" value="${esc(exp.date)}" required /></div>
+          <div class="field"><label>Amount ($)</label><input type="number" step="0.01" min="0" id="m-exp-amt" value="${esc(exp.amount)}" required /></div>
+        </div>
+        <div class="field" style="margin-top:10px;"><label>Description</label><input type="text" id="m-exp-desc" value="${esc(exp.desc)}" placeholder="e.g., Art Club supplies" required /></div>
+        <div class="form-grid two-col" style="margin-top:10px;">
+          <div class="field"><label>Category / Club</label>
+            <select id="m-exp-cat">${yr.categories.map(c => `<option value="${esc(c.id)}" ${c.id === exp.categoryId ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+          </div>
+          <div class="field"><label>Payment Method</label>
+            <input type="text" id="m-exp-meth" list="meth-list" value="${esc(exp.method)}" required />
+            <datalist id="meth-list">
+              <option value="PayPal"></option>
+              <option value="Bank Transfer"></option>
+              <option value="Venmo"></option>
+              <option value="Cash (Receipt Required)"></option>
+              <option value="Topside Debit"></option>
+            </datalist>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="m-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">${isEdit ? "Save Changes" : "Add Expense"}</button>
+        </div>
+      </form>
+    `);
+    document.getElementById("m-cancel").onclick = closeModal;
+    document.getElementById("modal-exp-form").onsubmit = e => {
+      e.preventDefault();
+      const updated = {
+        id: exp.id,
+        date: document.getElementById("m-exp-date").value,
+        amount: parseFloat(document.getElementById("m-exp-amt").value) || 0,
+        desc: document.getElementById("m-exp-desc").value.trim(),
+        categoryId: document.getElementById("m-exp-cat").value,
+        method: document.getElementById("m-exp-meth").value.trim()
+      };
+      if (isEdit) {
+        const idx = yr.expenses.findIndex(x => x.id === exp.id);
+        if (idx >= 0) yr.expenses[idx] = updated;
+      } else {
+        yr.expenses.push(updated);
+      }
+      saveState();
+      renderAll();
+      closeModal();
+      toast(isEdit ? "Expense updated." : "Expense recorded.");
+    };
+  }
+
+  document.getElementById("add-expense-btn").onclick = () => openExpenseModal(null);
+  document.getElementById("quick-add-expense-btn").onclick = () => openExpenseModal(null);
+
+  document.getElementById("expenses-table-body").addEventListener("click", e => {
+    const editBtn = e.target.closest("[data-edit-exp]");
+    const delBtn = e.target.closest("[data-del-exp]");
+    const yr = curYear();
+    if (editBtn) {
+      const item = yr.expenses.find(x => x.id === editBtn.dataset.editExp);
+      if (item) openExpenseModal(item);
+    }
+    if (delBtn) {
+      if (confirm("Delete this expense?")) {
+        yr.expenses = yr.expenses.filter(x => x.id !== delBtn.dataset.delExp);
+        saveState();
+        renderAll();
+        toast("Expense deleted.");
+      }
+    }
+  });
+
+  // Add/Edit Income Modal
+  function openIncomeModal(existing) {
+    const yr = curYear();
+    const isEdit = Boolean(existing);
+    const inc = existing || {
+      id: "i-" + Date.now(),
+      date: new Date().toISOString().slice(0, 10),
+      desc: "",
+      stream: "Contributions & Grants",
+      method: "PayPal",
+      amount: ""
+    };
+    openModal(`
+      <h3>${isEdit ? "Edit Income" : "Record New Income"}</h3>
+      <form id="modal-inc-form">
+        <div class="form-grid two-col">
+          <div class="field"><label>Date</label><input type="date" id="m-inc-date" value="${esc(inc.date)}" required /></div>
+          <div class="field"><label>Amount ($)</label><input type="number" step="0.01" min="0" id="m-inc-amt" value="${esc(inc.amount)}" required /></div>
+        </div>
+        <div class="field" style="margin-top:10px;"><label>Description / Source</label><input type="text" id="m-inc-desc" value="${esc(inc.desc)}" placeholder="e.g., Fall Membership Dues" required /></div>
+        <div class="form-grid two-col" style="margin-top:10px;">
+          <div class="field"><label>Revenue Stream (990 Part VIII)</label>
+            <select id="m-inc-stream">
+              ${["Contributions & Grants", "Program / Memberships", "Fundraising Events", "Other / Asset Sales"].map(s =>
+                `<option value="${esc(s)}" ${s === inc.stream ? "selected" : ""}>${esc(s)}</option>`
+              ).join("")}
+            </select>
+          </div>
+          <div class="field"><label>Method</label><input type="text" id="m-inc-meth" value="${esc(inc.method)}" required /></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="m-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">${isEdit ? "Save Changes" : "Add Income"}</button>
+        </div>
+      </form>
+    `);
+    document.getElementById("m-cancel").onclick = closeModal;
+    document.getElementById("modal-inc-form").onsubmit = e => {
+      e.preventDefault();
+      const updated = {
+        id: inc.id,
+        date: document.getElementById("m-inc-date").value,
+        amount: parseFloat(document.getElementById("m-inc-amt").value) || 0,
+        desc: document.getElementById("m-inc-desc").value.trim(),
+        stream: document.getElementById("m-inc-stream").value,
+        method: document.getElementById("m-inc-meth").value.trim()
+      };
+      if (isEdit) {
+        const idx = yr.income.findIndex(x => x.id === inc.id);
+        if (idx >= 0) yr.income[idx] = updated;
+      } else {
+        yr.income.push(updated);
+      }
+      saveState();
+      renderAll();
+      closeModal();
+      toast(isEdit ? "Income updated." : "Income recorded.");
+    };
+  }
+
+  document.getElementById("add-income-btn").onclick = () => openIncomeModal(null);
+
+  document.getElementById("income-table-body").addEventListener("click", e => {
+    const editBtn = e.target.closest("[data-edit-inc]");
+    const delBtn = e.target.closest("[data-del-inc]");
+    const yr = curYear();
+    if (editBtn) {
+      const item = yr.income.find(x => x.id === editBtn.dataset.editInc);
+      if (item) openIncomeModal(item);
+    }
+    if (delBtn) {
+      if (confirm("Delete this income entry?")) {
+        yr.income = yr.income.filter(x => x.id !== delBtn.dataset.delInc);
+        saveState();
+        renderAll();
+        toast("Income deleted.");
+      }
+    }
+  });
+
+  // Add/Edit Budget Category
+  function openCategoryModal(existing) {
+    const yr = curYear();
+    const isEdit = Boolean(existing);
+    const cat = existing || { id: "cat-" + Date.now(), group: "Club Sponsorship", name: "", allotment: 0, fnClass: "Program Services" };
+    openModal(`
+      <h3>${isEdit ? "Edit Budget Category" : "Add Budget Category"}</h3>
+      <form id="modal-cat-form">
+        <div class="field"><label>Category / Club Name</label><input type="text" id="m-cat-name" value="${esc(cat.name)}" required /></div>
+        <div class="form-grid two-col" style="margin-top:10px;">
+          <div class="field"><label>Group</label><input type="text" id="m-cat-group" value="${esc(cat.group)}" required /></div>
+          <div class="field"><label>Annual Allotment ($)</label><input type="number" step="0.01" min="0" id="m-cat-allot" value="${esc(cat.allotment)}" required /></div>
+        </div>
+        <div class="field" style="margin-top:10px;"><label>IRS Form 990 Functional Class</label>
+          <select id="m-cat-fn">
+            ${["Program Services", "Management & General", "Fundraising"].map(f =>
+              `<option value="${esc(f)}" ${f === cat.fnClass ? "selected" : ""}>${esc(f)}</option>`
+            ).join("")}
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="m-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">${isEdit ? "Save Changes" : "Add Category"}</button>
+        </div>
+      </form>
+    `);
+    document.getElementById("m-cancel").onclick = closeModal;
+    document.getElementById("modal-cat-form").onsubmit = e => {
+      e.preventDefault();
+      const updated = {
+        id: cat.id,
+        name: document.getElementById("m-cat-name").value.trim(),
+        group: document.getElementById("m-cat-group").value.trim(),
+        allotment: parseFloat(document.getElementById("m-cat-allot").value) || 0,
+        fnClass: document.getElementById("m-cat-fn").value
+      };
+      if (isEdit) {
+        const idx = yr.categories.findIndex(x => x.id === cat.id);
+        if (idx >= 0) yr.categories[idx] = updated;
+      } else {
+        yr.categories.push(updated);
+      }
+      saveState();
+      renderAll();
+      closeModal();
+      toast(isEdit ? "Category updated." : "Category added.");
+    };
+  }
+
+  document.getElementById("add-category-btn").onclick = () => openCategoryModal(null);
+  document.getElementById("budget-table-body").addEventListener("click", e => {
+    const btn = e.target.closest("[data-edit-cat]");
+    if (btn) {
+      const cat = curYear().categories.find(x => x.id === btn.dataset.editCat);
+      if (cat) openCategoryModal(cat);
+    }
+  });
+
+  // Edit Accounts Modal
+  document.getElementById("edit-accounts-btn").onclick = () => {
+    const yr = curYear();
+    openModal(`
+      <h3>Edit Starting Account Balances</h3>
+      <form id="modal-acc-form">
+        <div class="field" style="margin-bottom:10px;"><label>As-of Label</label><input type="text" id="m-asof" value="${esc(yr.asOfLabel || "")}" /></div>
+        ${yr.accounts.map((a, idx) => `
+          <div class="form-grid two-col" style="margin-bottom:8px;">
+            <div class="field"><label>Account Name</label><input type="text" class="m-acc-name" data-idx="${idx}" value="${esc(a.name)}" required /></div>
+            <div class="field"><label>Starting Balance ($)</label><input type="number" step="0.01" class="m-acc-bal" data-idx="${idx}" value="${esc(a.balance)}" required /></div>
+          </div>
+        `).join("")}
+        <div class="modal-actions">
+          <button type="button" class="btn" id="m-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Balances</button>
+        </div>
+      </form>
+    `);
+    document.getElementById("m-cancel").onclick = closeModal;
+    document.getElementById("modal-acc-form").onsubmit = e => {
+      e.preventDefault();
+      yr.asOfLabel = document.getElementById("m-asof").value.trim();
+      document.querySelectorAll(".m-acc-name").forEach(el => {
+        yr.accounts[Number(el.dataset.idx)].name = el.value.trim();
+      });
+      document.querySelectorAll(".m-acc-bal").forEach(el => {
+        yr.accounts[Number(el.dataset.idx)].balance = parseFloat(el.value) || 0;
+      });
+      saveState();
+      renderAll();
+      closeModal();
+      toast("Starting balances updated.");
+    };
+  };
+
+  // Start New Fiscal Year (Evergreen Rollover!)
+  document.getElementById("new-fy-btn").onclick = () => {
+    const yr = curYear();
+    const t = calcTotals(yr);
+    openModal(`
+      <h3>Start New Fiscal Year</h3>
+      <p style="font-size:13px;color:var(--ink-muted);margin:0 0 12px;">Creates a fresh evergreen ledger copying your categories &amp; allotments, starting with your current cash total (${fmt(t.currentCash)}) rolled forward into Topside (adjustable anytime).</p>
+      <form id="modal-fy-form">
+        <div class="field"><label>New Fiscal Year Label</label><input type="text" id="m-new-fy" placeholder="e.g., FY 2027-2028" required /></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="m-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Fiscal Year</button>
+        </div>
+      </form>
+    `);
+    document.getElementById("m-cancel").onclick = closeModal;
+    document.getElementById("modal-fy-form").onsubmit = e => {
+      e.preventDefault();
+      const name = document.getElementById("m-new-fy").value.trim();
+      if (!name || state.years[name]) {
+        alert("Please enter a unique fiscal year name.");
+        return;
+      }
+      state.years[name] = {
+        asOfLabel: `Rolled over from ${state.activeYear}`,
+        accounts: [
+          { id: "acc-topside", name: "Topside", balance: Number(t.currentCash.toFixed(2)) },
+          { id: "acc-paypal", name: "PayPal", balance: 0 },
+          { id: "acc-venmo", name: "Venmo", balance: 0 },
+          { id: "acc-cash", name: "Cash on Hand", balance: 0 }
+        ],
+        categories: JSON.parse(JSON.stringify(yr.categories)),
+        expenses: [],
+        income: []
+      };
+      state.activeYear = name;
+      saveState();
+      renderAll();
+      closeModal();
+      toast(`Created ${name}!`);
+    };
+  };
+
+  // Export JSON Backup
+  document.getElementById("export-json-btn").onclick = () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `fahahome-budget-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    toast("Backup JSON downloaded.");
+  };
+
+  // Import JSON Backup
+  document.getElementById("import-json-btn").onclick = () => document.getElementById("import-json-input").click();
+  document.getElementById("import-json-input").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (parsed && parsed.years && parsed.activeYear) {
+          state = parsed;
+          saveState();
+          renderAll();
+          toast("Backup loaded successfully.");
+        } else {
+          alert("Invalid backup file format.");
+        }
+      } catch (err) {
+        alert("Could not read JSON file.");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  // Export CSV Ledger
+  document.getElementById("export-csv-btn").onclick = () => {
+    const yr = curYear();
+    const catMap = {};
+    yr.categories.forEach(c => catMap[c.id] = c.name);
+    const rows = [["Type", "Date", "Description", "Category/Stream", "Method", "Amount"]];
+    yr.income.forEach(i => rows.push(["Income", i.date, i.desc, i.stream, i.method, i.amount]));
+    yr.expenses.forEach(e => rows.push(["Expense", e.date, e.desc, catMap[e.categoryId] || "", e.method, -Math.abs(e.amount)]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `fahahome-${state.activeYear.replace(/\s+/g, "-")}-ledger.csv`;
+    a.click();
+    toast("CSV exported.");
+  };
+
+  // Reset
+  document.getElementById("reset-demo-btn").onclick = () => {
+    if (confirm("Reset all budget data back to the original 2026-2027 spreadsheet values?")) {
+      state = buildInitialSeed();
+      saveState();
+      renderAll();
+      toast("Reset to original spreadsheet data.");
+    }
+  };
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
